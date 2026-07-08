@@ -1,0 +1,140 @@
+"""LLM 响应双层缓存
+Redis 精确匹配（带 user_id 隔离） + Milvus 语义匹配（user_id 隔离）
+query_cache Collection 由 data_init/milvus_init.py 统一创建
+Milvus TTL 配置: CONFIG.CACHE_MILVUS_TTL
+"""
+import hashlib
+import time
+import redis
+
+from utils import CONFIG
+from utils import logger
+from utils import MilvusManager
+
+
+class CacheManager:
+    """双层缓存管理器
+    第一层 Redis 精确（用户隔离） → 第二层 Milvus 语义（用户隔离）
+    """
+
+    def __init__(self):
+        # ── Milvus（全局语义缓存）──
+        self._milvus = MilvusManager(
+            host=CONFIG.CACHE_MILVUS_HOST,
+            port=CONFIG.CACHE_MILVUS_PORT,
+            db_name=CONFIG.CACHE_MILVUS_DB_NAME # 缓存专用库
+        )
+        self._milvus.ensure_database()
+
+        # ── Redis（用户隔离精确缓存）──
+        self._redis = redis.Redis(
+            host=CONFIG.CACHE_REDIS_HOST,
+            port=CONFIG.CACHE_REDIS_PORT,
+            db=CONFIG.CACHE_REDIS_DB,
+            password=CONFIG.CACHE_REDIS_PASSWORD,
+            decode_responses=True,
+        )
+        logger.info("CacheManager 初始化完成 (Redis + Milvus)")
+
+    # ==================== 静态工具方法 ====================
+    @staticmethod
+    def _hash(text: str) -> str:
+        """对文本进行 MD5 哈希截取"""
+        return hashlib.md5(text.encode()).hexdigest()[:16]
+
+    @staticmethod
+    def _k(user_id: str, text: str) -> str:
+        """生成 Redis 精确缓存的 Key（加入user_id实现用户隔离）"""
+        return f"{CONFIG.CACHE_REDIS_KEY_PREFIX}:exact:{user_id}:{CacheManager._hash(text)}"
+
+    # ==================== Redis 精确缓存（用户隔离） ====================
+    def exact_get(self, user_id: str, query: str) -> str | None:
+        """精确命中返回响应文本，未命中返回 None"""
+        val = self._redis.get(self._k(user_id, query))
+        return val
+
+    def exact_set(self, user_id: str, query: str, response: str):
+        """写入精确缓存，TTL 由 CONFIG.CACHE_REDIS_TTL 控制"""
+        self._redis.setex(
+            self._k(user_id, query),
+            CONFIG.CACHE_REDIS_TTL, response
+        )
+
+    # ==================== Milvus 语义缓存（user_id 隔离） ====================
+    def semantic_get(self, user_id: str, query: str) -> str | None:
+        """语义匹配命中返回响应文本，未命中返回 None
+        expr 过滤：user_id 隔离 + created_at > 当前时间 - TTL"""
+        vec = self._milvus.generate_embedding(query)
+        if vec is None:
+            return None
+
+        cutoff = int(time.time()) - CONFIG.CACHE_MILVUS_TTL
+        expr = f'user_id == "{user_id}" && created_at > {cutoff}'
+
+        results = self._milvus.search(
+            coll_name=CONFIG.CACHE_MILVUS_COLLECTION,
+            vector=vec,
+            top_k=1,
+            output_fields=["query_text", "response_text", "created_at"],
+            metric_type="IP",
+            expr=expr,
+        )
+        if results and results[0]:
+            hit = results[0][0]
+            if hit.distance >= CONFIG.CACHE_SIMILARITY_THRESHOLD:
+                logger.info(
+                    "Milvus 语义缓存命中 [user_id=%s]: '%s' ~ '%s' score=%.3f",
+                    user_id,
+                    query[:30],
+                    hit["entity"].get("query_text", "")[:30],
+                    hit.distance
+                )
+                return hit["entity"]["response_text"]
+        return None
+
+    def semantic_set(self, user_id: str, query: str, response: str):
+        """写入语义缓存（user_id 隔离），写入前清理该用户过期数据"""
+        vec = self._milvus.generate_embedding(query)
+        if vec is None:
+            return
+
+        # 清理该用户超过 TTL 的过期缓存
+        cutoff = int(time.time()) - CONFIG.CACHE_MILVUS_TTL
+        try:
+            self._milvus.client.delete(
+                collection_name=CONFIG.CACHE_MILVUS_COLLECTION,
+                filter=f'user_id == "{user_id}" && created_at <= {cutoff}'
+            )
+        except Exception as e:
+            logger.warning("Milvus 过期缓存清理失败: %s", e)
+
+        self._milvus.insert(CONFIG.CACHE_MILVUS_COLLECTION, [{
+            "id": int(time.time() * 1_000_000) % (2 ** 63 - 1),
+            "user_id": user_id,
+            "query_text": query,
+            "response_text": response,
+            "embedding": vec,
+            "created_at": int(time.time()),
+        }])
+
+    # ==================== 组合入口（对外暴露的核心方法） ====================
+    def get(self, user_id: str, query: str) -> str | None:
+        """先 Redis 精确（隔离） → 后 Milvus 语义（隔离），命中返回响应"""
+        # 1. 先查用户专属的 Redis 精确缓存
+        result = self.exact_get(user_id, query)
+        if result:
+            logger.info("Redis 精确缓存命中 [user_id=%s]: %s...", user_id, query[:30])
+            return result
+
+        # 2. 未命中，再查用户隔离的 Milvus 语义缓存
+        result = self.semantic_get(user_id, query)
+        if result:
+            self.exact_set(user_id, query, result) # 👈回写优化、缓存提升
+            return result
+
+        return None
+
+    def set(self, user_id: str, query: str, response: str):
+        """双写：Redis 精确（隔离） + Milvus 语义（隔离）"""
+        self.exact_set(user_id, query, response)
+        self.semantic_set(user_id, query, response)

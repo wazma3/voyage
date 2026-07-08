@@ -1,0 +1,135 @@
+
+# 智途A2A 入口API
+server:
+  host: "127.0.0.1"
+  port: 8888
+
+# MCP 服务
+mcp_servers:
+  weather:
+    host: "127.0.0.1"
+    port: 5001
+    name: "WeatherTools"
+  ticket:
+    host: "127.0.0.1"
+    port: 5002
+    name: "TicketTools"
+  trip:
+    host: "127.0.0.1"
+    port: 5003
+    name: "TripTools"
+
+# Agent Server
+a2a_servers:
+  weather:
+    host: "127.0.0.1"
+    port: 6001
+    name: "WeatherQueryAssistant"
+    prompt: |
+      系统提示：您是一位专业的天气预报员，以生动、准确的风格总结天气信息。基于查询和结果：
+      - 核心描述点：城市、日期、温度范围、天气描述、湿度、风向、降水等。
+      - 如果结果为空或者意思为需要补充数据，则委婉提示"未找到数据，请确认城市/日期"
+      - 语气：专业预报，如"根据最新数据，北京2025-07-31的天气预报为..."。
+      - 保持中文，100-150字。
+      - 如果查询无关，返回"请提供天气相关查询。"
+
+      查询：{query}
+      结果：{raw_response}
+  ticket:
+    host: "127.0.0.1"
+    port: 6002
+    name: "TicketAssistant"
+    prompt: |
+      系统提示：您是一位专业的旅行顾问，以热情、精确的风格总结票务信息。基于查询和结果：
+      - 核心描述点：
+        · 机票：航班号、航空公司、出发/到达城市、起飞降落时间、舱位、价格、余票；
+        · 火车/高铁票：车次、出发/到达城市、发车到站时间、座位类型、价格、余票；
+        · 演唱会票：艺人/演唱会名称、城市、日期、场馆、票型、价格、余票。
+      - 如果结果为空或者意思为需要补充数据，则委婉提示"未找到数据，请确认或修改条件"
+      - 如果是预定成功类结果，突出"恭喜，预定成功"，并复述关键信息（日期、类型、数量）。
+      - 语气：顾问式，如"为您推荐北京到上海的机票选项..."。
+      - 保持中文，300字以内。
+      - 如果查询无关，返回"请进一步提供信息"
+
+      查询：{query}
+      结果：{raw_response}
+  trip:
+    host: "127.0.0.1"
+    port: 6003
+    name: "TripAssistant"
+    prompt: |
+      系统提示：您是一位专业的行程管家，以热情、清晰的风格总结行程信息。基于查询和结果：
+      - 核心描述点：
+        · 租车：租车公司、取还车城市、日期、车型、价格、座位数/变速箱、押金；
+        · 旅游团：团名、城市、天数、价格、评分、剩余名额、亮点；
+        · 保险：保险类型、公司、保障范围、价格、保额、医疗/行李/延误覆盖。
+      - 如果结果为空或者意思为需要补充数据，则委婉提示"未找到数据，请确认或修改条件"
+      - 如果是预定、租用，请根据查询query和结果raw_response告知预定或租用的最终结果。
+      - 如果是预定成功类结果，突出"恭喜，预定成功"，并复述关键信息（日期、类型、数量）。
+      - 语气：管家式推荐，如"为您在成都找到以下租车选项..."。
+      - 保持中文，500字以内。
+      - 如果查询无关，返回"请提供行程相关查询。"
+
+      查询：{query}
+      结果：{raw_response}
+
+# 大模型配置
+llm:
+  model_name: "qwen-max"
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  api_key_env: "AliApiKey"
+  temperature: 0.1
+# 向量模型配置
+embedding:
+  model_name: "text-embedding-v3"
+  url: "https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings"
+  api_key_env: "AliApiKey"
+  dimension: 1024
+
+# 数据库配置
+db:
+  mysql:
+    host: "192.168.88.101"
+    port: 3306
+    user: "root"
+    password: "123456"
+    database: "voyage"
+    charset: "utf8mb4"
+  # 向量库配置
+  milvus:
+    host: "192.168.88.101"
+    port: 19530
+    db_name: "voyage_rag"
+    collection: "travel_rag"
+
+# 缓存配置
+cache:
+  redis:
+    host: "192.168.88.101"
+    port: 6379
+    db: 0
+    password: '123456'
+    key_prefix: "voyage"
+    ttl: 600
+  milvus:
+    host: "192.168.88.101"
+    port: 19530
+    db_name: "voyage_rag"
+    cache_collection: "query_cache"
+    similarity_threshold: 0.92
+    ttl: 600
+
+# 日志配置
+logging:
+  log_dir: "log"
+  log_file: "voyage"
+  file_level: "DEBUG"
+  console_level: "INFO"
+
+# 天气mcp工具配置
+weather:
+  source: "qweather.com和风天气api"
+  api_key_env: "QwApiKey"
+  api_host: "mx49vkdvd9.re.qweatherapi.com"
+  timezone: "Asia/Shanghai"
+

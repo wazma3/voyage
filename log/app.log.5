@@ -1,0 +1,1581 @@
+2026-06-26 00:01:05-log.py-_Filter-<module>-65: 日志模块初始化成功
+2026-06-26 00:31:50-INFO-log.py-_Filter-<module>-65: 日志模块初始化成功
+2026-06-26 00:35:48-INFO-log.py-<module>-50: 日志模块初始化成功
+2026-06-26 00:36:59-INFO-log.py-<module>-50: 日志模块初始化成功
+2026-06-26 01:44:17-WARNING-mysql_init.py-ensure_connection-407: MySQL 连接已断开，正在重连...
+2026-06-26 01:44:17-INFO-mysql_init.py-_connect-382: 连接 MySQL 192.168.88.101:3306 ...
+2026-06-26 01:44:17-INFO-mysql_init.py-_connect-392: MySQL 连接成功
+2026-06-26 01:44:17-DEBUG-mysql_init.py-execute-415: SQL 执行成功: DROP DATABASE IF EXISTS voyage...
+2026-06-26 01:44:17-DEBUG-mysql_init.py-execute-415: SQL 执行成功: CREATE DATABASE voyage CHARACTER SET utf8mb4 COLLATE utf8mb4...
+2026-06-26 01:44:17-DEBUG-mysql_init.py-execute-415: SQL 执行成功: USE voyage...
+2026-06-26 01:44:17-DEBUG-mysql_init.py-execute-415: SQL 执行成功: DROP TABLE IF EXISTS train_tickets...
+2026-06-26 01:44:17-DEBUG-mysql_init.py-execute-415: SQL 执行成功: CREATE TABLE train_tickets (
+    id INT AUTO_INCREMENT PRIMA...
+2026-06-26 01:44:17-DEBUG-mysql_init.py-execute-415: SQL 执行成功: DROP TABLE IF EXISTS flight_tickets...
+2026-06-26 01:44:18-DEBUG-mysql_init.py-execute-415: SQL 执行成功: CREATE TABLE flight_tickets (
+    id INT AUTO_INCREMENT PRIM...
+2026-06-26 01:44:18-DEBUG-mysql_init.py-execute-415: SQL 执行成功: DROP TABLE IF EXISTS concert_tickets...
+2026-06-26 01:44:18-DEBUG-mysql_init.py-execute-415: SQL 执行成功: CREATE TABLE concert_tickets (
+    id INT AUTO_INCREMENT PRI...
+2026-06-26 01:44:18-DEBUG-mysql_init.py-execute-415: SQL 执行成功: DROP TABLE IF EXISTS weather_data...
+2026-06-26 01:44:18-DEBUG-mysql_init.py-execute-415: SQL 执行成功: CREATE TABLE IF NOT EXISTS weather_data (
+    id INT AUTO_IN...
+2026-06-26 01:44:18-DEBUG-mysql_init.py-execute-415: SQL 执行成功: DROP TABLE IF EXISTS car_rentals...
+2026-06-26 01:44:18-DEBUG-mysql_init.py-execute-415: SQL 执行成功: CREATE TABLE car_rentals (
+    id INT AUTO_INCREMENT PRIMARY...
+2026-06-26 01:44:18-DEBUG-mysql_init.py-execute-415: SQL 执行成功: DROP TABLE IF EXISTS insurances...
+2026-06-26 01:44:18-DEBUG-mysql_init.py-execute-415: SQL 执行成功: CREATE TABLE insurances (
+    id INT AUTO_INCREMENT PRIMARY ...
+2026-06-26 01:44:18-DEBUG-mysql_init.py-execute-415: SQL 执行成功: CREATE TABLE IF NOT EXISTS user_profiles (
+    profile_key V...
+2026-06-26 01:44:18-DEBUG-mysql_init.py-execute-415: SQL 执行成功: CREATE TABLE IF NOT EXISTS query_history (
+    id INT AUTO_I...
+2026-06-26 01:44:18-DEBUG-mysql_init.py-execute-415: SQL 执行成功: CREATE TABLE IF NOT EXISTS short_term_messages (
+    id INT ...
+2026-06-26 01:44:18-INFO-mysql_init.py-close-425: MySQL 连接已关闭
+2026-06-26 01:44:18-INFO-mysql_init.py-init_database-433: 数据库初始化完成
+2026-06-26 01:44:18-WARNING-mysql_init.py-ensure_connection-407: MySQL 连接已断开，正在重连...
+2026-06-26 01:44:18-INFO-mysql_init.py-_connect-382: 连接 MySQL 192.168.88.101:3306 ...
+2026-06-26 01:44:18-INFO-mysql_init.py-_connect-392: MySQL 连接成功
+2026-06-26 01:44:18-DEBUG-mysql_init.py-execute-415: SQL 执行成功: USE voyage...
+2026-06-26 01:44:18-DEBUG-mysql_init.py-execute-415: SQL 执行成功: USE voyage...
+2026-06-26 01:44:18-DEBUG-mysql_init.py-execute-415: SQL 执行成功: INSERT INTO train_tickets (departure_city, arrival_city, dep...
+2026-06-26 01:44:18-DEBUG-mysql_init.py-execute-415: SQL 执行成功: INSERT INTO flight_tickets (departure_city, arrival_city, de...
+2026-06-26 01:44:18-DEBUG-mysql_init.py-execute-415: SQL 执行成功: INSERT INTO concert_tickets (artist, city, venue, start_time...
+2026-06-26 01:44:18-DEBUG-mysql_init.py-execute-415: SQL 执行成功: INSERT INTO car_rentals (company, pickup_city, return_city, ...
+2026-06-26 01:44:18-DEBUG-mysql_init.py-execute-415: SQL 执行成功: INSERT INTO insurances (insurance_type, name, company, cover...
+2026-06-26 01:44:18-DEBUG-mysql_init.py-execute-415: SQL 执行成功: INSERT INTO weather_data (city, fx_date, sunrise, sunset, mo...
+2026-06-26 01:44:18-INFO-mysql_init.py-close-425: MySQL 连接已关闭
+2026-06-26 01:44:18-INFO-mysql_init.py-insert_test_data-442: 测试数据插入完成
+2026-06-26 01:48:39-WARNING-mysql_init.py-ensure_connection-407: MySQL 连接已断开，正在重连...
+2026-06-26 01:48:39-INFO-mysql_init.py-_connect-382: 连接 MySQL 192.168.88.101:3306 ...
+2026-06-26 01:48:39-INFO-mysql_init.py-_connect-392: MySQL 连接成功
+2026-06-26 01:48:39-DEBUG-mysql_init.py-execute-415: SQL 执行成功: USE voyage...
+2026-06-26 01:48:39-DEBUG-mysql_init.py-execute-415: SQL 执行成功: USE voyage...
+2026-06-26 01:48:39-WARNING-mysql_init.py-execute-417: SQL 跳过: (1062, "Duplicate entry '2026-05-01 06:30:00-G351-二等座' for key 'train_tickets.unique_train'")
+2026-06-26 01:48:39-WARNING-mysql_init.py-execute-417: SQL 跳过: (1062, "Duplicate entry '2026-05-01 07:20:00-CA4116-经济舱' for key 'flight_tickets.unique_flight'")
+2026-06-26 01:48:39-WARNING-mysql_init.py-execute-417: SQL 跳过: (1062, "Duplicate entry '2026-05-01 19:00:00-薛之谦-VIP内场' for key 'concert_tickets.unique_concert'")
+2026-06-26 01:48:39-WARNING-mysql_init.py-execute-417: SQL 跳过: (1062, "Duplicate entry '神州租车-丰田卡罗拉-2026-05-01' for key 'car_rentals.unique_car'")
+2026-06-26 01:48:39-WARNING-mysql_init.py-execute-417: SQL 跳过: (1062, "Duplicate entry '平安旅行综合保障计划' for key 'insurances.unique_insurance'")
+2026-06-26 01:48:39-WARNING-mysql_init.py-execute-417: SQL 跳过: (1062, "Duplicate entry '成都-2026-05-01' for key 'weather_data.unique_city_date'")
+2026-06-26 01:48:39-INFO-mysql_init.py-close-425: MySQL 连接已关闭
+2026-06-26 01:48:39-INFO-mysql_init.py-insert_test_data-442: 测试数据插入完成
+2026-06-26 03:59:40-WARNING-mysql_manager.py-ensure_connection-47: MySQL 连接已断开，正在重连...
+2026-06-26 03:59:40-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306 ...
+2026-06-26 03:59:40-INFO-mysql_manager.py-_connect-32: MySQL 连接成功
+2026-06-26 06:15:40-INFO-mcp_server_weather.py-<module>-69: 天气MCP服务器启动: 0.0.0.0:5001
+2026-06-26 06:16:41-INFO-mcp_server_weather.py-<module>-70: 天气MCP服务器启动: 0.0.0.0:5001
+2026-06-26 21:15:42-INFO-mcp_ticket.py-<module>-277: 票务MCP服务器启动: 0.0.0.0:5002
+2026-06-26 23:27:13-INFO-testdata_insert_milvus.py-ensure_database-409: 数据库 [voyage_rag] 创建成功
+2026-06-26 23:27:15-INFO-testdata_insert_milvus.py-ensure_collection-428: Collection [travel_rag] 创建成功
+2026-06-26 23:27:15-INFO-testdata_insert_milvus.py-ensure_collection-433: Collection [travel_rag] 已加载到内存
+2026-06-26 23:27:15-INFO-testdata_insert_milvus.py-insert_tour_groups-446: 共 18 条旅游团数据，正在生成向量...
+2026-06-26 23:27:15-DEBUG-testdata_insert_milvus.py-generate_embedding_safe-391: Embedding 生成成功: 成都市区一日游，大熊...
+2026-06-26 23:27:15-DEBUG-testdata_insert_milvus.py-generate_embedding_safe-391: Embedding 生成成功: 川西高原短途旅行，近...
+2026-06-26 23:27:16-DEBUG-testdata_insert_milvus.py-generate_embedding_safe-391: Embedding 生成成功: 九寨沟黄龙自然风光之...
+2026-06-26 23:27:16-DEBUG-testdata_insert_milvus.py-generate_embedding_safe-391: Embedding 生成成功: 佛教名山峨眉山朝圣之...
+2026-06-26 23:27:16-DEBUG-testdata_insert_milvus.py-generate_embedding_safe-391: Embedding 生成成功: 稻城亚丁高原徒步，雪...
+2026-06-26 23:27:16-DEBUG-testdata_insert_milvus.py-generate_embedding_safe-391: Embedding 生成成功: 北京经典历史文化遗产...
+2026-06-26 23:27:17-DEBUG-testdata_insert_milvus.py-generate_embedding_safe-391: Embedding 生成成功: 北京老胡同深度文化体...
+2026-06-26 23:27:17-DEBUG-testdata_insert_milvus.py-generate_embedding_safe-391: Embedding 生成成功: 承德避暑山庄皇家园林...
+2026-06-26 23:27:17-DEBUG-testdata_insert_milvus.py-generate_embedding_safe-391: Embedding 生成成功: 西安古都历史文化之旅...
+2026-06-26 23:27:18-DEBUG-testdata_insert_milvus.py-generate_embedding_safe-391: Embedding 生成成功: 西安大唐不夜城夜游，...
+2026-06-26 23:27:18-DEBUG-testdata_insert_milvus.py-generate_embedding_safe-391: Embedding 生成成功: 杭州西湖江南水乡之旅...
+2026-06-26 23:27:18-DEBUG-testdata_insert_milvus.py-generate_embedding_safe-391: Embedding 生成成功: 苏州园林江南水乡之旅...
+2026-06-26 23:27:18-DEBUG-testdata_insert_milvus.py-generate_embedding_safe-391: Embedding 生成成功: 三亚热带海岛度假，沙...
+2026-06-26 23:27:19-DEBUG-testdata_insert_milvus.py-generate_embedding_safe-391: Embedding 生成成功: 三亚亲子游乐园之旅，...
+2026-06-26 23:27:19-DEBUG-testdata_insert_milvus.py-generate_embedding_safe-391: Embedding 生成成功: 云南丽江雪山湖泊深度...
+2026-06-26 23:27:19-DEBUG-testdata_insert_milvus.py-generate_embedding_safe-391: Embedding 生成成功: 大理洱海苍山文艺之旅...
+2026-06-26 23:27:20-DEBUG-testdata_insert_milvus.py-generate_embedding_safe-391: Embedding 生成成功: 张家界奇峰异石仙境之...
+2026-06-26 23:27:20-DEBUG-testdata_insert_milvus.py-generate_embedding_safe-391: Embedding 生成成功: 桂林山水甲天下，漓江...
+2026-06-26 23:27:20-INFO-testdata_insert_milvus.py-insert_tour_groups-472: upsert 完成，upsert_count=18
+2026-06-26 23:34:46-INFO-mcp_ticket.py-order_concert-257: 演出票预定: date=2026-05-01, artist=薛之谦, venue=成都东安湖体育公园, type=VIP内场, num=2
+2026-06-26 23:34:46-INFO-mcp_ticket.py-order_flight-226: 机票预定: date=2026-05-01, flight=CA4116, cabin=商务舱, num=1
+2026-06-26 23:34:46-INFO-mcp_ticket.py-order_train-198: 火车票预定: date=2026-05-01, train=G351, seat=二等座, num=2
+2026-06-26 23:34:46-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=薛之谦, date=2026-05-01, type=None
+2026-06-26 23:34:46-ERROR-mcp_ticket.py-query_concert-178: 演唱会查询异常: 查询超时
+2026-06-26 23:34:46-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=未知艺人, date=2026-05-01, type=None
+2026-06-26 23:34:46-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=薛之谦, date=2026-05-01, type=None
+2026-06-26 23:34:46-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=邓紫棋, date=2026-05-01, type=VIP内场
+2026-06-26 23:34:46-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=None
+2026-06-26 23:34:46-ERROR-mcp_ticket.py-query_flight-126: 机票查询异常: 网络故障
+2026-06-26 23:34:46-INFO-mcp_ticket.py-query_flight-93: 机票查询: 拉萨→纽约, date=2026-05-01, cabin=None
+2026-06-26 23:34:46-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=None
+2026-06-26 23:34:46-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=商务舱
+2026-06-26 23:34:46-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=None
+2026-06-26 23:34:46-ERROR-mcp_ticket.py-query_train-69: 火车票查询异常: DB 宕机
+2026-06-26 23:34:46-INFO-mcp_ticket.py-query_train-34: 火车票查询: 火星→月球, date=2099-01-01, seat=None
+2026-06-26 23:34:46-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=None
+2026-06-26 23:34:46-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=一等座
+2026-06-26 23:34:46-INFO-mcp_trip.py-order_car_rental-247: 租车预定: date=2026-05-01, type=SUV, num=2
+2026-06-26 23:34:46-INFO-mcp_trip.py-order_insurance-299: 保险购买: type=综合型, date=2026-06-01, num=1
+2026-06-26 23:34:46-INFO-mcp_trip.py-order_tour_group-273: 旅游团报名: date=2026-06-05, tour=川西小环线三日游, num=3
+2026-06-26 23:34:46-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=None
+2026-06-26 23:34:46-ERROR-mcp_trip.py-query_car_rental-141: 租车查询异常: 连接超时
+2026-06-26 23:34:46-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=None
+2026-06-26 23:34:46-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=None
+2026-06-26 23:34:46-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=SUV
+2026-06-26 23:34:46-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=None
+2026-06-26 23:34:46-ERROR-mcp_trip.py-query_insurance-226: 保险查询异常: 查询失败
+2026-06-26 23:34:46-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=不存在的类型
+2026-06-26 23:34:46-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=None
+2026-06-26 23:34:46-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=境外型
+2026-06-26 23:34:46-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='雪山', city='None'
+2026-06-26 23:34:46-ERROR-mcp_trip.py-query_tour_group-181: 旅游团RAG查询异常: Milvus 连接失败
+2026-06-26 23:34:46-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='不存在的旅行', city='None'
+2026-06-26 23:34:46-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='想看雪山', city='None'
+2026-06-26 23:34:46-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='熊猫', city='成都'
+2026-06-26 23:34:46-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-26 23:34:46-ERROR-mcp_weather.py-query_weather-59: 天气查询异常: 数据库不可用
+2026-06-26 23:34:46-INFO-mcp_weather.py-query_weather-32: 天气查询: city=火星, 2099-01-01 ~ 2099-01-02
+2026-06-26 23:34:46-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-26 23:34:46-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-03
+2026-06-26 23:36:01-INFO-mcp_ticket.py-order_concert-257: 演出票预定: date=2026-05-01, artist=薛之谦, venue=成都东安湖体育公园, type=VIP内场, num=2
+2026-06-26 23:36:01-INFO-mcp_ticket.py-order_flight-226: 机票预定: date=2026-05-01, flight=CA4116, cabin=商务舱, num=1
+2026-06-26 23:36:01-INFO-mcp_ticket.py-order_train-198: 火车票预定: date=2026-05-01, train=G351, seat=二等座, num=2
+2026-06-26 23:36:01-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=薛之谦, date=2026-05-01, type=None
+2026-06-26 23:36:01-ERROR-mcp_ticket.py-query_concert-178: 演唱会查询异常: 查询超时
+2026-06-26 23:36:01-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=未知艺人, date=2026-05-01, type=None
+2026-06-26 23:36:01-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=薛之谦, date=2026-05-01, type=None
+2026-06-26 23:36:01-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=邓紫棋, date=2026-05-01, type=VIP内场
+2026-06-26 23:36:01-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=None
+2026-06-26 23:36:01-ERROR-mcp_ticket.py-query_flight-126: 机票查询异常: 网络故障
+2026-06-26 23:36:01-INFO-mcp_ticket.py-query_flight-93: 机票查询: 拉萨→纽约, date=2026-05-01, cabin=None
+2026-06-26 23:36:01-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=None
+2026-06-26 23:36:01-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=商务舱
+2026-06-26 23:36:01-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=None
+2026-06-26 23:36:01-ERROR-mcp_ticket.py-query_train-69: 火车票查询异常: DB 宕机
+2026-06-26 23:36:01-INFO-mcp_ticket.py-query_train-34: 火车票查询: 火星→月球, date=2099-01-01, seat=None
+2026-06-26 23:36:01-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=None
+2026-06-26 23:36:01-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=一等座
+2026-06-26 23:36:01-INFO-mcp_trip.py-order_car_rental-247: 租车预定: date=2026-05-01, type=SUV, num=2
+2026-06-26 23:36:01-INFO-mcp_trip.py-order_insurance-299: 保险购买: type=综合型, date=2026-06-01, num=1
+2026-06-26 23:36:01-INFO-mcp_trip.py-order_tour_group-273: 旅游团报名: date=2026-06-05, tour=川西小环线三日游, num=3
+2026-06-26 23:36:01-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=None
+2026-06-26 23:36:01-ERROR-mcp_trip.py-query_car_rental-141: 租车查询异常: 连接超时
+2026-06-26 23:36:01-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=None
+2026-06-26 23:36:01-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=None
+2026-06-26 23:36:01-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=SUV
+2026-06-26 23:36:01-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=None
+2026-06-26 23:36:01-ERROR-mcp_trip.py-query_insurance-226: 保险查询异常: 查询失败
+2026-06-26 23:36:01-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=不存在的类型
+2026-06-26 23:36:01-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=None
+2026-06-26 23:36:01-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=境外型
+2026-06-26 23:36:01-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='雪山', city='None'
+2026-06-26 23:36:01-ERROR-mcp_trip.py-query_tour_group-181: 旅游团RAG查询异常: Milvus 连接失败
+2026-06-26 23:36:01-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='不存在的旅行', city='None'
+2026-06-26 23:36:01-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='想看雪山', city='None'
+2026-06-26 23:36:01-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='熊猫', city='成都'
+2026-06-26 23:36:01-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-26 23:36:01-ERROR-mcp_weather.py-query_weather-59: 天气查询异常: 数据库不可用
+2026-06-26 23:36:01-INFO-mcp_weather.py-query_weather-32: 天气查询: city=火星, 2099-01-01 ~ 2099-01-02
+2026-06-26 23:36:01-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-26 23:36:01-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-03
+2026-06-26 23:38:28-INFO-mcp_ticket.py-order_concert-257: 演出票预定: date=2026-05-01, artist=薛之谦, venue=成都东安湖体育公园, type=VIP内场, num=2
+2026-06-26 23:38:28-INFO-mcp_ticket.py-order_flight-226: 机票预定: date=2026-05-01, flight=CA4116, cabin=商务舱, num=1
+2026-06-26 23:38:28-INFO-mcp_ticket.py-order_train-198: 火车票预定: date=2026-05-01, train=G351, seat=二等座, num=2
+2026-06-26 23:38:28-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=薛之谦, date=2026-05-01, type=None
+2026-06-26 23:38:28-ERROR-mcp_ticket.py-query_concert-178: 演唱会查询异常: 查询超时
+2026-06-26 23:38:28-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=未知艺人, date=2026-05-01, type=None
+2026-06-26 23:38:28-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=薛之谦, date=2026-05-01, type=None
+2026-06-26 23:38:28-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=邓紫棋, date=2026-05-01, type=VIP内场
+2026-06-26 23:38:28-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=None
+2026-06-26 23:38:28-ERROR-mcp_ticket.py-query_flight-126: 机票查询异常: 网络故障
+2026-06-26 23:38:28-INFO-mcp_ticket.py-query_flight-93: 机票查询: 拉萨→纽约, date=2026-05-01, cabin=None
+2026-06-26 23:38:28-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=None
+2026-06-26 23:38:28-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=商务舱
+2026-06-26 23:38:28-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=None
+2026-06-26 23:38:28-ERROR-mcp_ticket.py-query_train-69: 火车票查询异常: DB 宕机
+2026-06-26 23:38:28-INFO-mcp_ticket.py-query_train-34: 火车票查询: 火星→月球, date=2099-01-01, seat=None
+2026-06-26 23:38:28-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=None
+2026-06-26 23:38:28-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=一等座
+2026-06-26 23:38:28-INFO-mcp_trip.py-order_car_rental-247: 租车预定: date=2026-05-01, type=SUV, num=2
+2026-06-26 23:38:28-INFO-mcp_trip.py-order_insurance-299: 保险购买: type=综合型, date=2026-06-01, num=1
+2026-06-26 23:38:28-INFO-mcp_trip.py-order_tour_group-273: 旅游团报名: date=2026-06-05, tour=川西小环线三日游, num=3
+2026-06-26 23:38:28-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=None
+2026-06-26 23:38:28-ERROR-mcp_trip.py-query_car_rental-141: 租车查询异常: 连接超时
+2026-06-26 23:38:28-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=None
+2026-06-26 23:38:28-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=None
+2026-06-26 23:38:28-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=SUV
+2026-06-26 23:38:28-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=None
+2026-06-26 23:38:28-ERROR-mcp_trip.py-query_insurance-226: 保险查询异常: 查询失败
+2026-06-26 23:38:28-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=不存在的类型
+2026-06-26 23:38:28-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=None
+2026-06-26 23:38:28-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=境外型
+2026-06-26 23:38:28-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='雪山', city='None'
+2026-06-26 23:38:28-ERROR-mcp_trip.py-query_tour_group-181: 旅游团RAG查询异常: Milvus 连接失败
+2026-06-26 23:38:28-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='不存在的旅行', city='None'
+2026-06-26 23:38:28-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='想看雪山', city='None'
+2026-06-26 23:38:28-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='熊猫', city='成都'
+2026-06-26 23:38:28-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-26 23:38:28-ERROR-mcp_weather.py-query_weather-59: 天气查询异常: 数据库不可用
+2026-06-26 23:38:28-INFO-mcp_weather.py-query_weather-32: 天气查询: city=火星, 2099-01-01 ~ 2099-01-02
+2026-06-26 23:38:28-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-26 23:38:28-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-03
+2026-06-26 23:56:55-INFO-test_mcpserver.py-start_server-95: [启动] ticket Server (PID=21236) 0.0.0.0:5002
+2026-06-26 23:57:05-INFO-test_mcpserver.py-start_server-95: [启动] trip Server (PID=21580) 0.0.0.0:5003
+2026-06-26 23:57:16-INFO-test_mcpserver.py-start_server-95: [启动] weather Server (PID=21104) 0.0.0.0:5001
+2026-06-26 23:57:40-INFO-test_mcpserver.py-start_server-95: [启动] ticket Server (PID=21008) 0.0.0.0:5002
+2026-06-26 23:57:50-INFO-test_mcpserver.py-start_server-95: [启动] trip Server (PID=4572) 0.0.0.0:5003
+2026-06-26 23:58:01-INFO-test_mcpserver.py-start_server-95: [启动] weather Server (PID=17904) 0.0.0.0:5001
+2026-06-26 23:58:39-INFO-test_mcpserver.py-start_server-102: [启动] ticket Server (PID=24812) 0.0.0.0:5002
+2026-06-26 23:58:54-INFO-test_mcpserver.py-start_server-102: [启动] trip Server (PID=29048) 0.0.0.0:5003
+2026-06-26 23:59:11-INFO-mcp_ticket.py-<module>-278: 票务MCP服务器启动: 0.0.0.0:5002
+2026-06-26 23:59:15-INFO-mcp_trip.py-<module>-318: 行程MCP服务器启动: 0.0.0.0:5003
+2026-06-26 23:59:19-INFO-mcp_weather.py-<module>-74: 天气MCP服务器启动: 0.0.0.0:5001
+2026-06-27 00:08:14-INFO-test_mcpserver.py-_get_session-51: [MCP] 127.0.0.1:5002 session=d1668d62f4544ab182f77438d897a3d7
+2026-06-27 00:08:14-INFO-mcp_ticket.py-order_concert-257: 演出票预定: date=2026-05-01, artist=薛之谦, venue=成都东安湖体育公园, type=VIP内场, num=2
+2026-06-27 00:08:14-INFO-mcp_ticket.py-order_flight-226: 机票预定: date=2026-05-01, flight=CA4116, cabin=商务舱, num=1
+2026-06-27 00:08:14-INFO-mcp_ticket.py-order_train-198: 火车票预定: date=2026-05-01, train=G351, seat=二等座, num=2
+2026-06-27 00:08:14-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=薛之谦, date=2026-05-01, type=None
+2026-06-27 00:08:14-WARNING-mysql_manager.py-ensure_connection-47: MySQL 连接已断开，正在重连...
+2026-06-27 00:08:14-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306 ...
+2026-06-27 00:08:14-INFO-mysql_manager.py-_connect-32: MySQL 连接成功
+2026-06-27 00:08:14-ERROR-mcp_ticket.py-query_concert-178: 演唱会查询异常: (1046, 'No database selected')
+2026-06-27 00:08:14-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=邓紫棋, date=2026-05-01, type=VIP内场
+2026-06-27 00:08:14-ERROR-mcp_ticket.py-query_concert-178: 演唱会查询异常: (1046, 'No database selected')
+2026-06-27 00:08:14-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=None
+2026-06-27 00:08:14-ERROR-mcp_ticket.py-query_flight-126: 机票查询异常: (1046, 'No database selected')
+2026-06-27 00:08:14-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=商务舱
+2026-06-27 00:08:14-ERROR-mcp_ticket.py-query_flight-126: 机票查询异常: (1046, 'No database selected')
+2026-06-27 00:08:14-INFO-mcp_ticket.py-query_train-34: 火车票查询: 火星→月球, date=2099-01-01, seat=None
+2026-06-27 00:08:14-ERROR-mcp_ticket.py-query_train-69: 火车票查询异常: (1046, 'No database selected')
+2026-06-27 00:08:15-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=None
+2026-06-27 00:08:15-ERROR-mcp_ticket.py-query_train-69: 火车票查询异常: (1046, 'No database selected')
+2026-06-27 00:08:15-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=二等座
+2026-06-27 00:08:15-ERROR-mcp_ticket.py-query_train-69: 火车票查询异常: (1046, 'No database selected')
+2026-06-27 00:08:15-INFO-test_mcpserver.py-_get_session-51: [MCP] 127.0.0.1:5003 session=8a82eb680174471fb3ade2dd7747fc8b
+2026-06-27 00:08:15-INFO-mcp_trip.py-order_car_rental-247: 租车预定: date=2026-05-01, type=SUV, num=2
+2026-06-27 00:08:15-INFO-mcp_trip.py-order_insurance-299: 保险购买: type=综合型, date=2026-06-01, num=1
+2026-06-27 00:08:15-INFO-mcp_trip.py-order_tour_group-273: 旅游团报名: date=2026-06-05, tour=川西小环线三日游, num=3
+2026-06-27 00:08:15-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 不存在城市→不存在城市, date=2099-01-01, type=None
+2026-06-27 00:08:15-WARNING-mysql_manager.py-ensure_connection-47: MySQL 连接已断开，正在重连...
+2026-06-27 00:08:15-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306 ...
+2026-06-27 00:08:15-INFO-mysql_manager.py-_connect-32: MySQL 连接成功
+2026-06-27 00:08:15-ERROR-mcp_trip.py-query_car_rental-141: 租车查询异常: (1046, 'No database selected')
+2026-06-27 00:08:15-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=None
+2026-06-27 00:08:15-ERROR-mcp_trip.py-query_car_rental-141: 租车查询异常: (1046, 'No database selected')
+2026-06-27 00:08:15-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=SUV
+2026-06-27 00:08:15-ERROR-mcp_trip.py-query_car_rental-141: 租车查询异常: (1046, 'No database selected')
+2026-06-27 00:08:15-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=None
+2026-06-27 00:08:15-ERROR-mcp_trip.py-query_insurance-226: 保险查询异常: (1046, 'No database selected')
+2026-06-27 00:08:15-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=综合型
+2026-06-27 00:08:15-ERROR-mcp_trip.py-query_insurance-226: 保险查询异常: (1046, 'No database selected')
+2026-06-27 00:08:15-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='想看雪山的短途旅行', city='None'
+2026-06-27 00:08:15-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='海岛沙滩阳光度假', city='None'
+2026-06-27 00:08:15-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='历史文化之旅', city='None'
+2026-06-27 00:08:16-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='大熊猫', city='成都'
+2026-06-27 00:08:16-INFO-test_mcpserver.py-_get_session-51: [MCP] 127.0.0.1:5001 session=5c0f9e7b6bc14011bab7329d7dc02b3b
+2026-06-27 00:08:16-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-03
+2026-06-27 00:08:16-WARNING-mysql_manager.py-ensure_connection-47: MySQL 连接已断开，正在重连...
+2026-06-27 00:08:16-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306 ...
+2026-06-27 00:08:16-INFO-mysql_manager.py-_connect-32: MySQL 连接成功
+2026-06-27 00:08:16-ERROR-mcp_weather.py-query_weather-59: 天气查询异常: (1046, 'No database selected')
+2026-06-27 00:08:16-INFO-mcp_weather.py-query_weather-32: 天气查询: city=不存在城市XYZ, 2099-01-01 ~ 2099-01-02
+2026-06-27 00:08:16-ERROR-mcp_weather.py-query_weather-59: 天气查询异常: (1046, 'No database selected')
+2026-06-27 00:08:16-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-27 00:08:16-ERROR-mcp_weather.py-query_weather-59: 天气查询异常: (1046, 'No database selected')
+2026-06-27 00:08:44-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-27 00:08:44-ERROR-mcp_weather.py-query_weather-59: 天气查询异常: (1046, 'No database selected')
+2026-06-27 00:09:17-INFO-test_mcpserver.py-_get_session-51: [MCP] 127.0.0.1:5002 session=d941eaf92d294fabaa26f67e432ab374
+2026-06-27 00:09:17-INFO-mcp_ticket.py-order_concert-257: 演出票预定: date=2026-05-01, artist=薛之谦, venue=成都东安湖体育公园, type=VIP内场, num=2
+2026-06-27 00:09:17-INFO-mcp_ticket.py-order_flight-226: 机票预定: date=2026-05-01, flight=CA4116, cabin=商务舱, num=1
+2026-06-27 00:09:17-INFO-mcp_ticket.py-order_train-198: 火车票预定: date=2026-05-01, train=G351, seat=二等座, num=2
+2026-06-27 00:09:17-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=薛之谦, date=2026-05-01, type=None
+2026-06-27 00:09:17-ERROR-mcp_ticket.py-query_concert-178: 演唱会查询异常: (1046, 'No database selected')
+2026-06-27 00:09:17-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=邓紫棋, date=2026-05-01, type=VIP内场
+2026-06-27 00:09:17-ERROR-mcp_ticket.py-query_concert-178: 演唱会查询异常: (1046, 'No database selected')
+2026-06-27 00:09:17-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=None
+2026-06-27 00:09:17-ERROR-mcp_ticket.py-query_flight-126: 机票查询异常: (1046, 'No database selected')
+2026-06-27 00:09:17-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=商务舱
+2026-06-27 00:09:17-ERROR-mcp_ticket.py-query_flight-126: 机票查询异常: (1046, 'No database selected')
+2026-06-27 00:09:17-INFO-mcp_ticket.py-query_train-34: 火车票查询: 火星→月球, date=2099-01-01, seat=None
+2026-06-27 00:09:17-ERROR-mcp_ticket.py-query_train-69: 火车票查询异常: (1046, 'No database selected')
+2026-06-27 00:09:17-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=None
+2026-06-27 00:09:17-ERROR-mcp_ticket.py-query_train-69: 火车票查询异常: (1046, 'No database selected')
+2026-06-27 00:09:17-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=二等座
+2026-06-27 00:09:17-ERROR-mcp_ticket.py-query_train-69: 火车票查询异常: (1046, 'No database selected')
+2026-06-27 00:09:17-INFO-test_mcpserver.py-_get_session-51: [MCP] 127.0.0.1:5003 session=cb61e51198234382bf55ea066847df07
+2026-06-27 00:09:17-INFO-mcp_trip.py-order_car_rental-247: 租车预定: date=2026-05-01, type=SUV, num=2
+2026-06-27 00:09:17-INFO-mcp_trip.py-order_insurance-299: 保险购买: type=综合型, date=2026-06-01, num=1
+2026-06-27 00:09:17-INFO-mcp_trip.py-order_tour_group-273: 旅游团报名: date=2026-06-05, tour=川西小环线三日游, num=3
+2026-06-27 00:09:17-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 不存在城市→不存在城市, date=2099-01-01, type=None
+2026-06-27 00:09:17-ERROR-mcp_trip.py-query_car_rental-141: 租车查询异常: (1046, 'No database selected')
+2026-06-27 00:09:17-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=None
+2026-06-27 00:09:17-ERROR-mcp_trip.py-query_car_rental-141: 租车查询异常: (1046, 'No database selected')
+2026-06-27 00:09:17-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=SUV
+2026-06-27 00:09:17-ERROR-mcp_trip.py-query_car_rental-141: 租车查询异常: (1046, 'No database selected')
+2026-06-27 00:09:17-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=None
+2026-06-27 00:09:17-ERROR-mcp_trip.py-query_insurance-226: 保险查询异常: (1046, 'No database selected')
+2026-06-27 00:09:17-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=综合型
+2026-06-27 00:09:17-ERROR-mcp_trip.py-query_insurance-226: 保险查询异常: (1046, 'No database selected')
+2026-06-27 00:09:17-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='想看雪山的短途旅行', city='None'
+2026-06-27 00:09:18-INFO-test_mcpserver.py-test_query_tour_group-314: 旅游团(雪山): 5 条
+2026-06-27 00:09:18-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='海岛沙滩阳光度假', city='None'
+2026-06-27 00:09:18-INFO-test_mcpserver.py-test_query_tour_group_beach-345: 旅游团(海岛): 5 条
+2026-06-27 00:09:18-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='历史文化之旅', city='None'
+2026-06-27 00:09:19-INFO-test_mcpserver.py-test_query_tour_group_historical-335: 旅游团(历史文化): 5 条
+2026-06-27 00:09:19-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='大熊猫', city='成都'
+2026-06-27 00:09:19-INFO-test_mcpserver.py-test_query_tour_group_with_city-325: 旅游团(熊猫+成都): 5 条
+2026-06-27 00:09:19-INFO-test_mcpserver.py-_get_session-51: [MCP] 127.0.0.1:5001 session=4af1fac016fa4a799e0ceeca0cfd5c30
+2026-06-27 00:09:19-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-03
+2026-06-27 00:09:19-ERROR-mcp_weather.py-query_weather-59: 天气查询异常: (1046, 'No database selected')
+2026-06-27 00:09:19-INFO-mcp_weather.py-query_weather-32: 天气查询: city=不存在城市XYZ, 2099-01-01 ~ 2099-01-02
+2026-06-27 00:09:19-ERROR-mcp_weather.py-query_weather-59: 天气查询异常: (1046, 'No database selected')
+2026-06-27 00:09:19-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-27 00:09:19-ERROR-mcp_weather.py-query_weather-59: 天气查询异常: (1046, 'No database selected')
+2026-06-27 00:09:57-INFO-test_mcpserver.py-_get_session-51: [MCP] 127.0.0.1:5002 session=a81137616eba4716a177f255cae47cd6
+2026-06-27 00:09:57-INFO-mcp_ticket.py-order_concert-257: 演出票预定: date=2026-05-01, artist=薛之谦, venue=成都东安湖体育公园, type=VIP内场, num=2
+2026-06-27 00:09:57-INFO-mcp_ticket.py-order_flight-226: 机票预定: date=2026-05-01, flight=CA4116, cabin=商务舱, num=1
+2026-06-27 00:09:58-INFO-mcp_ticket.py-order_train-198: 火车票预定: date=2026-05-01, train=G351, seat=二等座, num=2
+2026-06-27 00:09:58-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=薛之谦, date=2026-05-01, type=None
+2026-06-27 00:09:58-ERROR-mcp_ticket.py-query_concert-178: 演唱会查询异常: (1046, 'No database selected')
+2026-06-27 00:09:58-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=邓紫棋, date=2026-05-01, type=VIP内场
+2026-06-27 00:09:58-ERROR-mcp_ticket.py-query_concert-178: 演唱会查询异常: (1046, 'No database selected')
+2026-06-27 00:09:58-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=None
+2026-06-27 00:09:58-ERROR-mcp_ticket.py-query_flight-126: 机票查询异常: (1046, 'No database selected')
+2026-06-27 00:09:58-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=商务舱
+2026-06-27 00:09:58-ERROR-mcp_ticket.py-query_flight-126: 机票查询异常: (1046, 'No database selected')
+2026-06-27 00:09:58-INFO-mcp_ticket.py-query_train-34: 火车票查询: 火星→月球, date=2099-01-01, seat=None
+2026-06-27 00:09:58-ERROR-mcp_ticket.py-query_train-69: 火车票查询异常: (1046, 'No database selected')
+2026-06-27 00:09:58-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=None
+2026-06-27 00:09:58-ERROR-mcp_ticket.py-query_train-69: 火车票查询异常: (1046, 'No database selected')
+2026-06-27 00:09:58-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=二等座
+2026-06-27 00:09:58-ERROR-mcp_ticket.py-query_train-69: 火车票查询异常: (1046, 'No database selected')
+2026-06-27 00:09:58-INFO-test_mcpserver.py-_get_session-51: [MCP] 127.0.0.1:5003 session=81d1aba379774ec4af27fc90c46a62d8
+2026-06-27 00:09:58-INFO-mcp_trip.py-order_car_rental-247: 租车预定: date=2026-05-01, type=SUV, num=2
+2026-06-27 00:09:58-INFO-mcp_trip.py-order_insurance-299: 保险购买: type=综合型, date=2026-06-01, num=1
+2026-06-27 00:09:58-INFO-mcp_trip.py-order_tour_group-273: 旅游团报名: date=2026-06-05, tour=川西小环线三日游, num=3
+2026-06-27 00:09:58-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 不存在城市→不存在城市, date=2099-01-01, type=None
+2026-06-27 00:09:58-ERROR-mcp_trip.py-query_car_rental-141: 租车查询异常: (1046, 'No database selected')
+2026-06-27 00:09:58-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=None
+2026-06-27 00:09:58-ERROR-mcp_trip.py-query_car_rental-141: 租车查询异常: (1046, 'No database selected')
+2026-06-27 00:09:58-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=SUV
+2026-06-27 00:09:58-ERROR-mcp_trip.py-query_car_rental-141: 租车查询异常: (1046, 'No database selected')
+2026-06-27 00:09:58-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=None
+2026-06-27 00:09:58-ERROR-mcp_trip.py-query_insurance-226: 保险查询异常: (1046, 'No database selected')
+2026-06-27 00:09:58-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=综合型
+2026-06-27 00:09:58-ERROR-mcp_trip.py-query_insurance-226: 保险查询异常: (1046, 'No database selected')
+2026-06-27 00:09:58-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='想看雪山的短途旅行', city='None'
+2026-06-27 00:09:58-INFO-test_mcpserver.py-test_query_tour_group-314: 旅游团(雪山): 5 条
+2026-06-27 00:09:58-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='海岛沙滩阳光度假', city='None'
+2026-06-27 00:09:59-INFO-test_mcpserver.py-test_query_tour_group_beach-345: 旅游团(海岛): 5 条
+2026-06-27 00:09:59-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='历史文化之旅', city='None'
+2026-06-27 00:09:59-INFO-test_mcpserver.py-test_query_tour_group_historical-335: 旅游团(历史文化): 5 条
+2026-06-27 00:09:59-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='大熊猫', city='成都'
+2026-06-27 00:09:59-INFO-test_mcpserver.py-test_query_tour_group_with_city-325: 旅游团(熊猫+成都): 5 条
+2026-06-27 00:09:59-INFO-test_mcpserver.py-_get_session-51: [MCP] 127.0.0.1:5001 session=131c010edadb4b438212c92fdc6d40c8
+2026-06-27 00:09:59-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-03
+2026-06-27 00:09:59-ERROR-mcp_weather.py-query_weather-59: 天气查询异常: (1046, 'No database selected')
+2026-06-27 00:09:59-INFO-mcp_weather.py-query_weather-32: 天气查询: city=不存在城市XYZ, 2099-01-01 ~ 2099-01-02
+2026-06-27 00:09:59-ERROR-mcp_weather.py-query_weather-59: 天气查询异常: (1046, 'No database selected')
+2026-06-27 00:09:59-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-27 00:09:59-ERROR-mcp_weather.py-query_weather-59: 天气查询异常: (1046, 'No database selected')
+2026-06-27 00:19:26-INFO-mcp_ticket.py-order_concert-257: 演出票预定: date=2026-05-01, artist=薛之谦, venue=成都东安湖体育公园, type=VIP内场, num=2
+2026-06-27 00:19:26-INFO-mcp_ticket.py-order_flight-226: 机票预定: date=2026-05-01, flight=CA4116, cabin=商务舱, num=1
+2026-06-27 00:19:26-INFO-mcp_ticket.py-order_train-198: 火车票预定: date=2026-05-01, train=G351, seat=二等座, num=2
+2026-06-27 00:19:26-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=薛之谦, date=2026-05-01, type=None
+2026-06-27 00:19:26-WARNING-mysql_manager.py-ensure_connection-47: MySQL 连接已断开，正在重连...
+2026-06-27 00:19:26-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306 ...
+2026-06-27 00:19:27-INFO-mysql_manager.py-_connect-32: MySQL 连接成功
+2026-06-27 00:19:27-ERROR-mcp_ticket.py-query_concert-178: 演唱会查询异常: (1046, 'No database selected')
+2026-06-27 00:19:27-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=邓紫棋, date=2026-05-01, type=VIP内场
+2026-06-27 00:19:27-ERROR-mcp_ticket.py-query_concert-178: 演唱会查询异常: (1046, 'No database selected')
+2026-06-27 00:19:27-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=None
+2026-06-27 00:19:27-ERROR-mcp_ticket.py-query_flight-126: 机票查询异常: (1046, 'No database selected')
+2026-06-27 00:19:27-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=商务舱
+2026-06-27 00:19:27-ERROR-mcp_ticket.py-query_flight-126: 机票查询异常: (1046, 'No database selected')
+2026-06-27 00:19:27-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=None
+2026-06-27 00:19:27-ERROR-mcp_ticket.py-query_train-69: 火车票查询异常: (1046, 'No database selected')
+2026-06-27 00:19:27-INFO-mcp_ticket.py-query_train-34: 火车票查询: 火星→月球, date=2099-01-01, seat=None
+2026-06-27 00:19:27-ERROR-mcp_ticket.py-query_train-69: 火车票查询异常: (1046, 'No database selected')
+2026-06-27 00:19:27-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=二等座
+2026-06-27 00:19:27-ERROR-mcp_ticket.py-query_train-69: 火车票查询异常: (1046, 'No database selected')
+2026-06-27 00:19:27-INFO-mcp_trip.py-order_car_rental-247: 租车预定: date=2026-05-01, type=SUV, num=2
+2026-06-27 00:19:27-INFO-mcp_trip.py-order_insurance-299: 保险购买: type=综合型, date=2026-06-01, num=1
+2026-06-27 00:19:27-INFO-mcp_trip.py-order_tour_group-273: 旅游团报名: date=2026-06-05, tour=川西小环线三日游, num=3
+2026-06-27 00:19:27-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=None
+2026-06-27 00:19:27-WARNING-mysql_manager.py-ensure_connection-47: MySQL 连接已断开，正在重连...
+2026-06-27 00:19:27-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306 ...
+2026-06-27 00:19:27-INFO-mysql_manager.py-_connect-32: MySQL 连接成功
+2026-06-27 00:19:27-ERROR-mcp_trip.py-query_car_rental-141: 租车查询异常: (1046, 'No database selected')
+2026-06-27 00:19:27-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 不存在→不存在, date=2099-01-01, type=None
+2026-06-27 00:19:27-ERROR-mcp_trip.py-query_car_rental-141: 租车查询异常: (1046, 'No database selected')
+2026-06-27 00:19:27-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=SUV
+2026-06-27 00:19:27-ERROR-mcp_trip.py-query_car_rental-141: 租车查询异常: (1046, 'No database selected')
+2026-06-27 00:19:27-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=None
+2026-06-27 00:19:27-ERROR-mcp_trip.py-query_insurance-226: 保险查询异常: (1046, 'No database selected')
+2026-06-27 00:19:27-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=综合型
+2026-06-27 00:19:27-ERROR-mcp_trip.py-query_insurance-226: 保险查询异常: (1046, 'No database selected')
+2026-06-27 00:19:27-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='海岛沙滩阳光度假', city='None'
+2026-06-27 00:19:27-INFO-test_mcpserver.py-test_tour_group_beach-169: 旅游团(海岛): 5 条
+2026-06-27 00:19:27-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='历史文化之旅', city='None'
+2026-06-27 00:19:27-INFO-test_mcpserver.py-test_tour_group_history-161: 旅游团(历史文化): 5 条
+2026-06-27 00:19:27-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='大熊猫', city='成都'
+2026-06-27 00:19:28-INFO-test_mcpserver.py-test_tour_group_panda_chengdu-153: 旅游团(熊猫+成都): 5 条
+2026-06-27 00:19:28-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='想看雪山的短途旅行', city='None'
+2026-06-27 00:19:28-INFO-test_mcpserver.py-test_tour_group_snow-145: 旅游团(雪山): 5 条
+2026-06-27 00:19:28-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-27 00:19:28-WARNING-mysql_manager.py-ensure_connection-47: MySQL 连接已断开，正在重连...
+2026-06-27 00:19:28-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306 ...
+2026-06-27 00:19:28-INFO-mysql_manager.py-_connect-32: MySQL 连接成功
+2026-06-27 00:19:28-ERROR-mcp_weather.py-query_weather-59: 天气查询异常: (1046, 'No database selected')
+2026-06-27 00:19:28-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-03
+2026-06-27 00:19:28-ERROR-mcp_weather.py-query_weather-59: 天气查询异常: (1046, 'No database selected')
+2026-06-27 00:19:28-INFO-mcp_weather.py-query_weather-32: 天气查询: city=不存在XYZ, 2099-01-01 ~ 2099-01-02
+2026-06-27 00:19:28-ERROR-mcp_weather.py-query_weather-59: 天气查询异常: (1046, 'No database selected')
+2026-06-27 00:20:32-INFO-mcp_ticket.py-order_concert-257: 演出票预定: date=2026-05-01, artist=薛之谦, venue=成都东安湖体育公园, type=VIP内场, num=2
+2026-06-27 00:20:44-INFO-mcp_ticket.py-order_concert-257: 演出票预定: date=2026-05-01, artist=薛之谦, venue=成都东安湖体育公园, type=VIP内场, num=2
+2026-06-27 00:20:44-INFO-mcp_ticket.py-order_flight-226: 机票预定: date=2026-05-01, flight=CA4116, cabin=商务舱, num=1
+2026-06-27 00:20:44-INFO-mcp_ticket.py-order_train-198: 火车票预定: date=2026-05-01, train=G351, seat=二等座, num=2
+2026-06-27 00:20:44-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=薛之谦, date=2026-05-01, type=None
+2026-06-27 00:20:44-WARNING-mysql_manager.py-ensure_connection-47: MySQL 连接已断开，正在重连...
+2026-06-27 00:20:44-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306 ...
+2026-06-27 00:20:44-INFO-mysql_manager.py-_connect-32: MySQL 连接成功
+2026-06-27 00:20:44-ERROR-mcp_ticket.py-query_concert-178: 演唱会查询异常: (1046, 'No database selected')
+2026-06-27 00:20:44-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=邓紫棋, date=2026-05-01, type=VIP内场
+2026-06-27 00:20:44-ERROR-mcp_ticket.py-query_concert-178: 演唱会查询异常: (1046, 'No database selected')
+2026-06-27 00:20:44-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=None
+2026-06-27 00:20:44-ERROR-mcp_ticket.py-query_flight-126: 机票查询异常: (1046, 'No database selected')
+2026-06-27 00:20:44-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=商务舱
+2026-06-27 00:20:44-ERROR-mcp_ticket.py-query_flight-126: 机票查询异常: (1046, 'No database selected')
+2026-06-27 00:20:44-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=None
+2026-06-27 00:20:44-ERROR-mcp_ticket.py-query_train-69: 火车票查询异常: (1046, 'No database selected')
+2026-06-27 00:20:44-INFO-mcp_ticket.py-query_train-34: 火车票查询: 火星→月球, date=2099-01-01, seat=None
+2026-06-27 00:20:44-ERROR-mcp_ticket.py-query_train-69: 火车票查询异常: (1046, 'No database selected')
+2026-06-27 00:20:44-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=二等座
+2026-06-27 00:20:44-ERROR-mcp_ticket.py-query_train-69: 火车票查询异常: (1046, 'No database selected')
+2026-06-27 00:20:44-INFO-mcp_trip.py-order_car_rental-247: 租车预定: date=2026-05-01, type=SUV, num=2
+2026-06-27 00:20:44-INFO-mcp_trip.py-order_insurance-299: 保险购买: type=综合型, date=2026-06-01, num=1
+2026-06-27 00:20:44-INFO-mcp_trip.py-order_tour_group-273: 旅游团报名: date=2026-06-05, tour=川西小环线三日游, num=3
+2026-06-27 00:20:44-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=None
+2026-06-27 00:20:44-WARNING-mysql_manager.py-ensure_connection-47: MySQL 连接已断开，正在重连...
+2026-06-27 00:20:44-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306 ...
+2026-06-27 00:20:44-INFO-mysql_manager.py-_connect-32: MySQL 连接成功
+2026-06-27 00:20:44-ERROR-mcp_trip.py-query_car_rental-141: 租车查询异常: (1046, 'No database selected')
+2026-06-27 00:20:44-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 不存在→不存在, date=2099-01-01, type=None
+2026-06-27 00:20:44-ERROR-mcp_trip.py-query_car_rental-141: 租车查询异常: (1046, 'No database selected')
+2026-06-27 00:20:44-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=SUV
+2026-06-27 00:20:44-ERROR-mcp_trip.py-query_car_rental-141: 租车查询异常: (1046, 'No database selected')
+2026-06-27 00:20:44-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=None
+2026-06-27 00:20:44-ERROR-mcp_trip.py-query_insurance-226: 保险查询异常: (1046, 'No database selected')
+2026-06-27 00:20:44-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=综合型
+2026-06-27 00:20:44-ERROR-mcp_trip.py-query_insurance-226: 保险查询异常: (1046, 'No database selected')
+2026-06-27 00:20:44-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='海岛沙滩阳光度假', city='None'
+2026-06-27 00:20:45-INFO-test_mcpserver.py-test_tour_group_beach-169: 旅游团(海岛): 5 条
+2026-06-27 00:20:45-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='历史文化之旅', city='None'
+2026-06-27 00:20:45-INFO-test_mcpserver.py-test_tour_group_history-161: 旅游团(历史文化): 5 条
+2026-06-27 00:20:45-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='大熊猫', city='成都'
+2026-06-27 00:20:45-INFO-test_mcpserver.py-test_tour_group_panda_chengdu-153: 旅游团(熊猫+成都): 5 条
+2026-06-27 00:20:45-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='想看雪山的短途旅行', city='None'
+2026-06-27 00:20:46-INFO-test_mcpserver.py-test_tour_group_snow-145: 旅游团(雪山): 5 条
+2026-06-27 00:20:46-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-27 00:20:46-WARNING-mysql_manager.py-ensure_connection-47: MySQL 连接已断开，正在重连...
+2026-06-27 00:20:46-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306 ...
+2026-06-27 00:20:46-INFO-mysql_manager.py-_connect-32: MySQL 连接成功
+2026-06-27 00:20:46-ERROR-mcp_weather.py-query_weather-59: 天气查询异常: (1046, 'No database selected')
+2026-06-27 00:20:46-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-03
+2026-06-27 00:20:46-ERROR-mcp_weather.py-query_weather-59: 天气查询异常: (1046, 'No database selected')
+2026-06-27 00:20:46-INFO-mcp_weather.py-query_weather-32: 天气查询: city=不存在XYZ, 2099-01-01 ~ 2099-01-02
+2026-06-27 00:20:46-ERROR-mcp_weather.py-query_weather-59: 天气查询异常: (1046, 'No database selected')
+2026-06-27 00:24:02-INFO-mcp_ticket.py-order_concert-257: 演出票预定: date=2026-05-01, artist=薛之谦, venue=成都东安湖体育公园, type=VIP内场, num=2
+2026-06-27 00:24:02-INFO-mcp_ticket.py-order_flight-226: 机票预定: date=2026-05-01, flight=CA4116, cabin=商务舱, num=1
+2026-06-27 00:24:02-INFO-mcp_ticket.py-order_train-198: 火车票预定: date=2026-05-01, train=G351, seat=二等座, num=2
+2026-06-27 00:24:02-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=薛之谦, date=2026-05-01, type=None
+2026-06-27 00:24:02-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:24:02-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:24:02-INFO-test_mcpserver.py-test_concert-81: 演唱会: 6 条
+2026-06-27 00:24:02-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=邓紫棋, date=2026-05-01, type=VIP内场
+2026-06-27 00:24:02-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:24:02-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:24:02-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=None
+2026-06-27 00:24:02-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:24:02-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:24:02-INFO-test_mcpserver.py-test_flight-70: 机票: 20 条
+2026-06-27 00:24:02-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=商务舱
+2026-06-27 00:24:02-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:24:02-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:24:02-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=None
+2026-06-27 00:24:02-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:24:02-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:24:02-INFO-test_mcpserver.py-test_train-55: 火车票: 15 条
+2026-06-27 00:24:02-INFO-mcp_ticket.py-query_train-34: 火车票查询: 火星→月球, date=2099-01-01, seat=None
+2026-06-27 00:24:02-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:24:02-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:24:02-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=二等座
+2026-06-27 00:24:02-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:24:02-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:24:02-INFO-mcp_trip.py-order_car_rental-247: 租车预定: date=2026-05-01, type=SUV, num=2
+2026-06-27 00:24:02-INFO-mcp_trip.py-order_insurance-299: 保险购买: type=综合型, date=2026-06-01, num=1
+2026-06-27 00:24:02-INFO-mcp_trip.py-order_tour_group-273: 旅游团报名: date=2026-06-05, tour=川西小环线三日游, num=3
+2026-06-27 00:24:02-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=None
+2026-06-27 00:24:02-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:24:02-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:24:02-INFO-test_mcpserver.py-test_car_rental-115: 租车: 16 条
+2026-06-27 00:24:02-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 不存在→不存在, date=2099-01-01, type=None
+2026-06-27 00:24:02-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:24:02-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:24:02-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=SUV
+2026-06-27 00:24:02-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:24:02-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:24:02-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=None
+2026-06-27 00:24:02-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:24:02-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:24:02-INFO-test_mcpserver.py-test_insurance_all-130: 保险: 13 条
+2026-06-27 00:24:02-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=综合型
+2026-06-27 00:24:02-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:24:02-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:24:03-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:24:03-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:24:03-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='海岛沙滩阳光度假', city='None'
+2026-06-27 00:24:03-INFO-test_mcpserver.py-test_tour_group_beach-169: 旅游团(海岛): 5 条
+2026-06-27 00:24:03-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='历史文化之旅', city='None'
+2026-06-27 00:24:03-INFO-test_mcpserver.py-test_tour_group_history-161: 旅游团(历史文化): 5 条
+2026-06-27 00:24:03-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='大熊猫', city='成都'
+2026-06-27 00:24:03-INFO-test_mcpserver.py-test_tour_group_panda_chengdu-153: 旅游团(熊猫+成都): 5 条
+2026-06-27 00:24:03-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='想看雪山的短途旅行', city='None'
+2026-06-27 00:24:04-INFO-test_mcpserver.py-test_tour_group_snow-145: 旅游团(雪山): 5 条
+2026-06-27 00:24:04-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-27 00:24:04-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:24:04-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:24:04-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:24:04-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:24:04-INFO-test_mcpserver.py-test_query_chengdu-35: 天气: 1 条
+2026-06-27 00:24:04-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-03
+2026-06-27 00:24:04-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:24:04-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:24:04-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:24:04-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:24:04-INFO-mcp_weather.py-query_weather-32: 天气查询: city=不存在XYZ, 2099-01-01 ~ 2099-01-02
+2026-06-27 00:24:04-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:24:04-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:24:04-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:24:04-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:27:07-INFO-mcp_ticket.py-order_concert-257: 演出票预定: date=2026-05-01, artist=薛之谦, venue=成都东安湖体育公园, type=VIP内场, num=2
+2026-06-27 00:27:07-INFO-mcp_ticket.py-order_flight-226: 机票预定: date=2026-05-01, flight=CA4116, cabin=商务舱, num=1
+2026-06-27 00:27:07-INFO-mcp_ticket.py-order_train-198: 火车票预定: date=2026-05-01, train=G351, seat=二等座, num=2
+2026-06-27 00:27:07-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=薛之谦, date=2026-05-01, type=None
+2026-06-27 00:27:07-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:27:07-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:27:07-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:27:07-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:27:07-INFO-test_mcpserver.py-test_concert-81: 演唱会: 6 条
+2026-06-27 00:27:07-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=邓紫棋, date=2026-05-01, type=VIP内场
+2026-06-27 00:27:07-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:27:07-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:27:07-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:27:07-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:27:07-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=None
+2026-06-27 00:27:07-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:27:07-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:27:07-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:27:07-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:27:07-INFO-test_mcpserver.py-test_flight-70: 机票: 20 条
+2026-06-27 00:27:07-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=商务舱
+2026-06-27 00:27:07-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:27:07-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:27:08-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:27:08-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:27:08-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=None
+2026-06-27 00:27:08-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:27:08-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:27:08-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:27:08-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:27:08-INFO-test_mcpserver.py-test_train-55: 火车票: 15 条
+2026-06-27 00:27:08-INFO-mcp_ticket.py-query_train-34: 火车票查询: 火星→月球, date=2099-01-01, seat=None
+2026-06-27 00:27:08-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:27:08-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:27:08-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:27:08-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:27:08-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=二等座
+2026-06-27 00:27:08-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:27:08-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:27:08-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:27:08-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:27:08-INFO-mcp_trip.py-order_car_rental-247: 租车预定: date=2026-05-01, type=SUV, num=2
+2026-06-27 00:27:08-INFO-mcp_trip.py-order_insurance-299: 保险购买: type=综合型, date=2026-06-01, num=1
+2026-06-27 00:27:08-INFO-mcp_trip.py-order_tour_group-273: 旅游团报名: date=2026-06-05, tour=川西小环线三日游, num=3
+2026-06-27 00:27:08-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=None
+2026-06-27 00:27:08-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:27:08-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:27:08-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:27:08-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:27:08-INFO-test_mcpserver.py-test_car_rental-115: 租车: 16 条
+2026-06-27 00:27:08-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 不存在→不存在, date=2099-01-01, type=None
+2026-06-27 00:27:08-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:27:08-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:27:08-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:27:08-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:27:08-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=SUV
+2026-06-27 00:27:08-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:27:08-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:27:08-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:27:08-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:27:08-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=None
+2026-06-27 00:27:08-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:27:08-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:27:08-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:27:08-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:27:08-INFO-test_mcpserver.py-test_insurance_all-130: 保险: 13 条
+2026-06-27 00:27:08-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=综合型
+2026-06-27 00:27:08-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:27:08-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:27:08-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:27:08-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:27:08-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='海岛沙滩阳光度假', city='None'
+2026-06-27 00:27:08-INFO-test_mcpserver.py-test_tour_group_beach-169: 旅游团(海岛): 5 条
+2026-06-27 00:27:08-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='历史文化之旅', city='None'
+2026-06-27 00:27:08-INFO-test_mcpserver.py-test_tour_group_history-161: 旅游团(历史文化): 5 条
+2026-06-27 00:27:08-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='大熊猫', city='成都'
+2026-06-27 00:27:09-INFO-test_mcpserver.py-test_tour_group_panda_chengdu-153: 旅游团(熊猫+成都): 5 条
+2026-06-27 00:27:09-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='想看雪山的短途旅行', city='None'
+2026-06-27 00:27:09-INFO-test_mcpserver.py-test_tour_group_snow-145: 旅游团(雪山): 5 条
+2026-06-27 00:27:09-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-27 00:27:09-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:27:09-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:27:09-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:27:09-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:27:09-INFO-test_mcpserver.py-test_query_chengdu-35: 天气: 1 条
+2026-06-27 00:27:09-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-03
+2026-06-27 00:27:09-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:27:09-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:27:09-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:27:09-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 00:27:09-INFO-mcp_weather.py-query_weather-32: 天气查询: city=不存在XYZ, 2099-01-01 ~ 2099-01-02
+2026-06-27 00:27:09-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 00:27:09-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 00:27:09-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 00:27:09-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 10:19:52-INFO-mcp_weather.py-<module>-74: 天气MCP服务器启动: 127.0.0.1:5001
+2026-06-27 10:20:01-INFO-a2a_weather.py-<module>-173: Weather A2A MCP Flask服务启动 127.0.0.1:6001
+2026-06-27 10:28:24-INFO-a2a_weather.py-<module>-198: Weather A2A MCP Flask服务启动 127.0.0.1:6001
+2026-06-27 10:42:43-INFO-a2a_weather.py-<module>-166: Weather A2A MCP Flask服务启动 127.0.0.1:6001
+2026-06-27 10:46:05-INFO-a2a_weather.py-<module>-166: Weather A2A MCP Flask服务启动 127.0.0.1:6001
+2026-06-27 11:06:23-INFO-a2a_weather.py-handle_task-230: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:06:23-ERROR-a2a_weather.py-query_weather-168: 天气 MCP 查询出错：Failed to convert MCP tool: Cannot import Tool class from LangChain
+2026-06-27 11:06:23-INFO-a2a_weather.py-handle_task-242: MCP 查询返回: {'status': 'error', 'message': '天气 MCP 查询出错：Failed to convert MCP tool: Cannot import Tool class from LangChain'}
+2026-06-27 11:06:23-INFO-a2a_weather.py-handle_task-230: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:06:23-ERROR-a2a_weather.py-query_weather-168: 天气 MCP 查询出错：Failed to convert MCP tool: Cannot import Tool class from LangChain
+2026-06-27 11:06:23-INFO-a2a_weather.py-handle_task-242: MCP 查询返回: {'status': 'error', 'message': '天气 MCP 查询出错：Failed to convert MCP tool: Cannot import Tool class from LangChain'}
+2026-06-27 11:06:23-INFO-a2a_weather.py-handle_task-230: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:06:23-ERROR-a2a_weather.py-query_weather-168: 天气 MCP 查询出错：Failed to convert MCP tool: Cannot import Tool class from LangChain
+2026-06-27 11:06:23-INFO-a2a_weather.py-handle_task-242: MCP 查询返回: {'status': 'error', 'message': '天气 MCP 查询出错：Failed to convert MCP tool: Cannot import Tool class from LangChain'}
+2026-06-27 11:15:23-INFO-a2a_weather.py-handle_task-225: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:15:23-ERROR-a2a_weather.py-query_weather-155: 天气 MCP 查询出错：Failed to convert MCP tool: Cannot import Tool class from LangChain
+2026-06-27 11:15:23-INFO-a2a_weather.py-handle_task-237: MCP 查询返回: {'status': 'error', 'message': '天气 MCP 查询出错：Failed to convert MCP tool: Cannot import Tool class from LangChain'}
+2026-06-27 11:15:23-INFO-a2a_weather.py-handle_task-225: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:15:23-ERROR-a2a_weather.py-query_weather-155: 天气 MCP 查询出错：Failed to convert MCP tool: Cannot import Tool class from LangChain
+2026-06-27 11:15:23-INFO-a2a_weather.py-handle_task-237: MCP 查询返回: {'status': 'error', 'message': '天气 MCP 查询出错：Failed to convert MCP tool: Cannot import Tool class from LangChain'}
+2026-06-27 11:15:23-INFO-a2a_weather.py-handle_task-225: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:15:23-ERROR-a2a_weather.py-query_weather-155: 天气 MCP 查询出错：Failed to convert MCP tool: Cannot import Tool class from LangChain
+2026-06-27 11:15:23-INFO-a2a_weather.py-handle_task-237: MCP 查询返回: {'status': 'error', 'message': '天气 MCP 查询出错：Failed to convert MCP tool: Cannot import Tool class from LangChain'}
+2026-06-27 11:17:15-INFO-a2a_weather.py-handle_task-225: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:17:15-ERROR-a2a_weather.py-query_weather-155: 天气 MCP 查询出错：Failed to convert MCP tool: Cannot import Tool class from LangChain
+2026-06-27 11:17:15-INFO-a2a_weather.py-handle_task-237: MCP 查询返回: {'status': 'error', 'message': '天气 MCP 查询出错：Failed to convert MCP tool: Cannot import Tool class from LangChain'}
+2026-06-27 11:17:15-INFO-a2a_weather.py-handle_task-225: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:17:15-ERROR-a2a_weather.py-query_weather-155: 天气 MCP 查询出错：Failed to convert MCP tool: Cannot import Tool class from LangChain
+2026-06-27 11:17:15-INFO-a2a_weather.py-handle_task-237: MCP 查询返回: {'status': 'error', 'message': '天气 MCP 查询出错：Failed to convert MCP tool: Cannot import Tool class from LangChain'}
+2026-06-27 11:17:15-INFO-a2a_weather.py-handle_task-225: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:17:15-ERROR-a2a_weather.py-query_weather-155: 天气 MCP 查询出错：Failed to convert MCP tool: Cannot import Tool class from LangChain
+2026-06-27 11:17:15-INFO-a2a_weather.py-handle_task-237: MCP 查询返回: {'status': 'error', 'message': '天气 MCP 查询出错：Failed to convert MCP tool: Cannot import Tool class from LangChain'}
+2026-06-27 11:17:59-INFO-mcp_weather.py-<module>-74: 天气MCP服务器启动: 127.0.0.1:5001
+2026-06-27 11:18:30-INFO-a2a_weather.py-handle_task-251: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:18:30-ERROR-a2a_weather.py-query_weather-181: 天气 MCP 查询出错：Failed to get tools from MCP server: Failed to get tools from MCP server: 404
+2026-06-27 11:18:30-INFO-a2a_weather.py-handle_task-263: MCP 查询返回: {'status': 'error', 'message': '天气 MCP 查询出错：Failed to get tools from MCP server: Failed to get tools from MCP server: 404'}
+2026-06-27 11:18:30-INFO-a2a_weather.py-handle_task-251: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:18:30-ERROR-a2a_weather.py-query_weather-181: 天气 MCP 查询出错：Failed to get tools from MCP server: Failed to get tools from MCP server: 404
+2026-06-27 11:18:30-INFO-a2a_weather.py-handle_task-263: MCP 查询返回: {'status': 'error', 'message': '天气 MCP 查询出错：Failed to get tools from MCP server: Failed to get tools from MCP server: 404'}
+2026-06-27 11:18:30-INFO-a2a_weather.py-handle_task-251: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:18:30-ERROR-a2a_weather.py-query_weather-181: 天气 MCP 查询出错：Failed to get tools from MCP server: Failed to get tools from MCP server: 404
+2026-06-27 11:18:30-INFO-a2a_weather.py-handle_task-263: MCP 查询返回: {'status': 'error', 'message': '天气 MCP 查询出错：Failed to get tools from MCP server: Failed to get tools from MCP server: 404'}
+2026-06-27 11:19:03-INFO-mcp_weather.py-<module>-74: 天气MCP服务器启动: 127.0.0.1:5001
+2026-06-27 11:21:01-INFO-mcp_weather.py-<module>-74: 天气MCP服务器启动: 127.0.0.1:5001
+2026-06-27 11:21:34-INFO-a2a_weather.py-handle_task-291: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:21:39-INFO-a2a_weather.py-handle_task-303: MCP 查询返回: {'status': 'success', 'message': '请问您想查询郑州哪一天或哪几天的天气呢？请提供具体的日期。'}
+2026-06-27 11:21:39-INFO-a2a_weather.py-handle_task-291: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:21:42-INFO-a2a_weather.py-handle_task-303: MCP 查询返回: {'status': 'success', 'message': '请问您想查询郑州哪一天或哪几天的天气呢？请提供具体的日期。如果需要查询今天、明天或者后天的天气，请告诉我。'}
+2026-06-27 11:21:42-INFO-a2a_weather.py-handle_task-291: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:21:45-INFO-a2a_weather.py-handle_task-303: MCP 查询返回: {'status': 'success', 'message': '请问您想查询郑州哪一天或哪几天的天气呢？请提供具体的日期。'}
+2026-06-27 11:22:48-INFO-mcp_weather.py-<module>-74: 天气MCP服务器启动: 127.0.0.1:5001
+2026-06-27 11:23:24-INFO-a2a_weather.py-handle_task-291: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:23:28-INFO-a2a_weather.py-handle_task-303: MCP 查询返回: {'status': 'success', 'message': '请问您想查询郑州哪一天或哪几天的天气呢？请提供具体的日期。如果需要查询今天以及未来几天的天气，也请明确告知。'}
+2026-06-27 11:23:28-INFO-a2a_weather.py-handle_task-291: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:23:32-INFO-a2a_weather.py-handle_task-303: MCP 查询返回: {'status': 'success', 'message': '请问您想查询郑州哪一天或哪几天的天气呢？请提供具体的日期。'}
+2026-06-27 11:23:32-INFO-a2a_weather.py-handle_task-291: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:23:34-INFO-a2a_weather.py-handle_task-303: MCP 查询返回: {'status': 'success', 'message': '请问您想查询郑州哪一天或哪几天的天气呢？请提供具体的日期。'}
+2026-06-27 11:27:30-INFO-mcp_weather.py-<module>-74: 天气MCP服务器启动: 127.0.0.1:5001
+2026-06-27 11:31:32-INFO-mcp_client.py-_init_session-138: MCP session initialized: 5c804ad117ff4955abe600cd751b0e6b
+2026-06-27 11:31:32-INFO-mcp_client.py-list_tools-171: MCP tools/list: found 1 tool(s)
+2026-06-27 11:31:32-INFO-mcp_client.py-get_langchain_tools-239: MCP tool adapted: query_weather
+2026-06-27 11:32:02-INFO-mcp_weather.py-<module>-74: 天气MCP服务器启动: 127.0.0.1:5001
+2026-06-27 11:32:49-INFO-a2a_weather.py-handle_task-255: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:32:49-INFO-mcp_client.py-_init_session-138: MCP session initialized: 65fdb586d4f84920849fda5bad09d2ef
+2026-06-27 11:32:49-INFO-mcp_client.py-list_tools-171: MCP tools/list: found 1 tool(s)
+2026-06-27 11:32:49-INFO-mcp_client.py-get_langchain_tools-239: MCP tool adapted: query_weather
+2026-06-27 11:32:52-INFO-a2a_weather.py-handle_task-267: MCP 查询返回: {'status': 'success', 'message': '请问您想查询郑州哪一天的天气呢？请提供具体的日期。如果需要查询今天或未来几天的天气，也请告诉我。'}
+2026-06-27 11:32:52-INFO-a2a_weather.py-handle_task-255: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:32:52-INFO-mcp_client.py-_init_session-138: MCP session initialized: aca7736444b64320bccec55a3b958325
+2026-06-27 11:32:52-INFO-mcp_client.py-list_tools-171: MCP tools/list: found 1 tool(s)
+2026-06-27 11:32:52-INFO-mcp_client.py-get_langchain_tools-239: MCP tool adapted: query_weather
+2026-06-27 11:32:54-INFO-a2a_weather.py-handle_task-267: MCP 查询返回: {'status': 'success', 'message': '请问您想查询郑州哪一天的天气呢？如果您需要查询多天，请提供具体的开始和结束日期。'}
+2026-06-27 11:32:54-INFO-a2a_weather.py-handle_task-255: 对话历史及用户问题: 请帮我查一下郑州的天气
+2026-06-27 11:32:54-INFO-mcp_client.py-_init_session-138: MCP session initialized: 663be18636784389b02b3939dbdaebce
+2026-06-27 11:32:54-INFO-mcp_client.py-list_tools-171: MCP tools/list: found 1 tool(s)
+2026-06-27 11:32:54-INFO-mcp_client.py-get_langchain_tools-239: MCP tool adapted: query_weather
+2026-06-27 11:32:58-INFO-a2a_weather.py-handle_task-267: MCP 查询返回: {'status': 'success', 'message': '请问您想查询郑州哪一天的天气呢？请提供具体的日期。如果需要查询今天以及未来几天的天气，也请告诉我具体范围。'}
+2026-06-27 11:34:35-INFO-mcp_weather.py-<module>-74: 天气MCP服务器启动: 127.0.0.1:5001
+2026-06-27 11:34:50-INFO-a2a_weather.py-handle_task-255: 对话历史及用户问题: 请帮我查一下郑州今天的天气
+2026-06-27 11:34:50-INFO-mcp_client.py-_init_session-138: MCP session initialized: c04c92a2b08d48d0817c59242e24c14a
+2026-06-27 11:34:50-INFO-mcp_client.py-list_tools-171: MCP tools/list: found 1 tool(s)
+2026-06-27 11:34:50-INFO-mcp_client.py-get_langchain_tools-239: MCP tool adapted: query_weather
+2026-06-27 11:34:54-INFO-mcp_weather.py-query_weather-32: 天气查询: city=郑州, 2026-06-27 ~ 2026-06-27
+2026-06-27 11:34:54-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 11:34:54-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 11:34:54-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 11:34:54-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 11:34:58-INFO-a2a_weather.py-handle_task-267: MCP 查询返回: {'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。如果您提供的城市和日期无误，可能是因为数据暂未更新或覆盖不到该地区。'}
+2026-06-27 11:34:58-INFO-a2a_weather.py-handle_task-255: 对话历史及用户问题: 请帮我查一下郑州今天的天气
+2026-06-27 11:34:58-INFO-mcp_client.py-_init_session-138: MCP session initialized: b00236530415423da8ee337e85fe9024
+2026-06-27 11:34:58-INFO-mcp_client.py-list_tools-171: MCP tools/list: found 1 tool(s)
+2026-06-27 11:34:58-INFO-mcp_client.py-get_langchain_tools-239: MCP tool adapted: query_weather
+2026-06-27 11:35:01-INFO-mcp_weather.py-query_weather-32: 天气查询: city=郑州, 2026-06-27 ~ 2026-06-27
+2026-06-27 11:35:01-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 11:35:01-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 11:35:01-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 11:35:01-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 11:35:04-INFO-a2a_weather.py-handle_task-267: MCP 查询返回: {'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。如果您确实需要查询郑州2026-06-27的天气信息，可能是因为数据暂未更新或不可用。可以稍后再试或者尝试查询其他日期的天气情况。'}
+2026-06-27 11:35:04-INFO-a2a_weather.py-handle_task-255: 对话历史及用户问题: 请帮我查一下郑州今天的天气
+2026-06-27 11:35:04-INFO-mcp_client.py-_init_session-138: MCP session initialized: 8bc96dcb44f643da82aad3b8802429b5
+2026-06-27 11:35:04-INFO-mcp_client.py-list_tools-171: MCP tools/list: found 1 tool(s)
+2026-06-27 11:35:04-INFO-mcp_client.py-get_langchain_tools-239: MCP tool adapted: query_weather
+2026-06-27 11:35:06-INFO-mcp_weather.py-query_weather-32: 天气查询: city=郑州, 2026-06-27 ~ 2026-06-27
+2026-06-27 11:35:06-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 11:35:06-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 11:35:07-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 11:35:07-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 11:35:08-INFO-a2a_weather.py-handle_task-267: MCP 查询返回: {'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。'}
+2026-06-27 11:58:22-INFO-a2a_weather.py-handle_task-132: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 11:58:22-ERROR-a2a_weather.py-query_weather-107: MCP(StreamableHTTP)天气查询异常：As of langchain-mcp-adapters 0.1.0, MultiServerMCPClient cannot be used as a context manager (e.g., async with MultiServerMCPClient(...)). Instead, you can do one of the following:
+1. client = MultiServerMCPClient(...)
+   tools = await client.get_tools()
+2. client = MultiServerMCPClient(...)
+   async with client.session(server_name) as session:
+       tools = await load_mcp_tools(session)
+2026-06-27 11:58:22-INFO-a2a_weather.py-handle_task-137: MCP工具返回结果：{'status': 'error', 'message': 'MCP(StreamableHTTP)天气查询异常：As of langchain-mcp-adapters 0.1.0, MultiServerMCPClient cannot be used as a context manager (e.g., async with MultiServerMCPClient(...)). Instead, you can do one of the following:\n1. client = MultiServerMCPClient(...)\n   tools = await client.get_tools()\n2. client = MultiServerMCPClient(...)\n   async with client.session(server_name) as session:\n       tools = await load_mcp_tools(session)'}
+2026-06-27 11:58:22-INFO-a2a_weather.py-handle_task-132: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 11:58:22-ERROR-a2a_weather.py-query_weather-107: MCP(StreamableHTTP)天气查询异常：As of langchain-mcp-adapters 0.1.0, MultiServerMCPClient cannot be used as a context manager (e.g., async with MultiServerMCPClient(...)). Instead, you can do one of the following:
+1. client = MultiServerMCPClient(...)
+   tools = await client.get_tools()
+2. client = MultiServerMCPClient(...)
+   async with client.session(server_name) as session:
+       tools = await load_mcp_tools(session)
+2026-06-27 11:58:22-INFO-a2a_weather.py-handle_task-137: MCP工具返回结果：{'status': 'error', 'message': 'MCP(StreamableHTTP)天气查询异常：As of langchain-mcp-adapters 0.1.0, MultiServerMCPClient cannot be used as a context manager (e.g., async with MultiServerMCPClient(...)). Instead, you can do one of the following:\n1. client = MultiServerMCPClient(...)\n   tools = await client.get_tools()\n2. client = MultiServerMCPClient(...)\n   async with client.session(server_name) as session:\n       tools = await load_mcp_tools(session)'}
+2026-06-27 11:58:22-INFO-a2a_weather.py-handle_task-132: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 11:58:22-ERROR-a2a_weather.py-query_weather-107: MCP(StreamableHTTP)天气查询异常：As of langchain-mcp-adapters 0.1.0, MultiServerMCPClient cannot be used as a context manager (e.g., async with MultiServerMCPClient(...)). Instead, you can do one of the following:
+1. client = MultiServerMCPClient(...)
+   tools = await client.get_tools()
+2. client = MultiServerMCPClient(...)
+   async with client.session(server_name) as session:
+       tools = await load_mcp_tools(session)
+2026-06-27 11:58:22-INFO-a2a_weather.py-handle_task-137: MCP工具返回结果：{'status': 'error', 'message': 'MCP(StreamableHTTP)天气查询异常：As of langchain-mcp-adapters 0.1.0, MultiServerMCPClient cannot be used as a context manager (e.g., async with MultiServerMCPClient(...)). Instead, you can do one of the following:\n1. client = MultiServerMCPClient(...)\n   tools = await client.get_tools()\n2. client = MultiServerMCPClient(...)\n   async with client.session(server_name) as session:\n       tools = await load_mcp_tools(session)'}
+2026-06-27 12:00:53-INFO-a2a_weather.py-handle_task-133: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:00:53-ERROR-a2a_weather.py-query_weather-108: MCP(StreamableHTTP)天气查询异常：unhandled errors in a TaskGroup (1 sub-exception)
+2026-06-27 12:00:53-INFO-a2a_weather.py-handle_task-138: MCP工具返回结果：{'status': 'error', 'message': 'MCP(StreamableHTTP)天气查询异常：unhandled errors in a TaskGroup (1 sub-exception)'}
+2026-06-27 12:00:53-INFO-a2a_weather.py-handle_task-133: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:00:53-ERROR-a2a_weather.py-query_weather-108: MCP(StreamableHTTP)天气查询异常：unhandled errors in a TaskGroup (1 sub-exception)
+2026-06-27 12:00:53-INFO-a2a_weather.py-handle_task-138: MCP工具返回结果：{'status': 'error', 'message': 'MCP(StreamableHTTP)天气查询异常：unhandled errors in a TaskGroup (1 sub-exception)'}
+2026-06-27 12:00:53-INFO-a2a_weather.py-handle_task-133: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:00:53-ERROR-a2a_weather.py-query_weather-108: MCP(StreamableHTTP)天气查询异常：unhandled errors in a TaskGroup (1 sub-exception)
+2026-06-27 12:00:53-INFO-a2a_weather.py-handle_task-138: MCP工具返回结果：{'status': 'error', 'message': 'MCP(StreamableHTTP)天气查询异常：unhandled errors in a TaskGroup (1 sub-exception)'}
+2026-06-27 12:02:44-INFO-a2a_weather.py-handle_task-133: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:02:44-ERROR-a2a_weather.py-handle_task-166: 任务处理全局异常：unhandled errors in a TaskGroup (1 sub-exception)
+2026-06-27 12:02:44-INFO-a2a_weather.py-handle_task-133: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:02:44-ERROR-a2a_weather.py-handle_task-166: 任务处理全局异常：unhandled errors in a TaskGroup (1 sub-exception)
+2026-06-27 12:02:44-INFO-a2a_weather.py-handle_task-133: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:02:44-ERROR-a2a_weather.py-handle_task-166: 任务处理全局异常：unhandled errors in a TaskGroup (1 sub-exception)
+2026-06-27 12:04:19-INFO-mcp_weather.py-<module>-74: 天气MCP服务器启动: 127.0.0.1:5001
+2026-06-27 12:04:37-INFO-a2a_weather.py-handle_task-133: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:04:37-ERROR-a2a_weather.py-handle_task-166: 任务处理全局异常：unhandled errors in a TaskGroup (1 sub-exception)
+2026-06-27 12:04:37-INFO-a2a_weather.py-handle_task-133: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:04:38-ERROR-a2a_weather.py-handle_task-166: 任务处理全局异常：unhandled errors in a TaskGroup (1 sub-exception)
+2026-06-27 12:04:38-INFO-a2a_weather.py-handle_task-133: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:04:38-ERROR-a2a_weather.py-handle_task-166: 任务处理全局异常：unhandled errors in a TaskGroup (1 sub-exception)
+2026-06-27 12:07:10-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:07:14-INFO-mcp_weather.py-query_weather-32: 天气查询: city=郑州, 2026-06-27 ~ 2026-06-27
+2026-06-27 12:07:14-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 12:07:14-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 12:07:14-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 12:07:15-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 12:07:15-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。'}
+2026-06-27 12:07:15-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:07:18-INFO-mcp_weather.py-query_weather-32: 天气查询: city=郑州, 2026-06-27 ~ 2026-06-27
+2026-06-27 12:07:18-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 12:07:18-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 12:07:18-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 12:07:18-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 12:07:19-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。'}
+2026-06-27 12:07:19-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:07:21-INFO-mcp_weather.py-query_weather-32: 天气查询: city=郑州, 2026-06-27 ~ 2026-06-27
+2026-06-27 12:07:21-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 12:07:21-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 12:07:21-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 12:07:21-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 12:07:22-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。'}
+2026-06-27 12:12:25-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:12:28-INFO-mcp_weather.py-query_weather-32: 天气查询: city=郑州, 2026-06-27 ~ 2026-06-27
+2026-06-27 12:12:28-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 12:12:28-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 12:12:28-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 12:12:28-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 12:12:29-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。'}
+2026-06-27 12:12:29-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:12:33-INFO-mcp_weather.py-query_weather-32: 天气查询: city=郑州, 2026-06-27 ~ 2026-06-27
+2026-06-27 12:12:33-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 12:12:33-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 12:12:33-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 12:12:33-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 12:12:34-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。'}
+2026-06-27 12:12:34-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:12:36-INFO-mcp_weather.py-query_weather-32: 天气查询: city=郑州, 2026-06-27 ~ 2026-06-27
+2026-06-27 12:12:36-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 12:12:36-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 12:12:36-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 12:12:36-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 12:12:37-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。'}
+2026-06-27 12:12:54-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:12:56-INFO-mcp_weather.py-query_weather-32: 天气查询: city=郑州, 2026-06-27 ~ 2026-06-27
+2026-06-27 12:12:56-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 12:12:56-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 12:12:56-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 12:12:56-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 12:12:58-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。'}
+2026-06-27 12:12:58-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:13:01-INFO-mcp_weather.py-query_weather-32: 天气查询: city=郑州, 2026-06-27 ~ 2026-06-27
+2026-06-27 12:13:01-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 12:13:01-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 12:13:01-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 12:13:01-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 12:13:02-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。'}
+2026-06-27 12:13:02-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:13:05-INFO-mcp_weather.py-query_weather-32: 天气查询: city=郑州, 2026-06-27 ~ 2026-06-27
+2026-06-27 12:13:05-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 12:13:05-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 12:13:06-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 12:13:06-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 12:13:06-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。'}
+2026-06-27 12:16:21-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:16:24-INFO-mcp_weather.py-query_weather-32: 天气查询: city=郑州, 2026-06-27 ~ 2026-06-27
+2026-06-27 12:16:24-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 12:16:24-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 12:16:24-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 12:16:24-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 12:16:25-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。'}
+2026-06-27 12:16:25-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:16:27-INFO-mcp_weather.py-query_weather-32: 天气查询: city=郑州, 2026-06-27 ~ 2026-06-27
+2026-06-27 12:16:27-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 12:16:27-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 12:16:27-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 12:16:27-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 12:16:28-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。'}
+2026-06-27 12:16:28-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:16:30-INFO-mcp_weather.py-query_weather-32: 天气查询: city=郑州, 2026-06-27 ~ 2026-06-27
+2026-06-27 12:16:30-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 12:16:30-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 12:16:30-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 12:16:30-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 12:16:31-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。'}
+2026-06-27 12:17:35-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:17:37-INFO-mcp_weather.py-query_weather-32: 天气查询: city=郑州, 2026-06-27 ~ 2026-06-27
+2026-06-27 12:17:37-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 12:17:37-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 12:17:37-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 12:17:37-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 12:17:38-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。'}
+2026-06-27 12:17:38-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:17:40-INFO-mcp_weather.py-query_weather-32: 天气查询: city=郑州, 2026-06-27 ~ 2026-06-27
+2026-06-27 12:17:40-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 12:17:40-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 12:17:40-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 12:17:40-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 12:17:41-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。'}
+2026-06-27 12:17:41-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：请帮我查一下郑州今天的天气
+2026-06-27 12:17:43-INFO-mcp_weather.py-query_weather-32: 天气查询: city=郑州, 2026-06-27 ~ 2026-06-27
+2026-06-27 12:17:43-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 12:17:43-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 12:17:43-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 12:17:43-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 12:17:44-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。'}
+2026-06-27 13:46:21-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：请帮我查一下郑州26年5月1日的天气
+2026-06-27 13:46:23-INFO-mcp_weather.py-query_weather-32: 天气查询: city=郑州, 2026-05-01 ~ 2026-05-01
+2026-06-27 13:46:23-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 13:46:23-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 13:46:23-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 13:46:23-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 13:46:25-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。'}
+2026-06-27 13:47:07-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：请帮我查一下成都26年5月1日的天气
+2026-06-27 13:47:09-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-27 13:47:09-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 13:47:09-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 13:47:09-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 13:47:09-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 13:47:14-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日成都的天气情况如下：\n\n- 白天天气：多云\n- 夜间天气：阴\n- 最高温度：28°C\n- 最低温度：18°C\n- 湿度：65%\n- 风向（白天）：东南风\n- 风力等级（白天）：2级\n- 风速（白天）：14公里/小时\n- 日出时间：06:18\n- 日落时间：19:32\n- 降水量：1.2毫米\n- 紫外线强度指数：6\n- 气压：1012百帕\n- 能见度：12公里\n- 云量：55%\n\n希望这些信息对您有所帮助！'}
+2026-06-27 13:48:29-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：请帮我查一下成都26年5月1日的天气
+2026-06-27 13:48:31-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-27 13:48:31-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 13:48:31-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 13:48:31-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 13:48:31-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 13:48:34-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日成都的天气情况如下：\n\n- 白天天气：多云\n- 夜间天气：阴\n- 最高温度：28°C\n- 最低温度：18°C\n- 湿度：65%\n- 风向（白天）：东南风\n- 风力等级（白天）：2级\n- 风速（白天）：14公里/小时\n- 日出时间：06:18\n- 日落时间：19:32\n- 降水量：1.2毫米\n- 紫外线强度指数：6\n- 气压：1012百帕\n- 能见度：12公里\n- 云量：55%\n\n希望这些信息对您有所帮助！'}
+2026-06-27 13:48:34-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：26年5月1日乐山
+2026-06-27 13:48:36-INFO-mcp_weather.py-query_weather-32: 天气查询: city=乐山, 2026-05-01 ~ 2026-05-01
+2026-06-27 13:48:36-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 13:48:36-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 13:48:36-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 13:48:36-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 13:48:40-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日乐山的天气情况如下：\n\n- 白天天气：晴\n- 夜间天气：晴\n- 最高温度：29°C\n- 最低温度：19°C\n- 湿度：55%\n- 风向（白天）：南风\n- 风力等级（白天）：1级\n- 风速（白天）：10公里/小时\n- 日出时间：06:16\n- 日落时间：19:30\n- 降水量：0.0毫米\n- 紫外线强度指数：7\n- 气压：1013百帕\n- 能见度：15公里\n- 云量：30%\n\n祝您生活愉快！'}
+2026-06-27 13:49:40-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：请帮我查一下成都26年5月1日的天气
+2026-06-27 13:49:43-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-27 13:49:43-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 13:49:43-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 13:49:43-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 13:49:43-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 13:49:46-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日成都的天气情况如下：\n\n- 白天天气：多云\n- 夜间天气：阴\n- 最高气温：28°C\n- 最低气温：18°C\n- 湿度：65%\n- 风向（白天）：东南风\n- 风力等级（白天）：2级\n- 风速（白天）：14公里/小时\n- 日出时间：06:18\n- 日落时间：19:32\n- 降水量：1.2毫米\n- 紫外线强度指数：6\n- 气压：1012百帕\n- 能见度：12公里\n- 云量：55%\n\n希望这些信息对您有所帮助！'}
+2026-06-27 13:49:46-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：26年5月1日乐山
+2026-06-27 13:49:48-INFO-mcp_weather.py-query_weather-32: 天气查询: city=乐山, 2026-05-01 ~ 2026-05-01
+2026-06-27 13:49:48-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 13:49:48-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 13:49:48-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 13:49:48-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 13:49:51-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日乐山的天气情况如下：\n\n- 白天天气：晴\n- 夜间天气：晴\n- 最高温度：29°C\n- 最低温度：19°C\n- 湿度：55%\n- 风向（白天）：南风\n- 风力等级（白天）：1级\n- 风速（白天）：10公里/小时\n- 日出时间：06:16\n- 日落时间：19:30\n- 降水量：0.0毫米\n- 紫外线强度指数：7\n- 气压：1013百帕\n- 能见度：15公里\n- 云量：30%\n\n祝您生活愉快！'}
+2026-06-27 13:50:08-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：请帮我查一下成都26年5月1日的天气
+2026-06-27 13:50:10-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-27 13:50:10-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 13:50:10-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 13:50:11-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 13:50:11-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 13:50:16-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日成都的天气情况如下：\n\n- 白天天气：多云\n- 夜间天气：阴\n- 最高温度：28°C\n- 最低温度：18°C\n- 湿度：65%\n- 风向（白天）：东南风\n- 风力等级（白天）：2级\n- 风速（白天）：14公里/小时\n- 日出时间：06:18\n- 日落时间：19:32\n- 降水量：1.2毫米\n- 紫外线强度指数：6\n- 气压：1012百帕\n- 能见度：12公里\n- 云量：55%\n\n希望这些信息对您有所帮助！'}
+2026-06-27 13:50:16-INFO-a2a_weather.py-handle_task-134: 收到用户天气查询：26年5月1日乐山
+2026-06-27 13:50:19-INFO-mcp_weather.py-query_weather-32: 天气查询: city=乐山, 2026-05-01 ~ 2026-05-01
+2026-06-27 13:50:19-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 13:50:19-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 13:50:19-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 13:50:19-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 13:50:26-INFO-a2a_weather.py-handle_task-139: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日乐山的天气情况如下：\n\n- 白天天气：晴\n- 夜间天气：晴\n- 最高温度：29°C\n- 最低温度：19°C\n- 湿度：55%\n- 风向（白天）：南风\n- 风力等级（白天）：1级\n- 风速（白天）：10公里/小时\n- 日出时间：06:16\n- 日落时间：19:30\n- 降水量：0.0毫米\n- 紫外线强度指数：7\n- 气压：1013百帕\n- 能见度：15公里\n- 云量：30%\n\n祝您生活愉快！'}
+2026-06-27 14:24:29-INFO-a2a_weather.py-handle_message-127: 收到用户天气查询（message）：26年5月1日乐山
+2026-06-27 14:24:34-INFO-mcp_weather.py-query_weather-32: 天气查询: city=乐山, 2026-05-01 ~ 2026-05-01
+2026-06-27 14:24:34-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 14:24:34-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 14:24:34-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 14:24:34-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 14:24:38-INFO-a2a_weather.py-handle_message-131: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日乐山的天气情况如下：\n\n- 白天天气：晴\n- 夜间天气：晴\n- 最高温度：29°C\n- 最低温度：19°C\n- 湿度：55%\n- 风向（白天）：南风\n- 风力等级（白天）：1级\n- 风速（白天）：10公里/小时\n- 日出时间：06:16\n- 日落时间：19:30\n- 降水量：0.0毫米\n- 紫外线指数：7\n- 气压：1013百帕\n- 能见度：15公里\n- 云量：30%\n\n祝您生活愉快！'}
+2026-06-27 21:04:38-INFO-a2a_weather.py-handle_message-111: 收到用户天气查询（message）：26年5月1日乐山
+2026-06-27 21:04:39-INFO-mcp_weather.py-query_weather-32: 天气查询: city=乐山, 2026-05-01 ~ 2026-05-01
+2026-06-27 21:04:39-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 21:04:39-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 21:04:40-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 21:04:40-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 21:04:43-INFO-a2a_weather.py-handle_message-114: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日乐山的天气情况如下：\n\n- 白天天气：晴\n- 夜间天气：晴\n- 最高气温：29°C\n- 最低气温：19°C\n- 湿度：55%\n- 风向（白天）：南风\n- 风力等级（白天）：1级\n- 风速（白天）：10公里/小时\n- 日出时间：06:16\n- 日落时间：19:30\n- 降水量：0.0毫米\n- 紫外线强度指数：7\n- 气压：1013百帕\n- 能见度：15公里\n- 云量：30%\n\n祝您生活愉快！'}
+2026-06-27 21:27:55-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-27 21:27:55-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 21:27:55-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 21:27:56-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 21:27:56-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 21:27:59-INFO-a2a_weather.py-handle_task-157: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日成都的天气情况如下：\n\n- 白天天气：多云\n- 夜间天气：阴\n- 最高气温：28°C\n- 最低气温：18°C\n- 湿度：65%\n- 风向（白天）：东南风\n- 风力等级（白天）：2级\n- 风速（白天）：14公里/小时\n- 日出时间：06:18\n- 日落时间：19:32\n- 降水量：1.2毫米\n- 紫外线强度指数：6\n- 气压：1012百帕\n- 能见度：12公里\n- 云量：55%\n\n希望这些信息对您有所帮助！'}
+2026-06-27 21:28:01-INFO-mcp_weather.py-query_weather-32: 天气查询: city=乐山, 2026-05-01 ~ 2026-05-01
+2026-06-27 21:28:01-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 21:28:01-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 21:28:01-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 21:28:01-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 21:28:04-INFO-a2a_weather.py-handle_task-157: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日乐山的天气情况如下：\n\n- 白天天气：晴\n- 夜间天气：晴\n- 最高温度：29°C\n- 最低温度：19°C\n- 湿度：55%\n- 风向（白天）：南风\n- 风力等级（白天）：1级\n- 风速（白天）：10公里/小时\n- 日出时间：早上6:16\n- 日落时间：晚上7:30\n- 降水量：0.0毫米\n- 紫外线强度指数：7\n- 气压：1013百帕\n- 能见度：15公里\n- 云量：30%\n\n祝您生活愉快！'}
+2026-06-27 21:29:36-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-27 21:29:36-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 21:29:36-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 21:29:36-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 21:29:36-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 21:29:39-INFO-a2a_weather.py-handle_task-138: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日成都的天气情况如下：\n\n- 白天天气：多云\n- 夜间天气：阴\n- 最高气温：28°C\n- 最低气温：18°C\n- 湿度：65%\n- 风向：东南风\n- 风力等级：2级\n- 风速：14公里/小时\n- 日出时间：06:18\n- 日落时间：19:32\n- 降水量：1.2毫米\n- 紫外线强度指数：6（中等）\n- 气压：1012百帕\n- 能见度：12公里\n- 云量：55%\n\n希望这些信息对您有所帮助！'}
+2026-06-27 21:29:41-INFO-mcp_weather.py-query_weather-32: 天气查询: city=乐山, 2026-05-01 ~ 2026-05-01
+2026-06-27 21:29:41-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 21:29:41-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 21:29:41-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 21:29:41-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 21:29:44-INFO-a2a_weather.py-handle_task-138: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日乐山的天气情况如下：\n\n- 城市：乐山\n- 日期：2026-05-01\n- 白天天气状况：晴\n- 夜间天气状况：晴\n- 最高气温：29°C\n- 最低气温：19°C\n- 湿度：55%\n- 风向（白天）：南风\n- 风力等级（白天）：1级\n- 风速（白天）：10公里/小时\n- 日出时间：06:16\n- 日落时间：19:30\n- 降水量：0.0毫米\n- 紫外线强度指数：7\n- 气压：1013百帕\n- 能见度：15公里\n- 云量：30%\n\n祝您生活愉快！'}
+2026-06-27 21:30:29-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-27 21:30:29-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 21:30:29-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 21:30:29-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 21:30:29-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 21:30:37-INFO-a2a_weather.py-handle_task-138: MCP工具返回结果：{'status': 'success', 'message': '成都2026年5月1日的天气情况如下：\n- 白天：多云，最高温度28°C\n- 夜间：阴，最低温度18°C\n- 湿度：65%\n- 风向：东南风\n- 风力等级：2级\n- 风速：14公里/小时\n- 日出时间：06:18\n- 日落时间：19:32\n- 降水量：1.2毫米\n- 紫外线强度指数：6（中等）\n- 气压：1012百帕\n- 能见度：12公里\n- 云量：55%\n\n希望这些信息对您有所帮助！'}
+2026-06-27 21:30:39-INFO-mcp_weather.py-query_weather-32: 天气查询: city=乐山, 2026-05-01 ~ 2026-05-01
+2026-06-27 21:30:39-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 21:30:39-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 21:30:39-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 21:30:39-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 21:30:42-INFO-a2a_weather.py-handle_task-138: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日乐山的天气情况如下：\n\n- 天气：晴\n- 最高气温：29°C\n- 最低气温：19°C\n- 湿度：55%\n- 风向（白天）：南风\n- 风力等级（白天）：1级\n- 风速（白天）：10公里/小时\n- 日出时间：06:16\n- 日落时间：19:30\n- 降水量：0.0毫米\n- 紫外线强度指数：7\n- 气压：1013百帕\n- 能见度：15公里\n- 云量：30%\n\n祝您生活愉快！'}
+2026-06-27 23:22:48-INFO-mcp_ticket.py-<module>-277: 票务MCP服务器启动: 127.0.0.1:5002
+2026-06-27 23:23:05-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：帮我查一下5月1日北京到成都的火车票
+2026-06-27 23:23:07-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2023-05-01, seat=None
+2026-06-27 23:23:07-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 23:23:07-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 23:23:07-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 23:23:07-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 23:23:08-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '未找到相关票务数据，请确认或修改查询条件。您提供的5月1日从北京到成都的火车票信息没有匹配的结果。可能需要检查一下日期是否正确，或者考虑调整出行计划。如果有其他日期或者其他目的地的需求，请随时告诉我！'}
+2026-06-27 23:23:08-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：查5月1日北京到成都的机票
+2026-06-27 23:23:10-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2023-05-01, cabin=None
+2026-06-27 23:23:10-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 23:23:10-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 23:23:10-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 23:23:10-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 23:23:11-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '未找到相关票务数据，请确认或修改查询条件。您可能需要检查提供的日期是否正确，或者尝试不同的出行日期。'}
+2026-06-27 23:23:11-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：查一下5月1日薛之谦在成都的演唱会门票
+2026-06-27 23:23:13-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=薛之谦, date=2023-05-01, type=None
+2026-06-27 23:23:13-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 23:23:13-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 23:23:13-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 23:23:13-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 23:23:15-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '未找到相关票务数据，请确认或修改查询条件。您可能需要检查一下日期或者艺人信息是否准确。如果有其他需求，欢迎随时告诉我！'}
+2026-06-27 23:23:15-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：帮我订一张5月1日G351二等座
+2026-06-27 23:23:17-INFO-mcp_ticket.py-order_train-198: 火车票预定: date=2023-05-01, train=G351, seat=二等座, num=1
+2026-06-27 23:23:18-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '恭喜，火车票预定成功！日期：2023-05-01，车次：G351，座位：二等座，数量：1张。'}
+2026-06-27 23:23:18-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：定一张5月1日CA4116商务舱的机票
+2026-06-27 23:23:20-INFO-mcp_ticket.py-query_flight-93: 机票查询: →, date=2023-05-01, cabin=商务舱
+2026-06-27 23:23:20-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 23:23:20-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 23:23:20-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 23:23:20-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 23:23:22-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→上海, date=2023-05-01, cabin=商务舱
+2026-06-27 23:23:22-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 23:23:22-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 23:23:22-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 23:23:22-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 23:23:25-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '未找到相关票务数据，请确认或修改查询条件。根据您提供的信息，5月1日从北京飞往上海的CA4116航班商务舱机票未能查询到相关信息。可能该航班号、日期或舱位类型有所变动，请再次确认您的需求或者尝试其他选项。如果需要进一步的帮助，请随时告诉我。'}
+2026-06-27 23:23:25-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：帮我买2张5月1日薛之谦成都演唱会VIP内场票
+2026-06-27 23:23:27-INFO-mcp_ticket.py-order_concert-257: 演出票预定: date=2023-05-01, artist=薛之谦, venue=成都, type=VIP内场票, num=2
+2026-06-27 23:23:29-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '恭喜，演出票预定成功！您已成功预定了2张5月1日薛之谦在成都的演唱会VIP内场票。请妥善保管好您的订单信息，并按时前往观看演出。祝您观演愉快！'}
+2026-06-27 23:26:14-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：帮我查一下26.5.1北京到成都的火车票
+2026-06-27 23:26:16-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=None
+2026-06-27 23:26:16-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 23:26:16-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 23:26:16-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 23:26:16-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 23:26:29-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '以下是2026年5月1日从北京到成都的火车票信息：\n\n- **G351次列车**\n  - 出发时间：06:30\n  - 到达时间：14:45\n  - 座位类型及价格：\n    - 二等座：796.0元，余票128张\n    - 一等座：1273.5元，余票35张\n    - 商务座：2389.0元，余票5张\n\n- **G349次列车**\n  - 出发时间：08:00\n  - 到达时间：16:20\n  - 座位类型及价格：\n    - 二等座：796.0元，余票67张\n    - 一等座：1273.5元，余票18张\n    - 商务座：2389.0元，余票2张\n\n- **G89次列车**\n  - 出发时间：10:15\n  - 到达时间：18:30\n  - 座位类型及价格：\n    - 二等座：796.0元，余票203张\n    - 一等座：1273.5元，余票52张\n    - 商务座：2389.0元，余票8张\n\n- **G557次列车**\n  - 出发时间：13:40\n  - 到达时间：21:55\n  - 座位类型及价格：\n    - 二等座：796.0元，余票312张\n    - 一等座：1273.5元，余票89张\n\n- **G327次列车**\n  - 出发时间：16:00\n  - 到达时间：次日00:15\n  - 座位类型及价格：\n    - 二等座：796.0元，余票156张\n    - 一等座：1273.5元，余票41张\n\n- **D19次列车**\n  - 出发时间：20:30\n  - 到达时间：次日08:10\n  - 座位类型及价格：\n    - 二等座：623.0元，余票445张\n    - 一等卧：892.0元，余票98张\n\n请根据您的需求选择合适的车次和座位类型。如果您需要预订，请告诉我您选定的车次、座位类型以及所需票数。'}
+2026-06-27 23:26:29-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：查26年5月1日北京到成都的机票
+2026-06-27 23:26:31-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=None
+2026-06-27 23:26:31-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 23:26:31-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 23:26:31-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 23:26:31-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 23:26:47-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日从北京到成都的航班信息如下：\n\n- 航班号：CA4116\n  - 经济舱：价格为1580.0元，余票12张\n  - 商务舱：价格为3860.0元，余票3张\n\n- 航班号：CA4108\n  - 经济舱：价格为1620.0元，余票28张\n  - 商务舱：价格为3980.0元，余票6张\n  - 头等舱：价格为6280.0元，余票1张\n\n- 航班号：CA4112\n  - 经济舱：价格为1550.0元，余票45张\n  - 商务舱：价格为3780.0元，余票9张\n\n- 航班号：MU5448\n  - 经济舱：价格为1490.0元，余票34张\n  - 商务舱：价格为3650.0元，余票7张\n\n- 航班号：MU5452\n  - 经济舱：价格为1420.0元，余票52张\n  - 商务舱：价格为3520.0元，余票11张\n\n- 航班号：CZ6181\n  - 经济舱：价格为1650.0元，余票18张\n  - 商务舱：价格为4020.0元，余票4张\n\n- 航班号：CZ6185\n  - 经济舱：价格为1520.0元，余票67张\n  - 商务舱：价格为3720.0元，余票14张\n\n- 航班号：CZ6189\n  - 经济舱：价格为1380.0元，余票89张\n\n- 航班号：3U8886\n  - 经济舱：价格为1460.0元，余票23张\n  - 商务舱：价格为3580.0元，余票5张\n\n- 航班号：3U8892\n  - 经济舱：价格为1510.0元，余票41张\n\n- 航班号：3U8896\n  - 经济舱：价格为1350.0元，余票72张\n\n以上是当天所有可选航班及其票价和剩余座位情况。如果您需要预订，请告诉我具体的航班号及舱位类型。'}
+2026-06-27 23:26:47-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：查一下26年5月1日薛之谦在成都的演唱会门票
+2026-06-27 23:26:49-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=薛之谦, date=2026-05-01, type=None
+2026-06-27 23:26:49-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 23:26:49-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 23:26:49-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 23:26:49-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 23:26:52-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '薛之谦在2026年5月1日于成都东安湖体育公园主体育场举办的演唱会提供以下几种票型及价格：\n\n- VIP内场：1680.0元\n- 内场A区：1280.0元\n- 内场B区：980.0元\n- 看台A区：780.0元\n- 看台B区：580.0元\n- 看台C区：380.0元\n\n请问您需要预定哪种类型的票？如果需要进一步的帮助，请告诉我。'}
+2026-06-27 23:26:52-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：帮我订一张26年5月1日的二等座
+2026-06-27 23:26:53-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '请提供出发城市和到达城市。'}
+2026-06-27 23:26:53-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：帮我订一张26年5月1日的二等座
+2026-06-27 23:26:54-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '请提供出发城市和到达城市。'}
+2026-06-27 23:26:54-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：帮我订一张26年5月1日的二等座
+2026-06-27 23:26:55-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '请提供出发城市和到达城市。'}
+2026-06-27 23:26:55-INFO-a2a_ticket.py-handle_message-167: 收到用户票务查询（message）：帮我订一张26年5月1日的二等座
+2026-06-27 23:26:56-INFO-a2a_ticket.py-handle_message-173: MCP工具返回结果：{'status': 'success', 'message': '请提供出发城市和到达城市。'}
+2026-06-27 23:26:56-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：定一张26年5月1日CA4116商务舱的机票
+2026-06-27 23:26:58-INFO-mcp_ticket.py-order_flight-226: 机票预定: date=2026-05-01, flight=CA4116, cabin=商务舱, num=1
+2026-06-27 23:26:59-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '恭喜，机票预定成功！您预定的是一张2026年5月1日CA4116航班的商务舱机票。'}
+2026-06-27 23:26:59-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：帮我买2张26年5月1日薛之谦成都演唱会VIP内场票
+2026-06-27 23:27:01-INFO-mcp_ticket.py-order_concert-257: 演出票预定: date=2026-05-01, artist=薛之谦, venue=成都, type=VIP内场票, num=2
+2026-06-27 23:27:02-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '恭喜，演出票预定成功！您已成功预订2张2026年5月1日薛之谦在成都的演唱会VIP内场票。请留意后续的通知信息。'}
+2026-06-27 23:35:51-INFO-mcp_trip.py-<module>-317: 行程MCP服务器启动: 127.0.0.1:5003
+2026-06-27 23:36:16-INFO-a2a_trip.py-handle_task-206: 收到用户行程查询：帮我查一下26年5月1日成都租车
+2026-06-27 23:36:18-INFO-mcp_trip.py-query_car_rental-106: 租车查询: 成都→成都, date=2026-05-01, type=None
+2026-06-27 23:36:18-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 23:36:18-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 23:36:18-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 23:36:18-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 23:36:27-INFO-a2a_trip.py-handle_task-211: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日在成都可租用的车辆信息如下：\n\n- **神州租车**\n  - 经济型\n    - 丰田卡罗拉：每日租金168.0元，剩余15辆\n    - 大众朗逸：每日租金158.0元，剩余18辆\n  - SUV\n    - 哈弗H6：每日租金298.0元，剩余10辆\n    - 丰田RAV4：每日租金338.0元，剩余8辆\n  - 豪华型\n    - 宝马3系：每日租金520.0元，剩余4辆\n  - MPV\n    - 别克GL8：每日租金458.0元，剩余6辆\n\n- **一嗨租车**\n  - 经济型\n    - 长安逸动：每日租金138.0元，剩余20辆\n    - 比亚迪秦Plus：每日租金148.0元，剩余16辆\n  - SUV\n    - 长安CS75 Plus：每日租金278.0元，剩余12辆\n    - 坦克300：每日租金398.0元，剩余5辆\n  - 豪华型\n    - 蔚来ES6：每日租金518.0元，剩余3辆\n  - MPV\n    - 广汽传祺M8：每日租金428.0元，剩余7辆\n\n- **携程租车**\n  - 经济型\n    - 大众捷达：每日租金128.0元，剩余22辆（手动挡）\n    - 吉利帝豪：每日租金118.0元，剩余25辆（手动挡）\n  - SUV\n    - 理想L7：每日租金388.0元，剩余4辆\n  - 豪华型\n    - 奔驰C级：每日租金620.0元，剩余2辆\n\n以上价格为日租金，并且每种车型都有相应的押金要求。如果您需要预定，请告诉我您选择的具体车型以及数量。\n  \n请问还有其他可以帮助您的吗？'}
+2026-06-27 23:36:27-INFO-a2a_trip.py-handle_task-206: 收到用户行程查询：想看雪山的短途旅行
+2026-06-27 23:36:28-INFO-mcp_trip.py-query_tour_group-159: 旅游团查询: query='想看雪山的短途旅行', city='None'
+2026-06-27 23:36:37-INFO-a2a_trip.py-handle_task-211: MCP工具返回结果：{'status': 'success', 'message': '根据您的需求，我找到了一些可以观赏雪山的短途旅行团选项：\n\n1. **川西小环线三日游（四姑娘山+丹巴藏寨）**\n   - 出发城市：成都\n   - 旅行天数：3天\n   - 参考价格：1680元\n\n2. **丽江古城+玉龙雪山+泸沽湖五日深度游**\n   - 出发城市：丽江\n   - 旅行天数：5天\n   - 参考价格：3680元\n\n3. **稻城亚丁五日绝美徒步线**\n   - 出发城市：成都\n   - 旅行天数：5天\n   - 参考价格：3980元\n\n4. **大理洱海骑行+苍山徒步两日文艺之旅**\n   - 出发城市：丽江\n   - 旅行天数：2天\n   - 参考价格：980元\n\n5. **九寨沟+黄龙四日深度游**\n   - 出发城市：成都\n   - 旅行天数：4天\n   - 参考价格：2580元\n\n以上行程均有机会欣赏到美丽的雪山风光。如果您对其中某个行程感兴趣，请告诉我，我可以为您提供更多详细信息或帮助您完成预订。'}
+2026-06-27 23:36:37-INFO-a2a_trip.py-handle_task-206: 收到用户行程查询：有什么旅行保险
+2026-06-27 23:36:38-INFO-mcp_trip.py-query_insurance-197: 保险查询: type=None
+2026-06-27 23:36:38-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-27 23:36:38-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-27 23:36:38-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-27 23:36:38-INFO-mysql_manager.py-close-78: MySQL 连接已关闭
+2026-06-27 23:36:47-INFO-a2a_trip.py-handle_task-211: MCP工具返回结果：{'status': 'success', 'message': '以下是为您找到的一些旅行保险选项：\n\n- **综合型**\n  - 平安旅行综合保障计划（平安保险）：意外伤害50万+医疗费用10万+行李丢失5000+航班延误800元，价格88元。\n  - 太平洋全方位旅行保障（太平洋保险）：意外伤害30万+医疗费用5万+行李丢失3000+航班延误500元+紧急救援，价格75元。\n  - 中国人寿尊享旅行计划（中国人寿）：意外伤害100万+医疗费用20万+行李丢失1万+航班延误1000元+紧急救援+住院津贴，价格168元。\n  - 人保财险旅行无忧计划（中国人保）：意外伤害20万+医疗费用3万+航班延误600元，价格55元。\n\n- **意外型**\n  - 平安旅行意外伤害保险（平安保险）：意外伤害30万+意外医疗2万+紧急救援，价格35元。\n  - 太保旅行意外保障（太平洋保险）：意外伤害20万+意外医疗1万，价格25元。\n  - 国寿出行意外险（中国人寿）：意外伤害50万+意外医疗5万+骨折保障，价格48元。\n\n- **医疗型**\n  - 平安旅行医疗保障（平安保险）：医疗费用10万+住院津贴100元/天+紧急医疗转运+门诊直付，价格55元。\n  - 太保海外医疗保障计划（太平洋保险）：医疗费用50万+住院津贴200元/天+紧急救援+全球SOS服务+门诊直付，价格128元。\n  - 人保旅行医疗保险（中国人保）：医疗费用5万+住院津贴50元/天+紧急救援，价格38元。\n\n- **境外型**\n  - 安联全球旅行保障计划（安联保险）：意外伤害50万+医疗费用100万+行李丢失8000+航班延误1000元+全球紧急救援+签证拒签补偿，价格198元。\n  - 美亚万国旅行保障（美亚保险）：意外伤害30万+医疗费用50万+行李丢失5000+航班延误800元+个人责任+紧急救援，价格158元。\n  - 平安境外旅行综合保障（平安保险）：意外伤害100万+医疗费用200万+行李丢失1万+航班延误1500元+全球SOS+旅行证件丢失，价格268元。\n\n以上信息仅供参考，请根据您的实际需求选择合适的保险产品。如果您需要进一步的帮助或想要购买某款保险，请告诉我。'}
+2026-06-27 23:36:47-INFO-a2a_trip.py-handle_task-206: 收到用户行程查询：预订26年5月1日成都租SUV 2辆
+2026-06-27 23:36:49-INFO-mcp_trip.py-order_car_rental-247: 租车预定: date=2026-05-01, type=SUV, num=2
+2026-06-27 23:36:50-INFO-a2a_trip.py-handle_task-211: MCP工具返回结果：{'status': 'success', 'message': '恭喜，租车预定成功！您预订的2辆SUV将在2026年5月1日在成都准备好。如果有其他需求，请随时告诉我。'}
+2026-06-27 23:36:50-INFO-a2a_trip.py-handle_task-206: 收到用户行程查询：报名川西小环线三日游 26年5月1日 3人
+2026-06-27 23:36:52-INFO-mcp_trip.py-order_tour_group-273: 旅游团报名: date=2026-05-01, tour=川西小环线三日游, num=3
+2026-06-27 23:36:54-INFO-a2a_trip.py-handle_task-211: MCP工具返回结果：{'status': 'success', 'message': '恭喜，旅游团报名成功！您已成功报名参加“川西小环线三日游”，出发日期为2026年5月1日，人数共3人。祝您旅途愉快！'}
+2026-06-27 23:36:54-INFO-a2a_trip.py-handle_task-206: 收到用户行程查询：买一份综合型保险 26年5月1日生效
+2026-06-27 23:36:55-INFO-mcp_trip.py-order_insurance-299: 保险购买: type=综合型, date=2026-05-01, num=1
+2026-06-27 23:36:56-INFO-a2a_trip.py-handle_task-211: MCP工具返回结果：{'status': 'success', 'message': '恭喜，旅行保险购买成功！类型：综合型，日期：2026-05-01，份数：1份。'}
+2026-06-28 22:29:12-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:29:12-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:29:12-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:29:12-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT profile_key, ...
+2026-06-28 22:29:12-INFO-memory_manager.py-load_profile_from_db-112: 用户偏好已加载
+2026-06-28 22:29:12-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT intent_type, ...
+2026-06-28 22:29:12-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT role, content...
+2026-06-28 22:29:12-INFO-mysql_manager.py-close-89: MySQL 连接已关闭
+2026-06-28 22:29:12-INFO-memory_manager.py-load_messages_from_db-76: 短期记忆已加载
+2026-06-28 22:29:12-INFO-chat_service_core.py-_load_memory_from_db-99: 记忆加载完成: 偏好=0项, 实体历史=0条, 对话=0条
+2026-06-28 22:29:12-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:29:12-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:29:12-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:29:12-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:29:12-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:29:12-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:29:12-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO user_profiles (profile_key, profile_value) VALUE...
+2026-06-28 22:29:12-INFO-memory_manager.py-update_profile-100: 用户偏好已更新
+2026-06-28 22:29:12-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO query_history (intent_type, query_content, query...
+2026-06-28 22:29:12-INFO-memory_manager.py-update_entities-155: 长期记忆已更新
+2026-06-28 22:29:12-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:29:12-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:29:12-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:29:12-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT profile_key, ...
+2026-06-28 22:29:12-INFO-memory_manager.py-load_profile_from_db-112: 用户偏好已加载
+2026-06-28 22:29:12-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT intent_type, ...
+2026-06-28 22:29:12-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT role, content...
+2026-06-28 22:29:12-INFO-mysql_manager.py-close-89: MySQL 连接已关闭
+2026-06-28 22:29:12-INFO-memory_manager.py-load_messages_from_db-76: 短期记忆已加载
+2026-06-28 22:29:12-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:29:12-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM query_history...
+2026-06-28 22:29:12-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM user_profiles...
+2026-06-28 22:29:12-INFO-memory_manager.py-clear_memory-201: 记忆已清空
+2026-06-28 22:29:16-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["weather"], "user_queries": {"weather": "北京明天天气怎么样"}, "follow_up_message": ""}
+2026-06-28 22:29:16-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['weather'] | 改写查询: {'weather': '北京明天天气怎么样'} | 追问: 
+2026-06-28 22:29:16-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["flight"], "user_queries": {"flight": "北京到上海的机票"}, "follow_up_message": ""}
+2026-06-28 22:29:16-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['flight'] | 改写查询: {'flight': '北京到上海的机票'} | 追问: 
+2026-06-28 22:29:18-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["order"], "user_queries": {"order": "订一张高铁票"}, "follow_up_message": "请问您要从哪里出发，目的地是哪里，以及您的出行日期是什么时候？"}
+2026-06-28 22:29:18-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['order'] | 改写查询: {'order': '订一张高铁票'} | 追问: 请问您要从哪里出发，目的地是哪里，以及您的出行日期是什么时候？
+2026-06-28 22:29:19-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["attraction"], "user_queries": {"attraction": "推荐几个成都的景点"}, "follow_up_message": ""}
+2026-06-28 22:29:19-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['attraction'] | 改写查询: {'attraction': '推荐几个成都的景点'} | 追问: 
+2026-06-28 22:29:27-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:29:27-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:29:27-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:29:28-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["attraction"], "user_queries": {"attraction": "推荐几个成都的景点"}, "follow_up_message": ""}
+2026-06-28 22:29:28-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['attraction'] | 改写查询: {'attraction': '推荐几个成都的景点'} | 追问: 
+2026-06-28 22:29:29-INFO-chat_service_core.py-_fetch_weather_for_attraction-156: 景点查询提取到城市: 成都
+2026-06-28 22:29:38-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:29:38-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:29:38-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:29:38-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:29:38-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:29:38-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:29:38-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:29:38-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:29:38-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:29:39-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["attraction"], "user_queries": {"attraction": "推荐几个成都的景点"}, "follow_up_message": ""}
+2026-06-28 22:29:39-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['attraction'] | 改写查询: {'attraction': '推荐几个成都的景点'} | 追问: 
+2026-06-28 22:29:39-INFO-chat_service_core.py-_fetch_weather_for_attraction-156: 景点查询提取到城市: 成都
+2026-06-28 22:29:46-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:29:46-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:29:46-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:29:46-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:29:46-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:29:46-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:30:07-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:30:07-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:30:07-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:30:07-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT profile_key, ...
+2026-06-28 22:30:07-INFO-memory_manager.py-load_profile_from_db-112: 用户偏好已加载
+2026-06-28 22:30:07-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT intent_type, ...
+2026-06-28 22:30:07-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT role, content...
+2026-06-28 22:30:07-INFO-mysql_manager.py-close-89: MySQL 连接已关闭
+2026-06-28 22:30:07-INFO-memory_manager.py-load_messages_from_db-76: 短期记忆已加载
+2026-06-28 22:30:07-INFO-chat_service_core.py-_load_memory_from_db-99: 记忆加载完成: 偏好=0项, 实体历史=0条, 对话=4条
+2026-06-28 22:30:07-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:30:07-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:30:07-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:30:07-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:30:07-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:30:07-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:30:07-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:30:07-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:30:07-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:30:07-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:30:07-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO user_profiles (profile_key, profile_value) VALUE...
+2026-06-28 22:30:07-INFO-memory_manager.py-update_profile-100: 用户偏好已更新
+2026-06-28 22:30:07-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO query_history (intent_type, query_content, query...
+2026-06-28 22:30:07-INFO-memory_manager.py-update_entities-155: 长期记忆已更新
+2026-06-28 22:30:07-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:30:07-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:30:07-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:30:07-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT profile_key, ...
+2026-06-28 22:30:07-INFO-memory_manager.py-load_profile_from_db-112: 用户偏好已加载
+2026-06-28 22:30:07-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT intent_type, ...
+2026-06-28 22:30:07-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT role, content...
+2026-06-28 22:30:07-INFO-mysql_manager.py-close-89: MySQL 连接已关闭
+2026-06-28 22:30:07-INFO-memory_manager.py-load_messages_from_db-76: 短期记忆已加载
+2026-06-28 22:30:07-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:30:07-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM query_history...
+2026-06-28 22:30:07-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM user_profiles...
+2026-06-28 22:30:07-INFO-memory_manager.py-clear_memory-201: 记忆已清空
+2026-06-28 22:30:09-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["weather"], "user_queries": {"weather": "北京明天天气怎么样"}, "follow_up_message": ""}
+2026-06-28 22:30:09-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['weather'] | 改写查询: {'weather': '北京明天天气怎么样'} | 追问: 
+2026-06-28 22:30:10-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["flight"], "user_queries": {"flight": "北京到上海的机票"}, "follow_up_message": ""}
+2026-06-28 22:30:10-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['flight'] | 改写查询: {'flight': '北京到上海的机票'} | 追问: 
+2026-06-28 22:30:11-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["order"], "user_queries": {"order": "订一张高铁票"}, "follow_up_message": "请问您是从哪里出发，目的地是哪里，以及您的出行日期是什么时候？"}
+2026-06-28 22:30:11-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['order'] | 改写查询: {'order': '订一张高铁票'} | 追问: 请问您是从哪里出发，目的地是哪里，以及您的出行日期是什么时候？
+2026-06-28 22:30:12-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["attraction"], "user_queries": {"attraction": "推荐几个成都景点"}, "follow_up_message": ""}
+2026-06-28 22:30:12-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['attraction'] | 改写查询: {'attraction': '推荐几个成都景点'} | 追问: 
+2026-06-28 22:30:20-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:30:20-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:30:20-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:30:21-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["attraction"], "user_queries": {"attraction": "推荐几个成都的景点"}, "follow_up_message": ""}
+2026-06-28 22:30:21-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['attraction'] | 改写查询: {'attraction': '推荐几个成都的景点'} | 追问: 
+2026-06-28 22:30:22-INFO-chat_service_core.py-_fetch_weather_for_attraction-156: 景点查询提取到城市: 成都
+2026-06-28 22:30:29-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:30:29-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:30:29-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:30:29-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:30:29-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:30:29-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:30:29-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:30:29-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:30:29-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:30:30-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["attraction"], "user_queries": {"attraction": "推荐几个成都的景点"}, "follow_up_message": ""}
+2026-06-28 22:30:30-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['attraction'] | 改写查询: {'attraction': '推荐几个成都的景点'} | 追问: 
+2026-06-28 22:30:30-INFO-chat_service_core.py-_fetch_weather_for_attraction-156: 景点查询提取到城市: 成都
+2026-06-28 22:30:37-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:30:37-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:30:37-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:30:37-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:30:37-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:30:37-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:30:39-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:30:39-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:30:39-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:30:39-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT profile_key, ...
+2026-06-28 22:30:39-INFO-memory_manager.py-load_profile_from_db-112: 用户偏好已加载
+2026-06-28 22:30:39-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT intent_type, ...
+2026-06-28 22:30:39-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT role, content...
+2026-06-28 22:30:39-INFO-mysql_manager.py-close-89: MySQL 连接已关闭
+2026-06-28 22:30:39-INFO-memory_manager.py-load_messages_from_db-76: 短期记忆已加载
+2026-06-28 22:30:39-INFO-chat_service_core.py-_load_memory_from_db-99: 记忆加载完成: 偏好=0项, 实体历史=0条, 对话=4条
+2026-06-28 22:31:26-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:31:26-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:31:26-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:31:26-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO user_profiles (profile_key, profile_value) VALUE...
+2026-06-28 22:31:26-INFO-memory_manager.py-update_profile-100: 用户偏好已更新
+2026-06-28 22:31:26-INFO-main.py-update_user_profile-29: 用户偏好已更新: {'test_key': 'test_value'}
+2026-06-28 22:31:26-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:31:26-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM query_history...
+2026-06-28 22:31:26-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM user_profiles...
+2026-06-28 22:31:26-INFO-memory_manager.py-clear_memory-201: 记忆已清空
+2026-06-28 22:31:26-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:31:26-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:26-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:31:28-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["out_of_scope"], "user_queries": {}, "follow_up_message": ""}
+2026-06-28 22:31:28-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['out_of_scope'] | 改写查询: {} | 追问: 
+2026-06-28 22:31:28-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:31:28-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:28-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:28-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:31:28-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:31:28-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:28-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:28-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:28-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:31:29-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["attraction"], "user_queries": {"attraction": "成都的景点推荐"}, "follow_up_message": ""}
+2026-06-28 22:31:29-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['attraction'] | 改写查询: {'attraction': '成都的景点推荐'} | 追问: 
+2026-06-28 22:31:29-INFO-chat_service_core.py-_fetch_weather_for_attraction-156: 景点查询提取到城市: 成都
+2026-06-28 22:31:38-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:31:38-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:38-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:38-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:38-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:38-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:31:38-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:31:38-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:38-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:38-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:38-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:38-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:38-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:31:39-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["attraction"], "user_queries": {"attraction": "推荐几个成都的景点"}, "follow_up_message": ""}
+2026-06-28 22:31:39-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['attraction'] | 改写查询: {'attraction': '推荐几个成都的景点'} | 追问: 
+2026-06-28 22:31:40-INFO-chat_service_core.py-_fetch_weather_for_attraction-156: 景点查询提取到城市: 成都
+2026-06-28 22:31:49-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:31:49-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:49-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:49-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:49-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:49-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:49-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:49-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:31:49-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:31:49-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:49-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:49-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:49-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:49-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:49-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:49-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:49-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:31:50-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["attraction"], "user_queries": {"attraction": "推荐几个成都的景点"}, "follow_up_message": ""}
+2026-06-28 22:31:50-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['attraction'] | 改写查询: {'attraction': '推荐几个成都的景点'} | 追问: 
+2026-06-28 22:31:50-INFO-chat_service_core.py-_fetch_weather_for_attraction-156: 景点查询提取到城市: 成都
+2026-06-28 22:31:58-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:31:58-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:58-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:58-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:58-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:58-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:58-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:58-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:58-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:31:58-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:38:14-INFO-mcp_ticket.py-<module>-277: 票务MCP服务器启动: 127.0.0.1:5002
+2026-06-28 22:38:17-INFO-mcp_trip.py-<module>-317: 行程MCP服务器启动: 127.0.0.1:5003
+2026-06-28 22:38:18-INFO-mcp_weather.py-<module>-75: 天气MCP服务器启动: 127.0.0.1:5001
+2026-06-28 22:42:27-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:42:27-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:42:27-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:42:27-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT profile_key, ...
+2026-06-28 22:42:27-INFO-memory_manager.py-load_profile_from_db-112: 用户偏好已加载
+2026-06-28 22:42:27-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT intent_type, ...
+2026-06-28 22:42:27-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT role, content...
+2026-06-28 22:42:27-INFO-mysql_manager.py-close-89: MySQL 连接已关闭
+2026-06-28 22:42:27-INFO-memory_manager.py-load_messages_from_db-76: 短期记忆已加载
+2026-06-28 22:42:27-INFO-chat_service_core.py-_load_memory_from_db-99: 记忆加载完成: 偏好=0项, 实体历史=0条, 对话=8条
+2026-06-28 22:43:04-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:43:04-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:43:04-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT profile_key, ...
+2026-06-28 22:43:04-INFO-memory_manager.py-load_profile_from_db-112: 用户偏好已加载
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT intent_type, ...
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT role, content...
+2026-06-28 22:43:04-INFO-mysql_manager.py-close-89: MySQL 连接已关闭
+2026-06-28 22:43:04-INFO-memory_manager.py-load_messages_from_db-76: 短期记忆已加载
+2026-06-28 22:43:04-INFO-chat_service_core.py-_load_memory_from_db-99: 记忆加载完成: 偏好=0项, 实体历史=0条, 对话=8条
+2026-06-28 22:43:04-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:43:04-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:43:04-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:04-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO user_profiles (profile_key, profile_value) VALUE...
+2026-06-28 22:43:04-INFO-memory_manager.py-update_profile-100: 用户偏好已更新
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO query_history (intent_type, query_content, query...
+2026-06-28 22:43:04-INFO-memory_manager.py-update_entities-155: 长期记忆已更新
+2026-06-28 22:43:04-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:43:04-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:43:04-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT profile_key, ...
+2026-06-28 22:43:04-INFO-memory_manager.py-load_profile_from_db-112: 用户偏好已加载
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT intent_type, ...
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT role, content...
+2026-06-28 22:43:04-INFO-mysql_manager.py-close-89: MySQL 连接已关闭
+2026-06-28 22:43:04-INFO-memory_manager.py-load_messages_from_db-76: 短期记忆已加载
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM query_history...
+2026-06-28 22:43:04-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM user_profiles...
+2026-06-28 22:43:04-INFO-memory_manager.py-clear_memory-201: 记忆已清空
+2026-06-28 22:43:06-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["weather"], "user_queries": {"weather": "北京明天天气怎么样"}, "follow_up_message": ""}
+2026-06-28 22:43:06-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['weather'] | 改写查询: {'weather': '北京明天天气怎么样'} | 追问: 
+2026-06-28 22:43:07-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["flight"], "user_queries": {"flight": "北京到上海的机票"}, "follow_up_message": ""}
+2026-06-28 22:43:07-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['flight'] | 改写查询: {'flight': '北京到上海的机票'} | 追问: 
+2026-06-28 22:43:09-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["order"], "user_queries": {"order": "订一张高铁票"}, "follow_up_message": "请问您是从哪里出发，目的地是哪里，以及您的出行日期是什么时候？"}
+2026-06-28 22:43:09-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['order'] | 改写查询: {'order': '订一张高铁票'} | 追问: 请问您是从哪里出发，目的地是哪里，以及您的出行日期是什么时候？
+2026-06-28 22:43:10-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["attraction"], "user_queries": {"attraction": "推荐几个成都景点"}, "follow_up_message": ""}
+2026-06-28 22:43:10-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['attraction'] | 改写查询: {'attraction': '推荐几个成都景点'} | 追问: 
+2026-06-28 22:43:10-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:43:10-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:10-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:43:11-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["attraction"], "user_queries": {"attraction": "推荐几个成都的景点"}, "follow_up_message": ""}
+2026-06-28 22:43:11-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['attraction'] | 改写查询: {'attraction': '推荐几个成都的景点'} | 追问: 
+2026-06-28 22:43:11-INFO-chat_service_core.py-_fetch_weather_for_attraction-156: 景点查询提取到城市: 成都
+2026-06-28 22:43:13-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-06-29 ~ 2026-06-29
+2026-06-28 22:43:13-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:43:13-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:43:13-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:43:13-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT city, fx_date...
+2026-06-28 22:43:13-INFO-mysql_manager.py-close-89: MySQL 连接已关闭
+2026-06-28 22:43:13-INFO-a2a_weather.py-handle_task-181: MCP工具返回结果：{'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。'}
+2026-06-28 22:43:16-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:43:16-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:16-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:16-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:43:16-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:43:16-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:16-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:16-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:16-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:43:17-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["weather"], "user_queries": {"weather": "成都今天天气怎么样"}, "follow_up_message": ""}
+2026-06-28 22:43:17-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['weather'] | 改写查询: {'weather': '成都今天天气怎么样'} | 追问: 
+2026-06-28 22:43:19-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-06-28 ~ 2026-06-28
+2026-06-28 22:43:19-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:43:19-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:43:19-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:43:19-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT city, fx_date...
+2026-06-28 22:43:19-INFO-mysql_manager.py-close-89: MySQL 连接已关闭
+2026-06-28 22:43:21-INFO-a2a_weather.py-handle_task-181: MCP工具返回结果：{'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。如果您需要，可以告诉我具体想了解哪一天的天气情况，我会帮您再次查询。'}
+2026-06-28 22:43:21-INFO-chat_service_core.py-_call_agent_intent_inner-261: WeatherQueryAssistant 原始响应: Task(id='task-61014ccf-d938-4bde-a2c0-fd2ceb2310b2', session_id='90c68ee3-121f-4d3d-b402-ebf639e259cc', status=TaskStatus(state=<TaskState.COMPLETED: 'completed'>, message=None, timestamp='2026-06-28T22:43:21.150664'), message={'content': {'text': '{"history": "User: 推荐几个成都的景点\\nAssistant: 推荐您在成都探索几个非常有特色的景点！\\n\\n1. **锦里古街**：这里充满了浓厚的三国文化氛围，您可以品尝到地道的四川小吃，感受老成都的生活气息。非常适合喜欢历史文化的朋友。\\n2. **武侯祠**：作为纪念诸葛亮的重要场所之一，不仅能够了解到丰富的三国历史故事，还能欣赏到精美的园林建筑。对于爱好历史文化的游客来说是个不错的选择。\\n3. **熊猫基地**：近距离接触可爱的大熊猫，了解它们的生活习性和保护工作。特别适合带着小朋友的家庭游。\\n\\n建议出发前查看实时天气，并根据实际情况调整行程安排。希望这些建议能让您的成都之旅更加精彩！\\nUser: 成都今天天气怎么样", "query": "成都今天天气怎么样"}', 'type': <ContentType.TEXT: 'text'>}, 'role': 'user', 'message_id': 'd12118ea-b24a-4433-9a45-d74459204ffa'}, history=[], artifacts=[{'parts': [{'text': '未找到相关天气数据，请确认或修改查询条件。如果您需要，可以告诉我具体想了解哪一天的天气情况，我会帮您再次查询。', 'type': 'text'}]}], metadata={})
+2026-06-28 22:43:22-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:43:22-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:22-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:22-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:22-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:22-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:43:22-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:43:22-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:22-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:22-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:22-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:22-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:22-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:43:23-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["weather"], "user_queries": {"weather": "成都今天天气怎么样"}, "follow_up_message": ""}
+2026-06-28 22:43:23-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['weather'] | 改写查询: {'weather': '成都今天天气怎么样'} | 追问: 
+2026-06-28 22:43:25-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-06-28 ~ 2026-06-28
+2026-06-28 22:43:25-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:43:25-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:43:25-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:43:25-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT city, fx_date...
+2026-06-28 22:43:25-INFO-mysql_manager.py-close-89: MySQL 连接已关闭
+2026-06-28 22:43:27-INFO-a2a_weather.py-handle_task-181: MCP工具返回结果：{'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。如果您需要了解成都其他日期的天气情况，或者有其他城市的信息需求，欢迎随时告知我。'}
+2026-06-28 22:43:28-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:43:28-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:28-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:28-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:28-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:28-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:28-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:43:28-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:43:44-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：帮我查一下26.5.1北京到成都的火车票
+2026-06-28 22:43:47-INFO-mcp_ticket.py-query_train-34: 火车票查询: 北京→成都, date=2026-05-01, seat=None
+2026-06-28 22:43:47-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:43:47-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:43:47-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:43:47-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT id, departure...
+2026-06-28 22:43:47-INFO-mysql_manager.py-close-89: MySQL 连接已关闭
+2026-06-28 22:44:01-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日从北京到成都的火车票信息如下：\n\n- **G351次列车**\n  - 出发时间：06:30\n  - 到达时间：14:45\n  - 座位类型及价格：\n    - 二等座：796.0元，余票128张\n    - 一等座：1273.5元，余票35张\n    - 商务座：2389.0元，余票5张\n\n- **G349次列车**\n  - 出发时间：08:00\n  - 到达时间：16:20\n  - 座位类型及价格：\n    - 二等座：796.0元，余票67张\n    - 一等座：1273.5元，余票18张\n    - 商务座：2389.0元，余票2张\n\n- **G89次列车**\n  - 出发时间：10:15\n  - 到达时间：18:30\n  - 座位类型及价格：\n    - 二等座：796.0元，余票203张\n    - 一等座：1273.5元，余票52张\n    - 商务座：2389.0元，余票8张\n\n- **G557次列车**\n  - 出发时间：13:40\n  - 到达时间：21:55\n  - 座位类型及价格：\n    - 二等座：796.0元，余票312张\n    - 一等座：1273.5元，余票89张\n\n- **G327次列车**\n  - 出发时间：16:00\n  - 到达时间：次日00:15\n  - 座位类型及价格：\n    - 二等座：796.0元，余票156张\n    - 一等座：1273.5元，余票41张\n\n- **D19次列车**\n  - 出发时间：20:30\n  - 到达时间：次日08:10\n  - 座位类型及价格：\n    - 二等座：623.0元，余票445张\n    - 一等卧：892.0元，余票98张\n\n如果您需要预定其中任意车次的票，请告诉我具体的车次、座位类型以及所需数量。'}
+2026-06-28 22:44:01-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：查26年5月1日北京到成都的机票
+2026-06-28 22:44:03-INFO-mcp_ticket.py-query_flight-93: 机票查询: 北京→成都, date=2026-05-01, cabin=None
+2026-06-28 22:44:03-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:44:03-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:44:03-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:44:03-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT id, departure...
+2026-06-28 22:44:03-INFO-mysql_manager.py-close-89: MySQL 连接已关闭
+2026-06-28 22:44:20-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日从北京到成都的航班信息如下：\n\n- 航班号：CA4116\n  - 出发时间：07:20\n  - 到达时间：10:15\n  - 经济舱价格：1580.0元，余票12张\n  - 商务舱价格：3860.0元，余票3张\n\n- 航班号：CA4108\n  - 出发时间：09:40\n  - 到达时间：12:30\n  - 经济舱价格：1620.0元，余票28张\n  - 商务舱价格：3980.0元，余票6张\n  - 头等舱价格：6280.0元，余票1张\n\n- 航班号：CA4112\n  - 出发时间：13:10\n  - 到达时间：16:00\n  - 经济舱价格：1550.0元，余票45张\n  - 商务舱价格：3780.0元，余票9张\n\n- 航班号：MU5448\n  - 出发时间：08:30\n  - 到达时间：11:25\n  - 经济舱价格：1490.0元，余票34张\n  - 商务舱价格：3650.0元，余票7张\n\n- 航班号：MU5452\n  - 出发时间：15:50\n  - 到达时间：18:45\n  - 经济舱价格：1420.0元，余票52张\n  - 商务舱价格：3520.0元，余票11张\n\n- 航班号：CZ6181\n  - 出发时间：06:50\n  - 到达时间：09:40\n  - 经济舱价格：1650.0元，余票18张\n  - 商务舱价格：4020.0元，余票4张\n\n- 航班号：CZ6185\n  - 出发时间：11:00\n  - 到达时间：13:50\n  - 经济舱价格：1520.0元，余票67张\n  - 商务舱价格：3720.0元，余票14张\n\n- 航班号：CZ6189\n  - 出发时间：18:30\n  - 到达时间：21:25\n  - 经济舱价格：1380.0元，余票89张\n\n- 航班号：3U8886\n  - 出发时间：07:55\n  - 到达时间：10:50\n  - 经济舱价格：1460.0元，余票23张\n  - 商务舱价格：3580.0元，余票5张\n\n- 航班号：3U8892\n  - 出发时间：14:20\n  - 到达时间：17:10\n  - 经济舱价格：1510.0元，余票41张\n\n- 航班号：3U8896\n  - 出发时间：20:00\n  - 到达时间：22:55\n  - 经济舱价格：1350.0元，余票72张\n  \n如果您需要预订，请告诉我您选择的具体航班和座位类型。'}
+2026-06-28 22:44:20-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：查一下26年5月1日薛之谦在成都的演唱会门票
+2026-06-28 22:44:22-INFO-mcp_ticket.py-query_concert-145: 演唱会查询: city=成都, artist=薛之谦, date=2026-05-01, type=None
+2026-06-28 22:44:22-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:44:22-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:44:22-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:44:22-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT id, artist, c...
+2026-06-28 22:44:22-INFO-mysql_manager.py-close-89: MySQL 连接已关闭
+2026-06-28 22:44:25-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日薛之谦在成都东安湖体育公园主体育场的演唱会门票信息如下：\n\n- VIP内场票：价格为1680元，剩余89张；\n- 内场A区票：价格为1280元，剩余234张；\n- 内场B区票：价格为980元，剩余456张；\n- 看台A区票：价格为780元，剩余2345张；\n- 看台B区票：价格为580元，剩余5678张；\n- 看台C区票：价格为380元，剩余4321张。\n\n请问您需要预定哪种类型的票以及数量是多少？'}
+2026-06-28 22:44:25-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：帮我订一张26年5月1日的二等座
+2026-06-28 22:44:26-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '请提供出发城市和到达城市。'}
+2026-06-28 22:44:26-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：帮我订一张26年5月1日的二等座
+2026-06-28 22:44:27-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '请提供出发城市和到达城市。'}
+2026-06-28 22:44:27-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：帮我订一张26年5月1日的二等座
+2026-06-28 22:44:28-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '请提供出发城市和到达城市。'}
+2026-06-28 22:44:28-INFO-a2a_ticket.py-handle_message-167: 收到用户票务查询（message）：帮我订一张26年5月1日的二等座
+2026-06-28 22:44:29-INFO-a2a_ticket.py-handle_message-173: MCP工具返回结果：{'status': 'success', 'message': '请提供出发城市和到达城市。'}
+2026-06-28 22:44:29-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：定一张26年5月1日CA4116商务舱的机票
+2026-06-28 22:44:31-INFO-mcp_ticket.py-order_flight-226: 机票预定: date=2026-05-01, flight=CA4116, cabin=商务舱, num=1
+2026-06-28 22:44:33-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '恭喜，机票预定成功！您的订单详情如下：\n- 日期：2026-05-01\n- 航班号：CA4116\n- 舱位：商务舱\n- 数量：1张\n\n请确保所有信息无误，并留意后续的确认通知。如果有任何问题，请随时联系客服。祝您旅途愉快！'}
+2026-06-28 22:44:33-INFO-a2a_ticket.py-handle_task-204: 收到用户票务查询：帮我买2张26年5月1日薛之谦成都演唱会VIP内场票
+2026-06-28 22:44:35-INFO-mcp_ticket.py-order_concert-257: 演出票预定: date=2026-05-01, artist=薛之谦, venue=成都, type=VIP内场票, num=2
+2026-06-28 22:44:37-INFO-a2a_ticket.py-handle_task-209: MCP工具返回结果：{'status': 'success', 'message': '恭喜，演出票预定成功！您预订的薛之谦成都演唱会VIP内场票详情如下：\n\n- 日期：2026-05-01\n- 艺人：薛之谦\n- 场馆：成都\n- 票类型：VIP内场票\n- 数量：2张\n\n请确保您的联系方式准确无误，以便接收后续的取票信息。期待您享受精彩的演出！'}
+2026-06-28 22:44:44-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-05-01 ~ 2026-05-01
+2026-06-28 22:44:44-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:44:44-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:44:44-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:44:44-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT city, fx_date...
+2026-06-28 22:44:44-INFO-mysql_manager.py-close-89: MySQL 连接已关闭
+2026-06-28 22:44:49-INFO-a2a_weather.py-handle_task-181: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日成都的天气情况如下：\n\n- 白天天气：多云\n- 夜间天气：阴\n- 最高温度：28°C\n- 最低温度：18°C\n- 湿度：65%\n- 风向（白天）：东南风\n- 风力等级（白天）：2级\n- 风速（白天）：14公里/小时\n- 日出时间：06:18\n- 日落时间：19:32\n- 降水量：1.2毫米\n- 紫外线强度指数：6\n- 气压：1012百帕\n- 能见度：12公里\n- 云量：55%\n\n希望这些信息对您有所帮助！'}
+2026-06-28 22:44:50-INFO-mcp_weather.py-query_weather-32: 天气查询: city=乐山, 2026-05-01 ~ 2026-05-01
+2026-06-28 22:44:50-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:44:50-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:44:50-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:44:50-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT city, fx_date...
+2026-06-28 22:44:50-INFO-mysql_manager.py-close-89: MySQL 连接已关闭
+2026-06-28 22:44:55-INFO-a2a_weather.py-handle_task-181: MCP工具返回结果：{'status': 'success', 'message': '2026年5月1日乐山的天气情况如下：\n\n- 城市：乐山\n- 日期：2026-05-01\n- 白天天气状况：晴\n- 夜间天气状况：晴\n- 最高气温：29°C\n- 最低气温：19°C\n- 湿度：55%\n- 风向（白天）：南风\n- 风力等级（白天）：1级\n- 风速（白天）：10公里/小时\n- 日出时间：06:16\n- 日落时间：19:30\n- 降水量：0.0毫米\n- 紫外线强度指数：7\n- 气压：1013百帕\n- 能见度：15公里\n- 云量：30%\n\n祝您生活愉快！'}
+2026-06-28 22:45:15-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:45:15-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:45:15-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:45:15-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO user_profiles (profile_key, profile_value) VALUE...
+2026-06-28 22:45:15-INFO-memory_manager.py-update_profile-100: 用户偏好已更新
+2026-06-28 22:45:15-INFO-main.py-update_user_profile-29: 用户偏好已更新: {'test_key': 'test_value'}
+2026-06-28 22:45:15-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:45:15-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM query_history...
+2026-06-28 22:45:15-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM user_profiles...
+2026-06-28 22:45:15-INFO-memory_manager.py-clear_memory-201: 记忆已清空
+2026-06-28 22:45:15-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:45:15-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:45:15-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:45:16-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["out_of_scope"], "user_queries": {}, "follow_up_message": ""}
+2026-06-28 22:45:16-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['out_of_scope'] | 改写查询: {} | 追问: 
+2026-06-28 22:45:16-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:45:16-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:45:16-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:45:16-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:45:16-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:45:16-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:45:16-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:45:16-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:45:16-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:45:17-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["attraction"], "user_queries": {"attraction": "成都的景点推荐"}, "follow_up_message": ""}
+2026-06-28 22:45:17-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['attraction'] | 改写查询: {'attraction': '成都的景点推荐'} | 追问: 
+2026-06-28 22:45:18-INFO-chat_service_core.py-_fetch_weather_for_attraction-156: 景点查询提取到城市: 成都
+2026-06-28 22:45:20-INFO-mcp_weather.py-query_weather-32: 天气查询: city=成都, 2026-06-29 ~ 2026-06-29
+2026-06-28 22:45:20-WARNING-mysql_manager.py-ensure_connection-48: MySQL 连接已断开，正在重连...
+2026-06-28 22:45:20-INFO-mysql_manager.py-_connect-22: 连接 MySQL 192.168.88.101:3306/voyage ...
+2026-06-28 22:45:20-INFO-mysql_manager.py-_connect-33: MySQL 连接成功
+2026-06-28 22:45:20-DEBUG-mysql_manager.py-fetch_all-74: SQL 执行成功: SELECT city, fx_date...
+2026-06-28 22:45:20-INFO-mysql_manager.py-close-89: MySQL 连接已关闭
+2026-06-28 22:45:20-INFO-a2a_weather.py-handle_task-181: MCP工具返回结果：{'status': 'success', 'message': '未找到相关天气数据，请确认或修改查询条件。'}
+2026-06-28 22:45:26-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:45:26-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:45:26-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:45:26-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:45:26-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:45:26-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:45:26-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: DELETE FROM short_term_messages...
+2026-06-28 22:45:26-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:45:26-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:45:26-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:45:26-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:45:26-DEBUG-mysql_manager.py-execute-56: SQL 执行成功: INSERT INTO short_term_messages (role, content, message_time...
+2026-06-28 22:45:26-INFO-memory_manager.py-add_message-58: 短期记忆已更新
+2026-06-28 22:45:28-INFO-chat_service_core.py-_intent_agent_inner-191: 意图识别原始响应: {"intents": ["attraction"], "user_queries": {"attraction": "推荐几个成都的景点"}, "follow_up_message": ""}
+2026-06-28 22:45:28-INFO-chat_service_core.py-_intent_agent_inner-198: 意图: ['attraction'] | 改写查询: {'attraction': '推荐几个成都的景点'} | 追问: 
+2026-06-28 22:45:28-INFO-chat_service_core.py-_fetch_weather_for_attraction-156: 景点查询提取到城市: 成都
+2026-06-28 22:45:30-INFO-mysql_manager.py-close-89: MySQL 连接已关闭

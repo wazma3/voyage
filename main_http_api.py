@@ -1,0 +1,201 @@
+"""
+需求：SmartVoyage FastAPI后端服务器，提供REST API接口
+多用户隔离：每个请求携带 user_id，每次创建独立 ChatService 实例
+
+核心 API：
+  /api/chat           → 同步对话（带双层缓存）
+  /api/chat/stream     → SSE 流式对话（假流式，逐字 yield）
+  /api/chat_async      → 异步提交 + 轮询结果
+  /api/chat_result     → 查询异步任务结果
+  /api/memory          → 查看用户记忆状态
+  /api/memory/clear    → 清空用户记忆
+  /api/memory/profile  → 更新用户偏好
+  /api/agents          → 查看所有子代理名片
+  /health              → 健康检查
+"""
+import os
+import json
+import asyncio
+from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.responses import StreamingResponse
+from pydantic import BaseModel
+
+from utils import CONFIG
+from utils import logger
+from main import ChatService
+from core.cache_manager import CacheManager
+# 启动时即创建全局缓存实例（Redis + Milvus 双层缓存）
+_cache = CacheManager()
+
+app = FastAPI(title="SmartVoyage API", description="基于A2A的旅行智能助手")
+
+class ChatRequest(BaseModel):
+    user_id: str
+    message: str
+class ProfileRequest(BaseModel):
+    user_id: str
+    profile: dict
+
+# 创建静态文件目录
+os.makedirs("./static", exist_ok=True)
+
+@app.get("/")
+async def index():
+    """返回前端页面"""
+    return FileResponse("static/index.html")
+
+
+@app.post("/api/chat")
+async def chat(request: ChatRequest):
+    """
+    同步对话接口
+    流程：Cache 命中 → 直接返回 | Cache 未命中 → ChatService → 双写缓存 → 返回
+    """
+    # ── 1. 双层缓存检查（Redis 用户隔离 + Milvus 语义匹配）──
+    cached = _cache.get(request.user_id, request.message)
+    if cached:
+        # 缓存命中，跳过 LLM 调用，直接返回
+        return {"status": "success", "message": cached, "cached": True}
+
+    # ── 2. 缓存未命中，创建该用户专属 ChatService 实例 ──
+    svc = ChatService(request.user_id)
+    response = await svc.chat(request.message)
+
+    # ── 3. 写入双层缓存（Redis 精确 + Milvus 语义）──
+    _cache.set(request.user_id, request.message, response)
+
+    return {"status": "success", "message": response}
+
+
+async def sse_generator(user_id: str, message: str):
+    """
+    SSE 流式生成器
+    - 缓存命中：逐字 yield 缓存内容（模拟打字机效果）
+    - 缓存未命中：调用 chat() 拿完整结果 → 逐字 yield → 写入缓存
+    """
+    # ── 1. 尝试读取双层缓存 ──
+    cached_response = _cache.get(user_id, message)
+    if cached_response:
+        # 命中缓存：逐字推送，50ms 间隔模拟真实生成延迟
+        for char in cached_response:
+            yield f"data: {json.dumps({'chunk': char}, ensure_ascii=False)}\n\n"
+            await asyncio.sleep(0.05)
+        yield "data: [DONE]\n\n"
+        return
+
+    # ── 2. 缓存未命中，调用 chat 拿完整结果，逐字推送模拟流式 ──
+    svc = ChatService(user_id)
+    full_response = await svc.chat(message)
+    for char in full_response:
+        yield f"data: {json.dumps({'chunk': char}, ensure_ascii=False)}\n\n"
+        await asyncio.sleep(0.03)
+
+    # ── 3. 流式结束后，写入双层缓存，供下次命中 ──
+    _cache.set(user_id, message, full_response)
+    yield "data: [DONE]\n\n"
+
+
+@app.post("/api/chat/stream")
+async def chat_stream(request: ChatRequest):
+    """发送消息，流式获取回复（SSE）"""
+    return StreamingResponse(
+        sse_generator(request.user_id, request.message),
+        media_type="text/event-stream"
+    )
+
+
+@app.get("/api/memory")
+async def get_memory(user_id: str):
+    """获取指定用户的记忆状态"""
+    svc = ChatService(user_id)
+    return {"status": "success", "data": svc.get_memory_state()}
+
+
+@app.post("/api/memory/clear")
+async def clear_memory(user_id: str):
+    """清空指定用户的记忆"""
+    svc = ChatService(user_id)
+    svc.clear_memory()
+    return {"status": "success", "message": "记忆已清空"}
+
+
+@app.post("/api/memory/profile")
+async def update_profile(request: ProfileRequest):
+    """更新指定用户的偏好"""
+    svc = ChatService(request.user_id)
+    svc.update_user_profile(request.profile)
+    return {"status": "success", "message": "用户偏好已更新"}
+
+
+@app.get("/api/agents")
+async def get_agents():
+    """查看所有子代理名片 — 无用户维度，使用 system 身份"""
+    svc = ChatService(user_id="system")
+    return {"status": "success", "data": svc.get_agent_cards()}
+
+
+# 后台异步任务跟踪：redis_key → asyncio.Task
+# 用于避免同一请求重复提交后台任务
+_tasks: dict[str, asyncio.Task] = {}
+
+@app.post("/api/chat_async")
+async def chat_async(request: ChatRequest):
+    """
+    异步提交任务
+    - 缓存命中 → 直接返回结果
+    - 已有进行中任务 → 返回 redis_key 让前端轮询
+    - 无缓存无任务 → 创建后台 Task 执行，返回 redis_key
+    """
+    # ── 1. 双层缓存检查 ──
+    cached = _cache.get(request.user_id, request.message)
+    if cached:
+        return {"status": "completed", "message": cached, "cached": True}
+
+    # ── 2. 构造唯一标识 key ──
+    redis_key = CacheManager._k(request.user_id, request.message)
+
+    # ── 3. 已有进行中的任务则直接返回 ──
+    # _tasks[redis_key].done() 判断asyncio.Task任务是否完成
+    if redis_key in _tasks and not _tasks[redis_key].done():
+        return {"status": "processing", "redis_key": redis_key}
+
+    # ── 4. 启动后台任务：chat → 写缓存 ──
+    async def _run():
+        try:
+            svc = ChatService(request.user_id)
+            response = await svc.chat(request.message)
+            _cache.set(request.user_id, request.message, response)
+        except Exception as e:
+            logger.error("[user_id=%s] 异步任务异常: %s", request.user_id, e)
+        finally:
+            # dict.pop() 是Python内置的同步方法，不是协程，不能加await
+            # pycharm可能会误报
+            _tasks.pop(redis_key, None)
+
+    _tasks[redis_key] = asyncio.create_task(_run())
+    return {"status": "processing", "redis_key": redis_key}
+
+
+@app.post("/api/chat_result")
+async def chat_result(request: ChatRequest):
+    """轮询异步任务结果 — 查询 Redis 精确缓存"""
+    result = _cache.exact_get(request.user_id, request.message)
+    if result:
+        return {"status": "completed", "message": result}
+    return {"status": "processing"}
+
+
+@app.get("/health")
+async def health():
+    return {"status": "healthy"}
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(
+        app,
+        host=CONFIG.SERVER_HOST,
+        port=CONFIG.SERVER_PORT,
+    )
