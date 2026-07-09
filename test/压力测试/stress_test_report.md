@@ -1,7 +1,7 @@
 ## Voyage智途A2A 压力测试报告
 
 测试时间：2026-07-09 22:00 ~ 22:50
-测试环境：CentOS 9 虚拟机 (8C8G) + Docker 容器
+测试环境：CentOS 9 虚拟机 (6C8G) + Docker 容器
 测试样本：4条（S03 单意图天气 / M13 双意图机票+火车 / D04 双意图演唱会+天气 / C01 五意图全场景）
 并发级别：1 / 2 / 4
 测试接口：/api/chat（同步）、/api/chat/stream（SSE流式）、/api/chat_async（异步轮询）

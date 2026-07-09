@@ -72,7 +72,7 @@ services:
     build:
       context: ..
       dockerfile: deploy/Dockerfile
-    command: waitress-serve --host=0.0.0.0 --port=6001 --threads=4 a2a_server.a2a_weather:app
+    command: waitress-serve --host=0.0.0.0 --port=6001 --threads=1 a2a_server.a2a_weather:app
     environment:
       - DOCKER_ALI_API_KEY=${ALI_API_KEY}
       - DOCKER_MCP_WEATHER_URL=http://mcp-proxy:5001
@@ -83,7 +83,7 @@ services:
     build:
       context: ..
       dockerfile: deploy/Dockerfile
-    command: waitress-serve --host=0.0.0.0 --port=6002 --threads=4 a2a_server.a2a_ticket:app
+    command: waitress-serve --host=0.0.0.0 --port=6002 --threads=1 a2a_server.a2a_ticket:app
     environment:
       - DOCKER_ALI_API_KEY=${ALI_API_KEY}
       - DOCKER_MCP_TICKET_URL=http://mcp-proxy:5002
@@ -94,7 +94,7 @@ services:
     build:
       context: ..
       dockerfile: deploy/Dockerfile
-    command: waitress-serve --host=0.0.0.0 --port=6003 --threads=4 a2a_server.a2a_trip:app
+    command: waitress-serve --host=0.0.0.0 --port=6003 --threads=1 a2a_server.a2a_trip:app
     environment:
       - DOCKER_ALI_API_KEY=${ALI_API_KEY}
       - DOCKER_MCP_TRIP_URL=http://mcp-proxy:5003
