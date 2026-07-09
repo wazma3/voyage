@@ -75,7 +75,7 @@ a2a_servers:
 
 # 大模型配置
 llm:
-  model_name: "qwen-max"
+  model_name: "qwen3.6-plus"
   base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
   api_key_env: "AliApiKey"
   temperature: 0.1

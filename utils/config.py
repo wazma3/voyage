@@ -92,6 +92,119 @@ class Config:
 # 全局单例
 CONFIG = Config()
 
+# TODO 上边是原来的配置类
+# --------------------------------------------------------
+# TODO 下边新增：从环境变量读取属性，覆盖父类原属性
+from urllib.parse import urlparse
+class DockerConfig(Config):
+    """Docker部署配置：从环境变量读取属性，覆盖父类原属性
+    继承 Config，不重写 __init__
+    通过 _apply_env_overrides() 方法仅覆盖需要从环境变量读取的属性
+    未设置环境变量的属性保持 yaml 原值不变，本地也能直接运行
+    """
+
+    def _env_override(self, env_var: str, cast=None, default=None):
+        """优先读取环境变量，读不到则返回当前属性值（yaml 默认值）
+        env_var参数：环境变量中的变量名
+        cast参数：类型转换函数，如int/float/bool；默认None
+            字符串不用传入转换函数，环境变量读取出来的都是str
+        """
+        v = os.environ.get(env_var)
+        if v:
+            return cast(v) if cast else v
+        return default
+
+    def _override_url_attrs(self, env_var: str, attr_prefix: str):
+        """从完整 URL 环境变量中解析host和port，覆盖对应属性
+        env_var参数：环境变量中的变量名
+        attr_prefix参数：配置项的属性名、没有_HOST、_PORT后缀
+        """
+        url = os.environ.get(env_var, "")
+        if not url:
+            return
+        try:
+            # urllib.parse.urlparse是python内置、解析URL的方法
+            parsed = urlparse(url)
+            if parsed.hostname: # 获取 host
+                # setattr(obj, 属性名, 值)：
+                # 设置类对象的{attr_prefix}_HOST属性
+                setattr(self,
+                        f"{attr_prefix}_HOST",
+                        parsed.hostname)
+            if parsed.port: # 获取 port
+                setattr(self,
+                        f"{attr_prefix}_PORT",
+                        parsed.port)
+        except Exception:
+            pass # 报错就啥也不干，原属性用配置文件中的默认值
+
+    def _apply_env_overrides(self):
+        """重写覆盖：仅对需要从环境变量获取的属性进行重写覆盖
+        读不到环境变量时保持父类 __init__ 从 yaml 读取的默认值
+        """
+
+        # --- Server ---
+        self.SERVER_HOST = self._env_override("DOCKER_SERVER_HOST", str, self.SERVER_HOST)
+        self.SERVER_PORT = self._env_override("DOCKER_SERVER_PORT", int, self.SERVER_PORT)
+
+        # --- MySQL ---
+        self.DB_MYSQL_HOST = self._env_override("DOCKER_DB_MYSQL_HOST", str, self.DB_MYSQL_HOST)
+        self.DB_MYSQL_PORT = self._env_override("DOCKER_DB_MYSQL_PORT", int, self.DB_MYSQL_PORT)
+        self.DB_MYSQL_USER = self._env_override("DOCKER_DB_MYSQL_USER", str, self.DB_MYSQL_USER)
+        self.DB_MYSQL_PASSWORD = self._env_override("DOCKER_DB_MYSQL_PASSWORD", str, self.DB_MYSQL_PASSWORD)
+        self.DB_MYSQL_DATABASE = self._env_override("DOCKER_DB_MYSQL_DATABASE", str, self.DB_MYSQL_DATABASE)
+
+        # --- Milvus ---
+        self.DB_MILVUS_HOST = self._env_override("DOCKER_DB_MILVUS_HOST", str, self.DB_MILVUS_HOST)
+        self.DB_MILVUS_PORT = self._env_override("DOCKER_DB_MILVUS_PORT", int, self.DB_MILVUS_PORT)
+
+        # --- Cache Redis ---
+        self.CACHE_REDIS_HOST = self._env_override("DOCKER_CACHE_REDIS_HOST", str, self.CACHE_REDIS_HOST)
+        self.CACHE_REDIS_PORT = self._env_override("DOCKER_CACHE_REDIS_PORT", int, self.CACHE_REDIS_PORT)
+        self.CACHE_REDIS_PASSWORD = self._env_override("DOCKER_CACHE_REDIS_PASSWORD", str, self.CACHE_REDIS_PASSWORD)
+
+        # --- Cache Milvus ---
+        self.CACHE_MILVUS_HOST = self._env_override("DOCKER_CACHE_MILVUS_HOST", str, self.CACHE_MILVUS_HOST)
+        self.CACHE_MILVUS_PORT = self._env_override("DOCKER_CACHE_MILVUS_PORT", int, self.CACHE_MILVUS_PORT)
+
+        # --- MCP Servers（完整 URL，自动解析 host + port） ---
+        self._override_url_attrs("DOCKER_MCP_WEATHER_URL", "MCP_WEATHER")
+        self._override_url_attrs("DOCKER_MCP_TICKET_URL", "MCP_TICKET")
+        self._override_url_attrs("DOCKER_MCP_TRIP_URL", "MCP_TRIP")
+
+        # --- A2A Servers（完整 URL，自动解析 host + port） ---
+        self._override_url_attrs("DOCKER_A2A_WEATHER_URL", "A2A_WEATHER")
+        self._override_url_attrs("DOCKER_A2A_TICKET_URL", "A2A_TICKET")
+        self._override_url_attrs("DOCKER_A2A_TRIP_URL", "A2A_TRIP")
+
+        # --- API Keys ---
+        ali_key = os.environ.get("DOCKER_ALI_API_KEY")
+        if ali_key:
+            self.LLM_API_KEY = ali_key
+            self.EMBEDDING_API_KEY = ali_key
+
+        # 和风天气三方接口API Key！
+        qw_key = os.environ.get("DOCKER_QW_API_KEY")
+        if qw_key:
+            self.QW_API_KEY = qw_key
+
+    @classmethod
+    def create_self(cls):
+        """工厂方法：创建实例并应用环境变量覆盖"""
+        instance = cls() # 实例化类对象
+        # 执行环境变量覆盖方法
+        instance._apply_env_overrides()
+        return instance # 返回实例对象
+
+
+# TODO 覆盖父类单例，实现：
+#   启动时自动应用环境变量覆盖，没有环境变量时，使用yaml默认值
+#   父类的单例对象其实可以注释掉，为了教学演示，才保留
+CONFIG = DockerConfig.create_self()
+
+# TODO 新增代码结束
+# ----------------------------------------------------
+
 if __name__ == '__main__':
     # 测试
     print(CONFIG.SERVER_HOST)

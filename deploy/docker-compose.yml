@@ -1,0 +1,143 @@
+# ============================================================
+# Voyage 智途 A2A —— Docker Compose 完整编排
+# 共 11 个容器：7 业务服务 + 3 nginx 反向代理 + 1 定时任务
+# 对外仅暴露 8888 端口（通过 api-proxy 映射）
+# ============================================================
+# 启动前准备：
+#   1. SSH 登录虚拟机后，通过 export 设置 API Key（临时环境变量，当前会话有效）
+#      export ALI_API_KEY=sk-your-alibaba-dashscope-api-key
+#      export QW_API_KEY=your-qweather-api-key
+#   2. 进入本目录执行：cd /root/voyage/deploy && docker compose up -d --build
+#   3. ⚠️ 重建后必须手动重启代理和网关（否则 nginx upstream 缓存旧 IP 导致 502，Agent skills 丢失）：
+#      docker restart deploy-api-proxy-1 deploy-mcp-proxy-1 deploy-a2a-proxy-1
+#      docker restart deploy-api-gateway-1
+# 注意：每次新建 SSH 会话都必须重新 export，否则 ${VAR} 会被替换为空字符串
+# 扩缩容示例：
+#   docker compose -f deploy/docker-compose.yml up -d --scale mcp-weather=3
+# ============================================================
+
+services:
+
+  # ======================== API 网关 ========================
+  api-gateway:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: uvicorn main_http_api:app --host 0.0.0.0 --port 8888
+    environment:
+      - DOCKER_SERVER_HOST=0.0.0.0
+      - DOCKER_SERVER_PORT=8888
+      - DOCKER_DB_MYSQL_HOST=${DOCKER_DB_MYSQL_HOST:-192.168.88.101}
+      - DOCKER_DB_MYSQL_PORT=${DOCKER_DB_MYSQL_PORT:-3306}
+      - DOCKER_DB_MILVUS_HOST=${DOCKER_DB_MILVUS_HOST:-192.168.88.101}
+      - DOCKER_DB_MILVUS_PORT=${DOCKER_DB_MILVUS_PORT:-19530}
+      - DOCKER_CACHE_REDIS_HOST=${DOCKER_CACHE_REDIS_HOST:-192.168.88.101}
+      - DOCKER_CACHE_REDIS_PORT=${DOCKER_CACHE_REDIS_PORT:-6379}
+      - DOCKER_CACHE_REDIS_PASSWORD=${DOCKER_CACHE_REDIS_PASSWORD:-123456}
+      - DOCKER_MCP_WEATHER_URL=http://mcp-proxy:5001
+      - DOCKER_MCP_TICKET_URL=http://mcp-proxy:5002
+      - DOCKER_MCP_TRIP_URL=http://mcp-proxy:5003
+      - DOCKER_A2A_WEATHER_URL=http://a2a-proxy:6001
+      - DOCKER_A2A_TICKET_URL=http://a2a-proxy:6002
+      - DOCKER_A2A_TRIP_URL=http://a2a-proxy:6003
+      - DOCKER_ALI_API_KEY=${ALI_API_KEY}
+      - DOCKER_QW_API_KEY=${QW_API_KEY}
+    depends_on:
+      - mcp-proxy
+      - a2a-proxy
+
+  # ======================== MCP 工具服务 ========================
+  mcp-weather:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: uvicorn mcp_server.mcp_weather:app --host 0.0.0.0 --port 5001
+    environment:
+      - DOCKER_QW_API_KEY=${QW_API_KEY}
+
+  mcp-ticket:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: uvicorn mcp_server.mcp_ticket:app --host 0.0.0.0 --port 5002
+
+  mcp-trip:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: uvicorn mcp_server.mcp_trip:app --host 0.0.0.0 --port 5003
+
+  # ======================== A2A 智能体服务 ========================
+  a2a-weather:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: waitress-serve --host=0.0.0.0 --port=6001 --threads=4 a2a_server.a2a_weather:app
+    environment:
+      - DOCKER_ALI_API_KEY=${ALI_API_KEY}
+      - DOCKER_MCP_WEATHER_URL=http://mcp-proxy:5001
+    depends_on:
+      - mcp-proxy
+
+  a2a-ticket:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: waitress-serve --host=0.0.0.0 --port=6002 --threads=4 a2a_server.a2a_ticket:app
+    environment:
+      - DOCKER_ALI_API_KEY=${ALI_API_KEY}
+      - DOCKER_MCP_TICKET_URL=http://mcp-proxy:5002
+    depends_on:
+      - mcp-proxy
+
+  a2a-trip:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: waitress-serve --host=0.0.0.0 --port=6003 --threads=4 a2a_server.a2a_trip:app
+    environment:
+      - DOCKER_ALI_API_KEY=${ALI_API_KEY}
+      - DOCKER_MCP_TRIP_URL=http://mcp-proxy:5003
+    depends_on:
+      - mcp-proxy
+
+  # ======================== nginx 反向代理 ========================
+  api-proxy:
+    image: nginx:alpine
+    ports:
+      - "8888:80"            # 宿主机 8888 → 容器 80，唯一对外暴露的端口
+    volumes:
+      - ./nginx/api-proxy.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - api-gateway
+
+  mcp-proxy:
+    image: nginx:alpine
+    volumes:
+      - ./nginx/mcp-proxy.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - mcp-weather
+      - mcp-ticket
+      - mcp-trip
+
+  a2a-proxy:
+    image: nginx:alpine
+    volumes:
+      - ./nginx/a2a-proxy.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - a2a-weather
+      - a2a-ticket
+      - a2a-trip
+
+  # ======================== 定时任务 ========================
+  weather-collector:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: python -m mcp_tools.weather_tools
+    environment:
+      - DOCKER_DB_MYSQL_HOST=${DOCKER_DB_MYSQL_HOST:-192.168.88.101}
+      - DOCKER_DB_MYSQL_PORT=${DOCKER_DB_MYSQL_PORT:-3306}
+      - DOCKER_CACHE_REDIS_PASSWORD=${DOCKER_CACHE_REDIS_PASSWORD:-123456}
+      - DOCKER_QW_API_KEY=${QW_API_KEY}
+    restart: always

@@ -299,15 +299,16 @@ if __name__ == "__main__":
     serve(
         app,
         host=CONFIG.A2A_TRIP_HOST,
-        port=CONFIG.A2A_TRIP_PORT
+        port=CONFIG.A2A_TRIP_PORT,
+        threads=4  # 4个线程并发处理，避免多请求排队
     )
     # waitress是生产级WSGI服务器，适合部署
 
     # 2. docker部署启动方式
     '''
     1.  Dockerfile中
-    CMD ["waitress-serve", "--host=0.0.0.0", "--port=6003", "--threads=2", "a2a_trip:app"]
-    # --threads=2 ➡️ 开启2个线程处理请求
+    CMD ["waitress-serve", "--host=0.0.0.0", "--port=6003", "--threads=4", "a2a_trip:app"]
+    # --threads=4 ➡️ 开启4个线程处理请求
     # a2a_trip ➡️ a2a_trip.py 文件名
     # app ➡️ create_flask_app(server)返回的对象名
 

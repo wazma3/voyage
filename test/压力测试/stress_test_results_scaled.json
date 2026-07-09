@@ -1,0 +1,1053 @@
+{
+  "test_info": {
+    "round_name": "single_instance",
+    "timestamp": "2026-07-09T22:46:55.509318",
+    "base_url": "http://192.168.88.101:8888",
+    "samples_used": [
+      "S03",
+      "M13",
+      "D04",
+      "C01"
+    ],
+    "concurrency_levels": [
+      1,
+      2,
+      4
+    ],
+    "endpoints_tested": [
+      "/api/chat",
+      "/api/chat/stream",
+      "/api/chat_async"
+    ]
+  },
+  "summaries": {
+    "/api/chat|concurrency=1": {
+      "total_requests": 4,
+      "success_count": 4,
+      "fail_count": 0,
+      "success_rate": "100.0%",
+      "total_wall_time_sec": 103.85,
+      "response_time": {
+        "min_sec": 15.53,
+        "max_sec": 37.22,
+        "mean_sec": 25.96,
+        "median_sec": 25.55,
+        "stdev_sec": 9.22,
+        "p50_sec": 28.65,
+        "p90_sec": null
+      },
+      "by_difficulty": {
+        "simple": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 28.65
+        },
+        "medium": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 22.45
+        },
+        "difficult": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 15.53
+        },
+        "complex": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 37.22
+        }
+      }
+    },
+    "/api/chat|concurrency=2": {
+      "total_requests": 4,
+      "success_count": 4,
+      "fail_count": 0,
+      "success_rate": "100.0%",
+      "total_wall_time_sec": 91.24,
+      "response_time": {
+        "min_sec": 16.39,
+        "max_sec": 40.23,
+        "mean_sec": 22.81,
+        "median_sec": 17.31,
+        "stdev_sec": 11.64,
+        "p50_sec": 18.19,
+        "p90_sec": null
+      },
+      "by_difficulty": {
+        "medium": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 16.43
+        },
+        "difficult": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 18.19
+        },
+        "simple": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 40.23
+        },
+        "complex": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 16.39
+        }
+      }
+    },
+    "/api/chat|concurrency=4": {
+      "total_requests": 4,
+      "success_count": 4,
+      "fail_count": 0,
+      "success_rate": "100.0%",
+      "total_wall_time_sec": 113.08,
+      "response_time": {
+        "min_sec": 16.43,
+        "max_sec": 37.82,
+        "mean_sec": 28.27,
+        "median_sec": 29.41,
+        "stdev_sec": 9.12,
+        "p50_sec": 32.21,
+        "p90_sec": null
+      },
+      "by_difficulty": {
+        "difficult": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 16.43
+        },
+        "medium": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 26.62
+        },
+        "simple": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 32.21
+        },
+        "complex": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 37.82
+        }
+      }
+    },
+    "/api/chat/stream|concurrency=1": {
+      "total_requests": 4,
+      "success_count": 4,
+      "fail_count": 0,
+      "success_rate": "100.0%",
+      "total_wall_time_sec": 94.22,
+      "response_time": {
+        "min_sec": 18.81,
+        "max_sec": 37.41,
+        "mean_sec": 23.55,
+        "median_sec": 19.0,
+        "stdev_sec": 9.24,
+        "p50_sec": 19.01,
+        "p90_sec": null
+      },
+      "by_difficulty": {
+        "simple": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 18.81
+        },
+        "medium": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 37.41
+        },
+        "difficult": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 18.99
+        },
+        "complex": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 19.01
+        }
+      }
+    },
+    "/api/chat/stream|concurrency=2": {
+      "total_requests": 4,
+      "success_count": 4,
+      "fail_count": 0,
+      "success_rate": "100.0%",
+      "total_wall_time_sec": 100.02,
+      "response_time": {
+        "min_sec": 18.81,
+        "max_sec": 37.8,
+        "mean_sec": 25.0,
+        "median_sec": 21.7,
+        "stdev_sec": 8.88,
+        "p50_sec": 24.21,
+        "p90_sec": null
+      },
+      "by_difficulty": {
+        "medium": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 18.81
+        },
+        "simple": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 19.2
+        },
+        "complex": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 24.21
+        },
+        "difficult": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 37.8
+        }
+      }
+    },
+    "/api/chat/stream|concurrency=4": {
+      "total_requests": 4,
+      "success_count": 4,
+      "fail_count": 0,
+      "success_rate": "100.0%",
+      "total_wall_time_sec": 128.43,
+      "response_time": {
+        "min_sec": 24.41,
+        "max_sec": 41.21,
+        "mean_sec": 32.11,
+        "median_sec": 31.41,
+        "stdev_sec": 7.03,
+        "p50_sec": 33.0,
+        "p90_sec": null
+      },
+      "by_difficulty": {
+        "simple": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 24.41
+        },
+        "difficult": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 29.81
+        },
+        "complex": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 33.0
+        },
+        "medium": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 41.21
+        }
+      }
+    },
+    "/api/chat_async|concurrency=1": {
+      "total_requests": 4,
+      "success_count": 4,
+      "fail_count": 0,
+      "success_rate": "100.0%",
+      "total_wall_time_sec": 76.49,
+      "response_time": {
+        "min_sec": 15.57,
+        "max_sec": 26.5,
+        "mean_sec": 19.12,
+        "median_sec": 17.21,
+        "stdev_sec": 5.04,
+        "p50_sec": 18.14,
+        "p90_sec": null
+      },
+      "by_difficulty": {
+        "simple": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 15.57
+        },
+        "medium": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 26.5
+        },
+        "difficult": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 18.14
+        },
+        "complex": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 16.28
+        }
+      }
+    },
+    "/api/chat_async|concurrency=2": {
+      "total_requests": 4,
+      "success_count": 4,
+      "fail_count": 0,
+      "success_rate": "100.0%",
+      "total_wall_time_sec": 65.42,
+      "response_time": {
+        "min_sec": 16.2,
+        "max_sec": 16.6,
+        "mean_sec": 16.36,
+        "median_sec": 16.31,
+        "stdev_sec": 0.19,
+        "p50_sec": 16.41,
+        "p90_sec": null
+      },
+      "by_difficulty": {
+        "simple": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 16.21
+        },
+        "medium": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 16.41
+        },
+        "difficult": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 16.2
+        },
+        "complex": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 16.6
+        }
+      }
+    },
+    "/api/chat_async|concurrency=4": {
+      "total_requests": 4,
+      "success_count": 4,
+      "fail_count": 0,
+      "success_rate": "100.0%",
+      "total_wall_time_sec": 105.29,
+      "response_time": {
+        "min_sec": 22.21,
+        "max_sec": 27.82,
+        "mean_sec": 26.32,
+        "median_sec": 27.63,
+        "stdev_sec": 2.74,
+        "p50_sec": 27.63,
+        "p90_sec": null
+      },
+      "by_difficulty": {
+        "complex": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 22.21
+        },
+        "simple": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 27.63
+        },
+        "medium": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 27.63
+        },
+        "difficult": {
+          "total": 1,
+          "success": 1,
+          "avg_time_sec": 27.82
+        }
+      }
+    }
+  },
+  "detailed_results": [
+    {
+      "sample_id": "S03",
+      "endpoint": "/api/chat",
+      "user_id": "stress_single_instance__api_chat_1c_2fbc3b924be0",
+      "message": "查一下2026年5月1日成都的天气",
+      "start_time": "2026-07-09T22:38:02.879230",
+      "status_code": 200,
+      "response_time_sec": 28.65,
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_1c_2fbc3b924be0] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:38:31.528572",
+      "run_label": "single_instance__api_chat_1c",
+      "concurrency": 1
+    },
+    {
+      "sample_id": "M13",
+      "endpoint": "/api/chat",
+      "user_id": "stress_single_instance__api_chat_1c_b7b82fdc8bc7",
+      "message": "2026年5月1日北京飞成都的机票和高铁都帮我看看",
+      "start_time": "2026-07-09T22:38:31.530651",
+      "status_code": 200,
+      "response_time_sec": 22.45,
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_1c_b7b82fdc8bc7] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:38:53.981660",
+      "run_label": "single_instance__api_chat_1c",
+      "concurrency": 1
+    },
+    {
+      "sample_id": "D04",
+      "endpoint": "/api/chat",
+      "user_id": "stress_single_instance__api_chat_1c_66f6036275b8",
+      "message": "我想2026年5月1日去成都看薛之谦演唱会，帮我查门票和天气",
+      "start_time": "2026-07-09T22:38:53.983259",
+      "status_code": 200,
+      "response_time_sec": 15.53,
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_1c_66f6036275b8] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:39:09.509509",
+      "run_label": "single_instance__api_chat_1c",
+      "concurrency": 1
+    },
+    {
+      "sample_id": "C01",
+      "endpoint": "/api/chat",
+      "user_id": "stress_single_instance__api_chat_1c_0acf82a1e816",
+      "message": "我计划2026年5月1日去成都旅游三天，帮我推荐景点，我要看薛之谦演唱会，定从北京飞过去的机票，当地我还要租车，顺便帮我买一下保险！",
+      "start_time": "2026-07-09T22:39:09.510250",
+      "status_code": 200,
+      "response_time_sec": 37.22,
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_1c_0acf82a1e816] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:39:46.732571",
+      "run_label": "single_instance__api_chat_1c",
+      "concurrency": 1
+    },
+    {
+      "sample_id": "M13",
+      "endpoint": "/api/chat",
+      "user_id": "stress_single_instance__api_chat_2c_9f5822a8a6e7",
+      "message": "2026年5月1日北京飞成都的机票和高铁都帮我看看",
+      "start_time": "2026-07-09T22:39:47.882056",
+      "status_code": 200,
+      "response_time_sec": 16.43,
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_2c_9f5822a8a6e7] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:40:04.312325",
+      "run_label": "single_instance__api_chat_2c",
+      "concurrency": 2
+    },
+    {
+      "sample_id": "D04",
+      "endpoint": "/api/chat",
+      "user_id": "stress_single_instance__api_chat_2c_48a4d3fd4279",
+      "message": "我想2026年5月1日去成都看薛之谦演唱会，帮我查门票和天气",
+      "start_time": "2026-07-09T22:40:04.313696",
+      "status_code": 200,
+      "response_time_sec": 18.19,
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_2c_48a4d3fd4279] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:40:22.508046",
+      "run_label": "single_instance__api_chat_2c",
+      "concurrency": 2
+    },
+    {
+      "sample_id": "S03",
+      "endpoint": "/api/chat",
+      "user_id": "stress_single_instance__api_chat_2c_0515d5aef5d6",
+      "message": "查一下2026年5月1日成都的天气",
+      "start_time": "2026-07-09T22:39:47.878597",
+      "status_code": 200,
+      "response_time_sec": 40.23,
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_2c_0515d5aef5d6] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:40:28.104438",
+      "run_label": "single_instance__api_chat_2c",
+      "concurrency": 2
+    },
+    {
+      "sample_id": "C01",
+      "endpoint": "/api/chat",
+      "user_id": "stress_single_instance__api_chat_2c_18463479c25f",
+      "message": "我计划2026年5月1日去成都旅游三天，帮我推荐景点，我要看薛之谦演唱会，定从北京飞过去的机票，当地我还要租车，顺便帮我买一下保险！",
+      "start_time": "2026-07-09T22:40:22.509399",
+      "status_code": 200,
+      "response_time_sec": 16.39,
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_2c_18463479c25f] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:40:38.904007",
+      "run_label": "single_instance__api_chat_2c",
+      "concurrency": 2
+    },
+    {
+      "sample_id": "D04",
+      "endpoint": "/api/chat",
+      "user_id": "stress_single_instance__api_chat_4c_7af2f181e727",
+      "message": "我想2026年5月1日去成都看薛之谦演唱会，帮我查门票和天气",
+      "start_time": "2026-07-09T22:40:40.084404",
+      "status_code": 200,
+      "response_time_sec": 16.43,
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_4c_7af2f181e727] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:40:56.517332",
+      "run_label": "single_instance__api_chat_4c",
+      "concurrency": 4
+    },
+    {
+      "sample_id": "M13",
+      "endpoint": "/api/chat",
+      "user_id": "stress_single_instance__api_chat_4c_359fb490747e",
+      "message": "2026年5月1日北京飞成都的机票和高铁都帮我看看",
+      "start_time": "2026-07-09T22:40:40.080096",
+      "status_code": 200,
+      "response_time_sec": 26.62,
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_4c_359fb490747e] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:41:06.697121",
+      "run_label": "single_instance__api_chat_4c",
+      "concurrency": 4
+    },
+    {
+      "sample_id": "S03",
+      "endpoint": "/api/chat",
+      "user_id": "stress_single_instance__api_chat_4c_d30a841caff7",
+      "message": "查一下2026年5月1日成都的天气",
+      "start_time": "2026-07-09T22:40:40.074827",
+      "status_code": 200,
+      "response_time_sec": 32.21,
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_4c_d30a841caff7] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:41:12.285966",
+      "run_label": "single_instance__api_chat_4c",
+      "concurrency": 4
+    },
+    {
+      "sample_id": "C01",
+      "endpoint": "/api/chat",
+      "user_id": "stress_single_instance__api_chat_4c_1c1eee0704a0",
+      "message": "我计划2026年5月1日去成都旅游三天，帮我推荐景点，我要看薛之谦演唱会，定从北京飞过去的机票，当地我还要租车，顺便帮我买一下保险！",
+      "start_time": "2026-07-09T22:40:40.088470",
+      "status_code": 200,
+      "response_time_sec": 37.82,
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_4c_1c1eee0704a0] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:41:17.905757",
+      "run_label": "single_instance__api_chat_4c",
+      "concurrency": 4
+    },
+    {
+      "sample_id": "S03",
+      "endpoint": "/api/chat/stream",
+      "user_id": "stress_single_instance__api_chat_stream_1c_88289aba00e0",
+      "message": "查一下2026年5月1日成都的天气",
+      "start_time": "2026-07-09T22:41:19.484298",
+      "status_code": 200,
+      "response_time_sec": 18.81,
+      "first_chunk_sec": 10.81,
+      "total_chunks": 84,
+      "full_response_text": "[AI response][user_id=stress_single_instance__api_chat_stream_1c_88289aba00e0] ：FAIL",
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_stream_1c_88289aba00e0] ：FAIL",
+        "chunks": 84
+      },
+      "end_time": "2026-07-09T22:41:38.290342",
+      "run_label": "single_instance__api_chat_stream_1c",
+      "concurrency": 1
+    },
+    {
+      "sample_id": "M13",
+      "endpoint": "/api/chat/stream",
+      "user_id": "stress_single_instance__api_chat_stream_1c_512b65c34a88",
+      "message": "2026年5月1日北京飞成都的机票和高铁都帮我看看",
+      "start_time": "2026-07-09T22:41:38.291719",
+      "status_code": 200,
+      "response_time_sec": 37.41,
+      "first_chunk_sec": 29.29,
+      "total_chunks": 84,
+      "full_response_text": "[AI response][user_id=stress_single_instance__api_chat_stream_1c_512b65c34a88] ：FAIL",
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_stream_1c_512b65c34a88] ：FAIL",
+        "chunks": 84
+      },
+      "end_time": "2026-07-09T22:42:15.699596",
+      "run_label": "single_instance__api_chat_stream_1c",
+      "concurrency": 1
+    },
+    {
+      "sample_id": "D04",
+      "endpoint": "/api/chat/stream",
+      "user_id": "stress_single_instance__api_chat_stream_1c_294d6ce11bb3",
+      "message": "我想2026年5月1日去成都看薛之谦演唱会，帮我查门票和天气",
+      "start_time": "2026-07-09T22:42:15.700773",
+      "status_code": 200,
+      "response_time_sec": 18.99,
+      "first_chunk_sec": 10.86,
+      "total_chunks": 84,
+      "full_response_text": "[AI response][user_id=stress_single_instance__api_chat_stream_1c_294d6ce11bb3] ：FAIL",
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_stream_1c_294d6ce11bb3] ：FAIL",
+        "chunks": 84
+      },
+      "end_time": "2026-07-09T22:42:34.688072",
+      "run_label": "single_instance__api_chat_stream_1c",
+      "concurrency": 1
+    },
+    {
+      "sample_id": "C01",
+      "endpoint": "/api/chat/stream",
+      "user_id": "stress_single_instance__api_chat_stream_1c_e80f626cdf3a",
+      "message": "我计划2026年5月1日去成都旅游三天，帮我推荐景点，我要看薛之谦演唱会，定从北京飞过去的机票，当地我还要租车，顺便帮我买一下保险！",
+      "start_time": "2026-07-09T22:42:34.688486",
+      "status_code": 200,
+      "response_time_sec": 19.01,
+      "first_chunk_sec": 10.97,
+      "total_chunks": 84,
+      "full_response_text": "[AI response][user_id=stress_single_instance__api_chat_stream_1c_e80f626cdf3a] ：FAIL",
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_stream_1c_e80f626cdf3a] ：FAIL",
+        "chunks": 84
+      },
+      "end_time": "2026-07-09T22:42:53.700971",
+      "run_label": "single_instance__api_chat_stream_1c",
+      "concurrency": 1
+    },
+    {
+      "sample_id": "M13",
+      "endpoint": "/api/chat/stream",
+      "user_id": "stress_single_instance__api_chat_stream_2c_4089a7e170fd",
+      "message": "2026年5月1日北京飞成都的机票和高铁都帮我看看",
+      "start_time": "2026-07-09T22:42:54.888120",
+      "status_code": 200,
+      "response_time_sec": 18.81,
+      "first_chunk_sec": 10.77,
+      "total_chunks": 84,
+      "full_response_text": "[AI response][user_id=stress_single_instance__api_chat_stream_2c_4089a7e170fd] ：FAIL",
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_stream_2c_4089a7e170fd] ：FAIL",
+        "chunks": 84
+      },
+      "end_time": "2026-07-09T22:43:13.694917",
+      "run_label": "single_instance__api_chat_stream_2c",
+      "concurrency": 2
+    },
+    {
+      "sample_id": "S03",
+      "endpoint": "/api/chat/stream",
+      "user_id": "stress_single_instance__api_chat_stream_2c_9f04e3431763",
+      "message": "查一下2026年5月1日成都的天气",
+      "start_time": "2026-07-09T22:42:54.884394",
+      "status_code": 200,
+      "response_time_sec": 19.2,
+      "first_chunk_sec": 10.88,
+      "total_chunks": 84,
+      "full_response_text": "[AI response][user_id=stress_single_instance__api_chat_stream_2c_9f04e3431763] ：FAIL",
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_stream_2c_9f04e3431763] ：FAIL",
+        "chunks": 84
+      },
+      "end_time": "2026-07-09T22:43:14.081141",
+      "run_label": "single_instance__api_chat_stream_2c",
+      "concurrency": 2
+    },
+    {
+      "sample_id": "C01",
+      "endpoint": "/api/chat/stream",
+      "user_id": "stress_single_instance__api_chat_stream_2c_65ebb374993a",
+      "message": "我计划2026年5月1日去成都旅游三天，帮我推荐景点，我要看薛之谦演唱会，定从北京飞过去的机票，当地我还要租车，顺便帮我买一下保险！",
+      "start_time": "2026-07-09T22:43:14.081641",
+      "status_code": 200,
+      "response_time_sec": 24.21,
+      "first_chunk_sec": 16.18,
+      "total_chunks": 84,
+      "full_response_text": "[AI response][user_id=stress_single_instance__api_chat_stream_2c_65ebb374993a] ：FAIL",
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_stream_2c_65ebb374993a] ：FAIL",
+        "chunks": 84
+      },
+      "end_time": "2026-07-09T22:43:38.293262",
+      "run_label": "single_instance__api_chat_stream_2c",
+      "concurrency": 2
+    },
+    {
+      "sample_id": "D04",
+      "endpoint": "/api/chat/stream",
+      "user_id": "stress_single_instance__api_chat_stream_2c_d607a6e48fc9",
+      "message": "我想2026年5月1日去成都看薛之谦演唱会，帮我查门票和天气",
+      "start_time": "2026-07-09T22:43:13.695528",
+      "status_code": 200,
+      "response_time_sec": 37.8,
+      "first_chunk_sec": 29.56,
+      "total_chunks": 84,
+      "full_response_text": "[AI response][user_id=stress_single_instance__api_chat_stream_2c_d607a6e48fc9] ：FAIL",
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_stream_2c_d607a6e48fc9] ：FAIL",
+        "chunks": 84
+      },
+      "end_time": "2026-07-09T22:43:51.495678",
+      "run_label": "single_instance__api_chat_stream_2c",
+      "concurrency": 2
+    },
+    {
+      "sample_id": "S03",
+      "endpoint": "/api/chat/stream",
+      "user_id": "stress_single_instance__api_chat_stream_4c_c9a50367a9f5",
+      "message": "查一下2026年5月1日成都的天气",
+      "start_time": "2026-07-09T22:43:52.878246",
+      "status_code": 200,
+      "response_time_sec": 24.41,
+      "first_chunk_sec": 16.31,
+      "total_chunks": 84,
+      "full_response_text": "[AI response][user_id=stress_single_instance__api_chat_stream_4c_c9a50367a9f5] ：FAIL",
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_stream_4c_c9a50367a9f5] ：FAIL",
+        "chunks": 84
+      },
+      "end_time": "2026-07-09T22:44:17.293751",
+      "run_label": "single_instance__api_chat_stream_4c",
+      "concurrency": 4
+    },
+    {
+      "sample_id": "D04",
+      "endpoint": "/api/chat/stream",
+      "user_id": "stress_single_instance__api_chat_stream_4c_36742c3092cb",
+      "message": "我想2026年5月1日去成都看薛之谦演唱会，帮我查门票和天气",
+      "start_time": "2026-07-09T22:43:52.883499",
+      "status_code": 200,
+      "response_time_sec": 29.81,
+      "first_chunk_sec": 16.31,
+      "total_chunks": 84,
+      "full_response_text": "[AI response][user_id=stress_single_instance__api_chat_stream_4c_36742c3092cb] ：FAIL",
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_stream_4c_36742c3092cb] ：FAIL",
+        "chunks": 84
+      },
+      "end_time": "2026-07-09T22:44:22.695459",
+      "run_label": "single_instance__api_chat_stream_4c",
+      "concurrency": 4
+    },
+    {
+      "sample_id": "C01",
+      "endpoint": "/api/chat/stream",
+      "user_id": "stress_single_instance__api_chat_stream_4c_93368df3004f",
+      "message": "我计划2026年5月1日去成都旅游三天，帮我推荐景点，我要看薛之谦演唱会，定从北京飞过去的机票，当地我还要租车，顺便帮我买一下保险！",
+      "start_time": "2026-07-09T22:43:52.886639",
+      "status_code": 200,
+      "response_time_sec": 33.0,
+      "first_chunk_sec": 24.89,
+      "total_chunks": 84,
+      "full_response_text": "[AI response][user_id=stress_single_instance__api_chat_stream_4c_93368df3004f] ：FAIL",
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_stream_4c_93368df3004f] ：FAIL",
+        "chunks": 84
+      },
+      "end_time": "2026-07-09T22:44:25.885023",
+      "run_label": "single_instance__api_chat_stream_4c",
+      "concurrency": 4
+    },
+    {
+      "sample_id": "M13",
+      "endpoint": "/api/chat/stream",
+      "user_id": "stress_single_instance__api_chat_stream_4c_608cd223493d",
+      "message": "2026年5月1日北京飞成都的机票和高铁都帮我看看",
+      "start_time": "2026-07-09T22:43:52.882063",
+      "status_code": 200,
+      "response_time_sec": 41.21,
+      "first_chunk_sec": 33.22,
+      "total_chunks": 84,
+      "full_response_text": "[AI response][user_id=stress_single_instance__api_chat_stream_4c_608cd223493d] ：FAIL",
+      "success": true,
+      "response_body": {
+        "status": "success",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_stream_4c_608cd223493d] ：FAIL",
+        "chunks": 84
+      },
+      "end_time": "2026-07-09T22:44:34.095498",
+      "run_label": "single_instance__api_chat_stream_4c",
+      "concurrency": 4
+    },
+    {
+      "sample_id": "S03",
+      "endpoint": "/api/chat_async",
+      "user_id": "stress_single_instance__api_chat_async_1c_d246adc4faa2",
+      "message": "查一下2026年5月1日成都的天气",
+      "start_time": "2026-07-09T22:44:35.277195",
+      "status_code": 200,
+      "response_time_sec": 15.57,
+      "submit_time_sec": 5.51,
+      "poll_count": 1,
+      "success": true,
+      "response_body": {
+        "status": "completed",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_async_1c_d246adc4faa2] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:44:50.852100",
+      "run_label": "single_instance__api_chat_async_1c",
+      "concurrency": 1
+    },
+    {
+      "sample_id": "M13",
+      "endpoint": "/api/chat_async",
+      "user_id": "stress_single_instance__api_chat_async_1c_99049b8818a3",
+      "message": "2026年5月1日北京飞成都的机票和高铁都帮我看看",
+      "start_time": "2026-07-09T22:44:50.853185",
+      "status_code": 200,
+      "response_time_sec": 26.5,
+      "submit_time_sec": 6.38,
+      "poll_count": 2,
+      "success": true,
+      "response_body": {
+        "status": "completed",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_async_1c_99049b8818a3] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:45:17.350956",
+      "run_label": "single_instance__api_chat_async_1c",
+      "concurrency": 1
+    },
+    {
+      "sample_id": "D04",
+      "endpoint": "/api/chat_async",
+      "user_id": "stress_single_instance__api_chat_async_1c_44a0e4f1aa73",
+      "message": "我想2026年5月1日去成都看薛之谦演唱会，帮我查门票和天气",
+      "start_time": "2026-07-09T22:45:17.352397",
+      "status_code": 200,
+      "response_time_sec": 18.14,
+      "submit_time_sec": 8.08,
+      "poll_count": 1,
+      "success": true,
+      "response_body": {
+        "status": "completed",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_async_1c_44a0e4f1aa73] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:45:35.488302",
+      "run_label": "single_instance__api_chat_async_1c",
+      "concurrency": 1
+    },
+    {
+      "sample_id": "C01",
+      "endpoint": "/api/chat_async",
+      "user_id": "stress_single_instance__api_chat_async_1c_e1b16e88e7ae",
+      "message": "我计划2026年5月1日去成都旅游三天，帮我推荐景点，我要看薛之谦演唱会，定从北京飞过去的机票，当地我还要租车，顺便帮我买一下保险！",
+      "start_time": "2026-07-09T22:45:35.489276",
+      "status_code": 200,
+      "response_time_sec": 16.28,
+      "submit_time_sec": 6.23,
+      "poll_count": 1,
+      "success": true,
+      "response_body": {
+        "status": "completed",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_async_1c_e1b16e88e7ae] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:45:51.764506",
+      "run_label": "single_instance__api_chat_async_1c",
+      "concurrency": 1
+    },
+    {
+      "sample_id": "S03",
+      "endpoint": "/api/chat_async",
+      "user_id": "stress_single_instance__api_chat_async_2c_5bc6389fea9e",
+      "message": "查一下2026年5月1日成都的天气",
+      "start_time": "2026-07-09T22:45:53.480814",
+      "status_code": 200,
+      "response_time_sec": 16.21,
+      "submit_time_sec": 5.41,
+      "poll_count": 1,
+      "success": true,
+      "response_body": {
+        "status": "completed",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_async_2c_5bc6389fea9e] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:46:09.694657",
+      "run_label": "single_instance__api_chat_async_2c",
+      "concurrency": 2
+    },
+    {
+      "sample_id": "M13",
+      "endpoint": "/api/chat_async",
+      "user_id": "stress_single_instance__api_chat_async_2c_74acea6b2097",
+      "message": "2026年5月1日北京飞成都的机票和高铁都帮我看看",
+      "start_time": "2026-07-09T22:45:53.485742",
+      "status_code": 200,
+      "response_time_sec": 16.41,
+      "submit_time_sec": 5.44,
+      "poll_count": 1,
+      "success": true,
+      "response_body": {
+        "status": "completed",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_async_2c_74acea6b2097] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:46:09.894374",
+      "run_label": "single_instance__api_chat_async_2c",
+      "concurrency": 2
+    },
+    {
+      "sample_id": "D04",
+      "endpoint": "/api/chat_async",
+      "user_id": "stress_single_instance__api_chat_async_2c_963977cac0a2",
+      "message": "我想2026年5月1日去成都看薛之谦演唱会，帮我查门票和天气",
+      "start_time": "2026-07-09T22:46:09.696315",
+      "status_code": 200,
+      "response_time_sec": 16.2,
+      "submit_time_sec": 5.33,
+      "poll_count": 1,
+      "success": true,
+      "response_body": {
+        "status": "completed",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_async_2c_963977cac0a2] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:46:25.894053",
+      "run_label": "single_instance__api_chat_async_2c",
+      "concurrency": 2
+    },
+    {
+      "sample_id": "C01",
+      "endpoint": "/api/chat_async",
+      "user_id": "stress_single_instance__api_chat_async_2c_8df322262124",
+      "message": "我计划2026年5月1日去成都旅游三天，帮我推荐景点，我要看薛之谦演唱会，定从北京飞过去的机票，当地我还要租车，顺便帮我买一下保险！",
+      "start_time": "2026-07-09T22:46:09.895276",
+      "status_code": 200,
+      "response_time_sec": 16.6,
+      "submit_time_sec": 5.45,
+      "poll_count": 1,
+      "success": true,
+      "response_body": {
+        "status": "completed",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_async_2c_8df322262124] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:46:26.496501",
+      "run_label": "single_instance__api_chat_async_2c",
+      "concurrency": 2
+    },
+    {
+      "sample_id": "C01",
+      "endpoint": "/api/chat_async",
+      "user_id": "stress_single_instance__api_chat_async_4c_5b85a63c10a6",
+      "message": "我计划2026年5月1日去成都旅游三天，帮我推荐景点，我要看薛之谦演唱会，定从北京飞过去的机票，当地我还要租车，顺便帮我买一下保险！",
+      "start_time": "2026-07-09T22:46:27.687029",
+      "status_code": 200,
+      "response_time_sec": 22.21,
+      "submit_time_sec": 11.19,
+      "poll_count": 1,
+      "success": true,
+      "response_body": {
+        "status": "completed",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_async_4c_5b85a63c10a6] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:46:49.898507",
+      "run_label": "single_instance__api_chat_async_4c",
+      "concurrency": 4
+    },
+    {
+      "sample_id": "S03",
+      "endpoint": "/api/chat_async",
+      "user_id": "stress_single_instance__api_chat_async_4c_b2e88752aaea",
+      "message": "查一下2026年5月1日成都的天气",
+      "start_time": "2026-07-09T22:46:27.677660",
+      "status_code": 200,
+      "response_time_sec": 27.63,
+      "submit_time_sec": 11.14,
+      "poll_count": 1,
+      "success": true,
+      "response_body": {
+        "status": "completed",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_async_4c_b2e88752aaea] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:46:55.308295",
+      "run_label": "single_instance__api_chat_async_4c",
+      "concurrency": 4
+    },
+    {
+      "sample_id": "M13",
+      "endpoint": "/api/chat_async",
+      "user_id": "stress_single_instance__api_chat_async_4c_a564232e6e1c",
+      "message": "2026年5月1日北京飞成都的机票和高铁都帮我看看",
+      "start_time": "2026-07-09T22:46:27.679639",
+      "status_code": 200,
+      "response_time_sec": 27.63,
+      "submit_time_sec": 5.55,
+      "poll_count": 2,
+      "success": true,
+      "response_body": {
+        "status": "completed",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_async_4c_a564232e6e1c] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:46:55.312510",
+      "run_label": "single_instance__api_chat_async_4c",
+      "concurrency": 4
+    },
+    {
+      "sample_id": "D04",
+      "endpoint": "/api/chat_async",
+      "user_id": "stress_single_instance__api_chat_async_4c_f04bc4d26bc4",
+      "message": "我想2026年5月1日去成都看薛之谦演唱会，帮我查门票和天气",
+      "start_time": "2026-07-09T22:46:27.684875",
+      "status_code": 200,
+      "response_time_sec": 27.82,
+      "submit_time_sec": 5.54,
+      "poll_count": 2,
+      "success": true,
+      "response_body": {
+        "status": "completed",
+        "message": "[AI response][user_id=stress_single_instance__api_chat_async_4c_f04bc4d26bc4] ：FAIL"
+      },
+      "end_time": "2026-07-09T22:46:55.502338",
+      "run_label": "single_instance__api_chat_async_4c",
+      "concurrency": 4
+    }
+  ]
+}

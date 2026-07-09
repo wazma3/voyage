@@ -138,3 +138,39 @@ class CacheManager:
         """双写：Redis 精确（隔离） + Milvus 语义（隔离）"""
         self.exact_set(user_id, query, response)
         self.semantic_set(user_id, query, response)
+
+    # ==================== 缓存清理 ====================
+    def flush_user(self, user_id: str):
+        """清空指定用户的双层缓存"""
+        # 1. Redis：扫描该用户所有 key 并删除
+        pattern = f"{CONFIG.CACHE_REDIS_KEY_PREFIX}:exact:{user_id}:*"
+        keys = list(self._redis.scan_iter(match=pattern))
+        if keys:
+            self._redis.delete(*keys)
+            logger.info("Redis 缓存已清空 [user_id=%s]: %d 条", user_id, len(keys))
+
+        # 2. Milvus：删除该用户所有语义缓存
+        try:
+            self._milvus.client.delete(
+                collection_name=CONFIG.CACHE_MILVUS_COLLECTION,
+                filter=f'user_id == "{user_id}"'
+            )
+            logger.info("Milvus 语义缓存已清空 [user_id=%s]", user_id)
+        except Exception as e:
+            logger.warning("Milvus 缓存清理失败 [user_id=%s]: %s", user_id, e)
+
+    def flush_all(self):
+        """清空所有用户的双层缓存"""
+        # 1. Redis：清空整个 DB
+        self._redis.flushdb()
+        logger.info("Redis 全部缓存已清空")
+
+        # 2. Milvus：删除 collection 中所有数据
+        try:
+            self._milvus.client.delete(
+                collection_name=CONFIG.CACHE_MILVUS_COLLECTION,
+                filter=""  # 空表达式 = 删全部
+            )
+            logger.info("Milvus 全部语义缓存已清空")
+        except Exception as e:
+            logger.warning("Milvus 全部缓存清理失败: %s", e)

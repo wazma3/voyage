@@ -114,10 +114,11 @@ async def get_memory(user_id: str):
 
 @app.post("/api/memory/clear")
 async def clear_memory(user_id: str):
-    """清空指定用户的记忆"""
+    """清空指定用户的记忆 + 双层缓存"""
     svc = ChatService(user_id)
     svc.clear_memory()
-    return {"status": "success", "message": "记忆已清空"}
+    _cache.flush_user(user_id)  # 👈 连带清空该用户的双层缓存
+    return {"status": "success", "message": "记忆与缓存已清空"}
 
 
 @app.post("/api/memory/profile")

@@ -74,9 +74,19 @@ class VoyageChatCore:
     def _add_a2aserver(self, cfg):
         """agent network 动态添加 agent server """
         # 遍历获取，逐一添加
-        for _, svc in cfg["a2a_servers"].items():
-            a2a_url = f"http://{svc['host']}:{svc['port']}"
-            self._network.add(svc["name"], A2AClient(a2a_url))
+        # URL 从 CONFIG 对象读取（DockerConfig 环境变量覆盖后指向正确的容器地址）
+        # name 仍从 cfg 读取（Agent 名称不受部署环境影响）
+        _svc_config_map = {
+            "weather": (CONFIG.A2A_WEATHER_HOST, CONFIG.A2A_WEATHER_PORT),
+            "ticket":  (CONFIG.A2A_TICKET_HOST,  CONFIG.A2A_TICKET_PORT),
+            "trip":    (CONFIG.A2A_TRIP_HOST,    CONFIG.A2A_TRIP_PORT),
+        }
+        for key, svc in cfg["a2a_servers"].items():
+            host, port = _svc_config_map.get(
+                key, (svc["host"], svc["port"])
+            )
+            a2a_url = f"http://{host}:{port}"
+            self._network.add(svc["name"], A2AClient(a2a_url, timeout=120))  # timeout=120秒，覆盖默认30秒，给足LLM+MCP执行时间
 
     # === 动态获取 子agent的 提示词 ===
     def _get_a2aprompt(self, cfg):
@@ -175,17 +185,18 @@ class VoyageChatCore:
         return cards
 
     # ===本地 agent：LLM直接生成 [当前仅有attraction景点推荐]===
-    def _local_agent(self, user_input: str, intent='attraction'):
+    async def _local_agent(self, user_input: str, intent='attraction'):
         """本地 agent: 不进行远程A2A，本地直接处理；当前有：
             attraction：景点推荐
         """
         if intent == "attraction":
             chain = SmartVoyagePrompts.attraction_prompt() | self.llm
-            return chain.invoke({"query": user_input}).content.strip()
+            result = await chain.ainvoke({"query": user_input})
+            return result.content.strip()
         return "暂不支持此意图。"
 
     # ===意图识别 agent===
-    def _intent_agent(self, user_input: str):
+    async def _intent_agent(self, user_input: str):
         """意图识别：根据用户输入，返回意图标识列表、用户输入的改写字典、大模型追问字符串
         用户输入的改写字典：{"intent1": "user_query1", "intent2": "user_query2"}
         每个意图标识对应一个用户输入的改写
@@ -194,7 +205,7 @@ class VoyageChatCore:
         chain = SmartVoyagePrompts.intent_prompt() | self.llm
         current_date = datetime.now(pytz.timezone('Asia/Shanghai')).strftime('%Y-%m-%d')
         # 推理获取结果
-        intent_response = chain.invoke({
+        intent_response = (await chain.ainvoke({
             "available_tools": self._available_tools_text,  # 子代理详细描述文本
             "intent_info": self._intent_info_text, # 意图标识（skill名称→描述，辅助意图匹配
             "conversation_history": self.memory.get_short_term_text(), # 短期对话记忆文本
@@ -203,7 +214,7 @@ class VoyageChatCore:
             "user_profile": self.memory.get_profile_text(), # 用户偏好文本
             # 当前任务上下文（任务参数）
             "task_context": json.dumps(self.memory.current_task, ensure_ascii=False),
-        }).content.strip()
+        })).content.strip()
         logger.info(f"[意图识别][user_id={self.user_id}] llm原始输出: {intent_response}")
         # 防备llm输出非json，去除json标记 ```json【正文】```
         intent_response = re.sub(r'^```json\s*|\s*```$', '', intent_response).strip()
@@ -222,16 +233,16 @@ class VoyageChatCore:
         return intents, user_queries, follow_up_message
 
     # === 规划/反思（统一）===
-    def _plan_or_reflect(self, intents: list, user_queries: dict, observations: str = "") -> list:
+    async def _plan_or_reflect(self, intents: list, user_queries: dict, observations: str = "") -> list:
         """统一规划/反思：observations 为空 → 首次规划，有内容 → 反思+补规划"""
         chain = SmartVoyagePrompts.reflect_plan_prompt() | self.llm
-        raw = chain.invoke({
+        raw = (await chain.ainvoke({
             "conversation_history": self.memory.get_short_term_text(),
             "query": self.messages[-1]["content"] if self.messages else "",
             "intents": json.dumps(intents, ensure_ascii=False),
             "user_queries": json.dumps(user_queries, ensure_ascii=False),
             "observations": observations,
-        }).content.strip()
+        })).content.strip()
         logger.info(f"[规划/反思][user_id={self.user_id}] 响应: {raw}")
         raw = re.sub(r'^```json\s*|\s*```$', '', raw).strip()
         return json.loads(raw)
@@ -251,7 +262,7 @@ class VoyageChatCore:
         # ── 本地agent直接处理（如attraction景点推荐） ──
         if agent_name == "__local__":
             # 调用本地agent并返回结果
-            return self._local_agent(query_str, intent)
+            return await self._local_agent(query_str, intent)
 
         # ── A2A远程调用agent ──
         agent = self._network.get_agent(agent_name) # 获取agent对象
@@ -261,9 +272,10 @@ class VoyageChatCore:
 
         try:
             # 创建协程并执行：向 agent（a2a server）发送任务，并获取结果
-            # 该协程任务总时长为90秒，超时就报错
+            # 该协程任务总时长为150秒，超时就报错
+            # ⚠️ 必须大于 A2AClient 的 timeout=120 秒，否则外层先切断，内层还没返回
             raw_response = await asyncio.wait_for(
-                agent.send_task_async(task), timeout=90)
+                agent.send_task_async(task), timeout=150)
             logger.info(f"[执行单意图{intent}][user_id={self.user_id}] "
                         f"Agent-{agent_name}的原始响应: {raw_response}")
             # 根据agent返回的任务状态 构造返回结果
@@ -282,10 +294,11 @@ class VoyageChatCore:
             # 子代理的 prompt 管"怎么查"，配置里的 prompt 管"怎么说"
             sum_chain = ChatPromptTemplate.from_template(prompt_tpl) | self.llm
             # 本地llm对子agent的结果进行总结
-            return sum_chain.invoke({
+            result = await sum_chain.ainvoke({
                 "query": query_str,
                 "raw_response": agent_result
-            }).content.strip()
+            })
+            return result.content.strip()
 
         except Exception:
             logger.exception(f"[执行单意图{intent}][user_id={self.user_id}] "
@@ -377,9 +390,18 @@ class VoyageChatCore:
 
         # TODO react循环的流程：执行↔️反思（任务规划）
         while steps and cur_rounds <= max_rounds: # 有步骤 且 3轮及以内
+            # 记录本轮步骤是否全部无依赖（用于跳过无效反思）
+            all_independent = all(s.get("depends_on", 0) == 0 for s in steps)
+
             # 执行当前步骤，并把结果添加到步骤结果列表中
             step_results = await self._execute_all_stepgroups(steps, user_queries)
             all_results.extend(step_results)
+
+            # 优化：所有步骤互相独立（depends_on全为0），第一轮已全部执行完毕，无需反思
+            if all_independent:
+                logger.info(f"[ReAct loop][user_id={self.user_id}] "
+                            f"所有步骤互相独立，跳过反思，直接汇总")
+                break
 
             # 构造当前步骤执行完毕的观察结果字符串，用于反思提示词模板注入
             obs_text = "\n".join(
@@ -387,7 +409,7 @@ class VoyageChatCore:
                 for s in all_results
             )
             # 反思+规划：LLM 判断是否需要追加步骤
-            steps = self._plan_or_reflect(intents, user_queries, obs_text)
+            steps = await self._plan_or_reflect(intents, user_queries, obs_text)
 
             logger.info(f"[ReAct loop][user_id={self.user_id}] "
                         f"第{cur_rounds}轮执行完毕，反思后新规划：{steps}")
@@ -409,10 +431,11 @@ class VoyageChatCore:
         # 构造总结链
         sum_chain = SmartVoyagePrompts.react_summary_prompt() | self.llm
         # 进行总结推理，并返回
-        return sum_chain.invoke({
+        result = await sum_chain.ainvoke({
             "query": self.messages[-1]["content"] if self.messages else "",
             "all_observations": text,
-        }).content.strip()
+        })
+        return result.content.strip()
 
     # ===执行入口===
     async def chat(self, user_input: str) -> str:
@@ -424,7 +447,7 @@ class VoyageChatCore:
 
         try:
             # 意图识别 返回意图标识列表、用户输入的改写字典、大模型追问字符串
-            intents, user_queries, follow_up_message = self._intent_agent(user_input)
+            intents, user_queries, follow_up_message = await self._intent_agent(user_input)
             # 如果超出意图识别范围
             if "out_of_scope" in intents or follow_up_message:
                 # 大模型的追问 添加到记忆中
@@ -445,7 +468,7 @@ class VoyageChatCore:
 
             else: # 多个意图
                 # 首次规划（observations 为空）
-                plan = self._plan_or_reflect(intents, user_queries)
+                plan = await self._plan_or_reflect(intents, user_queries)
                 '''reflect_plan_prompt 直接返回 steps 数组：
                 plan = [
                     {

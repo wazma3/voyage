@@ -92,8 +92,10 @@ class SmartVoyagePrompts:
         return ChatPromptTemplate.from_template("""
 系统提示：你是任务反思及任务规划专家。
 
-1. 如果所有信息已经齐全、可以回答用户了，就返回空数组 []
-2. 如果信息不全，就返回**新的完整步骤数组**，并将任务拆解为有序步骤，每个步骤指定：
+规则：
+1. 首次规划（已完成步骤为空）：必须返回步骤数组，将每个识别到的意图拆解为至少一个步骤，绝对不能返回空数组 []
+2. 反思阶段（已完成步骤不为空）：如果所有意图的信息已经齐全、可以回答用户了，返回空数组 []；否则返回新的完整步骤数组
+3. 每个步骤指定：
 - step: 步骤序号（从1开始）
 - action: 具体动作（如"调用WeatherQueryAssistant查询北京天气"）
 - intent: 对应的意图（如query weather/order car rental/query tour group等）

@@ -1,0 +1,1008 @@
+{
+  "_metadata": {
+    "description": "Voyage智途A2A 压力测试请求样本",
+    "version": "1.0",
+    "total_samples": 100,
+    "difficulty_levels": {
+      "simple": "单意图，参数明确，无需推理",
+      "medium": "1~2个意图，有一定具体要求",
+      "difficult": "2~3个意图，有具体约束条件或隐含意图",
+      "complex": "4~5个意图，详细需求，跨意图关联"
+    },
+    "data_constraints": {
+      "flight_route": "北京->成都（唯一航线）",
+      "train_route": "北京->成都（唯一线路）",
+      "concert_city": "成都",
+      "concert_artists": [
+        "薛之谦",
+        "邓紫棋",
+        "华晨宇"
+      ],
+      "car_rental_city": "成都",
+      "weather_cities_mysql": [
+        "成都",
+        "都江堰",
+        "乐山",
+        "德阳",
+        "绵阳"
+      ],
+      "weather_cities_realtime": "任意中国城市（实时API）",
+      "tour_cities": [
+        "成都",
+        "北京",
+        "西安",
+        "杭州",
+        "三亚",
+        "丽江",
+        "张家界",
+        "桂林"
+      ],
+      "insurance_types": [
+        "综合型",
+        "意外型",
+        "医疗型",
+        "境外型"
+      ],
+      "car_types": [
+        "经济型",
+        "SUV",
+        "豪华型",
+        "MPV"
+      ],
+      "seed_date": "2026-05-01"
+    },
+    "api_endpoints_tested": [
+      "/api/chat (POST, 同步对话)",
+      "/api/chat/stream (POST, SSE流式)",
+      "/api/chat_async (POST, 异步提交)"
+    ]
+  },
+  "simple": [
+    {
+      "id": "S01",
+      "message": "成都明天天气怎么样？",
+      "expected_intents": [
+        "query weather"
+      ],
+      "note": "单意图-天气查询-实时"
+    },
+    {
+      "id": "S02",
+      "message": "北京今天天气如何",
+      "expected_intents": [
+        "query weather"
+      ],
+      "note": "单意图-天气查询-实时"
+    },
+    {
+      "id": "S03",
+      "message": "查一下2026年5月1日成都的天气",
+      "expected_intents": [
+        "query weather"
+      ],
+      "note": "单意图-天气查询-指定日期城市"
+    },
+    {
+      "id": "S04",
+      "message": "上海天气",
+      "expected_intents": [
+        "query weather"
+      ],
+      "note": "单意图-天气查询-极简表述"
+    },
+    {
+      "id": "S05",
+      "message": "深圳未来三天天气",
+      "expected_intents": [
+        "query weather"
+      ],
+      "note": "单意图-天气查询-多天"
+    },
+    {
+      "id": "S06",
+      "message": "北京到成都有什么航班？2026年5月1日的",
+      "expected_intents": [
+        "query flight tickets"
+      ],
+      "note": "单意图-机票查询"
+    },
+    {
+      "id": "S07",
+      "message": "帮我查一下北京飞成都的机票",
+      "expected_intents": [
+        "query flight tickets"
+      ],
+      "note": "单意图-机票查询-无日期"
+    },
+    {
+      "id": "S08",
+      "message": "2026年5月1日北京到成都有高铁吗",
+      "expected_intents": [
+        "query train tickets"
+      ],
+      "note": "单意图-火车票查询"
+    },
+    {
+      "id": "S09",
+      "message": "查一下北京到成都的火车票",
+      "expected_intents": [
+        "query train tickets"
+      ],
+      "note": "单意图-火车票查询-无日期"
+    },
+    {
+      "id": "S10",
+      "message": "薛之谦在成都开演唱会吗？",
+      "expected_intents": [
+        "query concert tickets"
+      ],
+      "note": "单意图-演唱会查询"
+    },
+    {
+      "id": "S11",
+      "message": "成都2026年5月1日有什么演唱会",
+      "expected_intents": [
+        "query concert tickets"
+      ],
+      "note": "单意图-演唱会查询-按城市"
+    },
+    {
+      "id": "S12",
+      "message": "邓紫棋成都演唱会门票多少钱",
+      "expected_intents": [
+        "query concert tickets"
+      ],
+      "note": "单意图-演唱会查询-指定歌手"
+    },
+    {
+      "id": "S13",
+      "message": "华晨宇成都有演唱会吗",
+      "expected_intents": [
+        "query concert tickets"
+      ],
+      "note": "单意图-演唱会查询-指定歌手"
+    },
+    {
+      "id": "S14",
+      "message": "成都有什么租车的地方？",
+      "expected_intents": [
+        "query car rental"
+      ],
+      "note": "单意图-租车查询-模糊"
+    },
+    {
+      "id": "S15",
+      "message": "2026年5月1日成都租一辆SUV",
+      "expected_intents": [
+        "query car rental"
+      ],
+      "note": "单意图-租车查询-指定车型"
+    },
+    {
+      "id": "S16",
+      "message": "成都有什么经济型车可以租",
+      "expected_intents": [
+        "query car rental"
+      ],
+      "note": "单意图-租车查询-指定车型"
+    },
+    {
+      "id": "S17",
+      "message": "有什么旅行保险可以买？",
+      "expected_intents": [
+        "query insurance"
+      ],
+      "note": "单意图-保险查询-无类型"
+    },
+    {
+      "id": "S18",
+      "message": "综合型保险有哪些？",
+      "expected_intents": [
+        "query insurance"
+      ],
+      "note": "单意图-保险查询-指定类型"
+    },
+    {
+      "id": "S19",
+      "message": "成都有什么好玩的景点？",
+      "expected_intents": [
+        "attraction"
+      ],
+      "note": "单意图-景点推荐"
+    },
+    {
+      "id": "S20",
+      "message": "推荐几个成都必去的地方",
+      "expected_intents": [
+        "attraction"
+      ],
+      "note": "单意图-景点推荐-口语化"
+    },
+    {
+      "id": "S21",
+      "message": "成都有哪些三日游的旅行团？",
+      "expected_intents": [
+        "query tour group"
+      ],
+      "note": "单意图-旅行团查询-指定天数"
+    },
+    {
+      "id": "S22",
+      "message": "有没有去三亚的旅游团？",
+      "expected_intents": [
+        "query tour group"
+      ],
+      "note": "单意图-旅行团查询-指定城市"
+    },
+    {
+      "id": "S23",
+      "message": "北京有什么好玩的地方推荐吗",
+      "expected_intents": [
+        "attraction"
+      ],
+      "note": "单意图-景点推荐-非成都城市"
+    },
+    {
+      "id": "S24",
+      "message": "帮我看看2026年5月1日都江堰的天气",
+      "expected_intents": [
+        "query weather"
+      ],
+      "note": "单意图-天气查询-小城市"
+    },
+    {
+      "id": "S25",
+      "message": "丽江有什么五日游的团",
+      "expected_intents": [
+        "query tour group"
+      ],
+      "note": "单意图-旅行团查询-指定城市天数"
+    }
+  ],
+  "medium": [
+    {
+      "id": "M01",
+      "message": "2026年5月1日成都天气怎么样？适合出去玩吗",
+      "expected_intents": [
+        "query weather"
+      ],
+      "note": "天气+隐含景点建议，但主要意图是天气"
+    },
+    {
+      "id": "M02",
+      "message": "帮我查2026年5月1日北京到成都的经济舱机票",
+      "expected_intents": [
+        "query flight tickets"
+      ],
+      "note": "机票查询+指定舱位"
+    },
+    {
+      "id": "M03",
+      "message": "北京到成都的商务舱机票多少钱？2026年5月1日的",
+      "expected_intents": [
+        "query flight tickets"
+      ],
+      "note": "机票查询+指定舱位+日期"
+    },
+    {
+      "id": "M04",
+      "message": "2026年5月1日北京到成都的高铁一等座还有票吗",
+      "expected_intents": [
+        "query train tickets"
+      ],
+      "note": "火车票查询+指定座位类型"
+    },
+    {
+      "id": "M05",
+      "message": "帮我查一下G351的二等座还有几张",
+      "expected_intents": [
+        "query train tickets"
+      ],
+      "note": "火车票查询+指定车次+座位"
+    },
+    {
+      "id": "M06",
+      "message": "薛之谦演唱会VIP内场票还有吗",
+      "expected_intents": [
+        "query concert tickets"
+      ],
+      "note": "演唱会查询+指定票型"
+    },
+    {
+      "id": "M07",
+      "message": "成都2026年5月1日看台A区的演唱会票多少钱",
+      "expected_intents": [
+        "query concert tickets"
+      ],
+      "note": "演唱会查询+指定区域"
+    },
+    {
+      "id": "M08",
+      "message": "2026年5月1日成都租一辆MPV，7座的那种",
+      "expected_intents": [
+        "query car rental"
+      ],
+      "note": "租车查询+指定车型+座位数"
+    },
+    {
+      "id": "M09",
+      "message": "成都租车一天大概多少钱？要豪华型的",
+      "expected_intents": [
+        "query car rental"
+      ],
+      "note": "租车查询+指定车型"
+    },
+    {
+      "id": "M10",
+      "message": "我要买一份意外型保险，2026年5月1日生效",
+      "expected_intents": [
+        "query insurance",
+        "order insurance"
+      ],
+      "note": "保险查询+指定类型+日期"
+    },
+    {
+      "id": "M11",
+      "message": "成都三日游有什么好的旅行团推荐？价格2000以内的",
+      "expected_intents": [
+        "query tour group"
+      ],
+      "note": "旅行团查询+指定天数+价格约束"
+    },
+    {
+      "id": "M12",
+      "message": "推荐成都的景点，顺便看看2026年5月1日天气",
+      "expected_intents": [
+        "attraction",
+        "query weather"
+      ],
+      "note": "双意图-景点+天气"
+    },
+    {
+      "id": "M13",
+      "message": "2026年5月1日北京飞成都的机票和高铁都帮我看看",
+      "expected_intents": [
+        "query flight tickets",
+        "query train tickets"
+      ],
+      "note": "双意图-机票+火车票"
+    },
+    {
+      "id": "M14",
+      "message": "帮我看看薛之谦和华晨宇在成都的演唱会",
+      "expected_intents": [
+        "query concert tickets"
+      ],
+      "note": "演唱会查询-多歌手（可能识别为1或2个意图）"
+    },
+    {
+      "id": "M15",
+      "message": "西安有什么两日游的团？帮我查一下",
+      "expected_intents": [
+        "query tour group"
+      ],
+      "note": "旅行团查询-指定城市+天数"
+    },
+    {
+      "id": "M16",
+      "message": "三亚四日游的旅行团有吗？多少钱",
+      "expected_intents": [
+        "query tour group"
+      ],
+      "note": "旅行团查询-指定城市+天数"
+    },
+    {
+      "id": "M17",
+      "message": "帮我订一张2026年5月1日CZ6189的经济舱",
+      "expected_intents": [
+        "order flight tickets"
+      ],
+      "note": "单意图-机票下单-指定航班+舱位"
+    },
+    {
+      "id": "M18",
+      "message": "帮我订G351的二等座，2026年5月1日，一张票",
+      "expected_intents": [
+        "order train tickets"
+      ],
+      "note": "单意图-火车票下单-指定车次+座位"
+    },
+    {
+      "id": "M19",
+      "message": "帮我买2张薛之谦演唱会的看台B区门票",
+      "expected_intents": [
+        "order concert tickets"
+      ],
+      "note": "单意图-演唱会下单-指定票型+数量"
+    },
+    {
+      "id": "M20",
+      "message": "2026年5月1日成都租一辆别克GL8，要MPV",
+      "expected_intents": [
+        "query car rental"
+      ],
+      "note": "租车查询-指定具体车型"
+    },
+    {
+      "id": "M21",
+      "message": "郑州今天天气怎么样？要出门",
+      "expected_intents": [
+        "query weather"
+      ],
+      "note": "天气查询-实时+出行场景"
+    },
+    {
+      "id": "M22",
+      "message": "桂林有什么三日游的团？想去漓江",
+      "expected_intents": [
+        "query tour group"
+      ],
+      "note": "旅行团查询-指定城市+景点关键词"
+    },
+    {
+      "id": "M23",
+      "message": "我想去杭州玩两天，有什么旅行团",
+      "expected_intents": [
+        "query tour group"
+      ],
+      "note": "旅行团查询-口语化+天数"
+    },
+    {
+      "id": "M24",
+      "message": "医疗型保险有哪些？给我看看",
+      "expected_intents": [
+        "query insurance"
+      ],
+      "note": "保险查询-指定类型"
+    },
+    {
+      "id": "M25",
+      "message": "帮我看看九寨沟的旅行团，四天的那种",
+      "expected_intents": [
+        "query tour group"
+      ],
+      "note": "旅行团查询-景点关键词+天数"
+    }
+  ],
+  "difficult": [
+    {
+      "id": "D01",
+      "message": "2026年5月1日北京飞成都的机票帮我看看，要经济舱的，最便宜的就行",
+      "expected_intents": [
+        "query flight tickets"
+      ],
+      "note": "机票+价格排序需求（LLM需理解'最便宜'）"
+    },
+    {
+      "id": "D02",
+      "message": "我2026年5月1日要去成都出差，帮我查天气和机票",
+      "expected_intents": [
+        "query weather",
+        "query flight tickets"
+      ],
+      "note": "双意图-天气+机票，隐含出差场景"
+    },
+    {
+      "id": "D03",
+      "message": "2026年5月1日北京到成都的高铁二等座和机票都查一下，我比较一下哪个划算",
+      "expected_intents": [
+        "query train tickets",
+        "query flight tickets"
+      ],
+      "note": "双意图-火车+机票+比较需求"
+    },
+    {
+      "id": "D04",
+      "message": "我想2026年5月1日去成都看薛之谦演唱会，帮我查门票和天气",
+      "expected_intents": [
+        "query concert tickets",
+        "query weather"
+      ],
+      "note": "双意图-演唱会+天气"
+    },
+    {
+      "id": "D05",
+      "message": "2026年5月1日成都租车自驾，帮我看看SUV和经济型各多少钱",
+      "expected_intents": [
+        "query car rental"
+      ],
+      "note": "租车查询-多车型对比"
+    },
+    {
+      "id": "D06",
+      "message": "帮我查一下2026年5月1日成都的演唱会，我想看薛之谦，要内场的票",
+      "expected_intents": [
+        "query concert tickets"
+      ],
+      "note": "演唱会查询-指定歌手+区域+日期"
+    },
+    {
+      "id": "D07",
+      "message": "我2026年5月1日到3日在成都，帮我推荐景点，再查查那几天天气怎么样",
+      "expected_intents": [
+        "attraction",
+        "query weather"
+      ],
+      "note": "双意图-景点+天气+日期范围"
+    },
+    {
+      "id": "D08",
+      "message": "帮我查北京到成都的机票，2026年5月1日出发，顺便看看成都那几天天气如何",
+      "expected_intents": [
+        "query flight tickets",
+        "query weather"
+      ],
+      "note": "双意图-机票+天气"
+    },
+    {
+      "id": "D09",
+      "message": "2026年5月1日成都租一辆车，要自动挡的SUV，三天",
+      "expected_intents": [
+        "query car rental"
+      ],
+      "note": "租车-指定变速箱+车型+天数"
+    },
+    {
+      "id": "D10",
+      "message": "我想买一份综合型保险，2026年5月1日生效，3天的",
+      "expected_intents": [
+        "query insurance"
+      ],
+      "note": "保险-指定类型+生效日期+天数"
+    },
+    {
+      "id": "D11",
+      "message": "成都三日游的旅行团有吗？要评分高的，帮我看看",
+      "expected_intents": [
+        "query tour group"
+      ],
+      "note": "旅行团-指定天数+评分约束"
+    },
+    {
+      "id": "D12",
+      "message": "帮我查2026年5月1日北京到成都的机票和演唱会门票，我打算去看薛之谦",
+      "expected_intents": [
+        "query flight tickets",
+        "query concert tickets"
+      ],
+      "note": "双意图-机票+演唱会"
+    },
+    {
+      "id": "D13",
+      "message": "2026年5月1日去成都，帮我查天气、推荐景点，再看看有没有合适的旅行团",
+      "expected_intents": [
+        "query weather",
+        "attraction",
+        "query tour group"
+      ],
+      "note": "三意图-天气+景点+旅行团"
+    },
+    {
+      "id": "D14",
+      "message": "帮我订一张2026年5月1日北京飞成都的机票，经济舱就行，然后查一下当天成都天气",
+      "expected_intents": [
+        "order flight tickets",
+        "query weather"
+      ],
+      "note": "双意图-机票下单+天气"
+    },
+    {
+      "id": "D15",
+      "message": "邓紫棋成都演唱会门票帮我看看，有看台A区的话帮我买2张",
+      "expected_intents": [
+        "query concert tickets",
+        "order concert tickets"
+      ],
+      "note": "双意图-查询+下单（条件性）"
+    },
+    {
+      "id": "D16",
+      "message": "我打算2026年5月1日自驾去成都周边玩，帮我租车，要SUV，顺便查一下天气",
+      "expected_intents": [
+        "query car rental",
+        "query weather"
+      ],
+      "note": "双意图-租车+天气"
+    },
+    {
+      "id": "D17",
+      "message": "帮我查一下西安两日游的团，再帮我看看西安的天气",
+      "expected_intents": [
+        "query tour group",
+        "query weather"
+      ],
+      "note": "双意图-旅行团+天气"
+    },
+    {
+      "id": "D18",
+      "message": "2026年5月1日北京到成都，帮我看看机票、高铁都有什么选择",
+      "expected_intents": [
+        "query flight tickets",
+        "query train tickets"
+      ],
+      "note": "双意图-机票+火车票对比"
+    },
+    {
+      "id": "D19",
+      "message": "成都有什么好的旅行团吗？三到五天的都行，另外帮我查一下成都天气",
+      "expected_intents": [
+        "query tour group",
+        "query weather"
+      ],
+      "note": "双意图-旅行团+天气，天数范围"
+    },
+    {
+      "id": "D20",
+      "message": "帮我看看2026年5月1日成都的演唱会都有谁的，我想买薛之谦的VIP票",
+      "expected_intents": [
+        "query concert tickets"
+      ],
+      "note": "演唱会-先查全部再指定购买（LLM需理解两步操作）"
+    },
+    {
+      "id": "D21",
+      "message": "我想2026年5月1日从北京去成都，帮我查机票，到了以后要租车，买一份意外保险",
+      "expected_intents": [
+        "query flight tickets",
+        "query car rental",
+        "query insurance"
+      ],
+      "note": "三意图-机票+租车+保险"
+    },
+    {
+      "id": "D22",
+      "message": "帮我查2026年5月1日成都天气，推荐几个景点，再看看有没有一日游的团",
+      "expected_intents": [
+        "query weather",
+        "attraction",
+        "query tour group"
+      ],
+      "note": "三意图-天气+景点+旅行团"
+    },
+    {
+      "id": "D23",
+      "message": "2026年5月1日北京飞成都的经济舱机票帮我订一张，再帮我查一下成都当天的演唱会",
+      "expected_intents": [
+        "order flight tickets",
+        "query concert tickets"
+      ],
+      "note": "双意图-机票下单+演唱会查询"
+    },
+    {
+      "id": "D24",
+      "message": "帮我查一下三亚四日游的旅行团，顺便看看三亚天气怎么样",
+      "expected_intents": [
+        "query tour group",
+        "query weather"
+      ],
+      "note": "双意图-旅行团+天气-非成都"
+    },
+    {
+      "id": "D25",
+      "message": "我2026年5月1日到3日在成都出差，帮我查天气、租车，还有有没有意外保险",
+      "expected_intents": [
+        "query weather",
+        "query car rental",
+        "query insurance"
+      ],
+      "note": "三意图-天气+租车+保险"
+    }
+  ],
+  "complex": [
+    {
+      "id": "C01",
+      "message": "我计划2026年5月1日去成都旅游三天，帮我推荐景点，我要看薛之谦演唱会，定从北京飞过去的机票，当地我还要租车，顺便帮我买一下保险！",
+      "expected_intents": [
+        "attraction",
+        "query concert tickets",
+        "query flight tickets",
+        "query car rental",
+        "query insurance"
+      ],
+      "note": "五意图-标杆复杂请求"
+    },
+    {
+      "id": "C02",
+      "message": "2026年5月1日我要从北京去成都看邓紫棋演唱会，帮我订机票、查演唱会门票、租车、买保险，再推荐几个成都景点",
+      "expected_intents": [
+        "query flight tickets",
+        "query concert tickets",
+        "query car rental",
+        "query insurance",
+        "attraction"
+      ],
+      "note": "五意图-全意图覆盖"
+    },
+    {
+      "id": "C03",
+      "message": "我打算2026年5月1日去成都玩，帮我查天气、推荐景点、订北京飞成都的机票、租一辆SUV、买综合型保险",
+      "expected_intents": [
+        "query weather",
+        "attraction",
+        "query flight tickets",
+        "query car rental",
+        "query insurance"
+      ],
+      "note": "五意图-含天气"
+    },
+    {
+      "id": "C04",
+      "message": "帮我安排2026年5月1日到3日的成都之行：查天气、看薛之谦演唱会内场A区的票、北京飞成都的机票、成都租一辆MPV、买意外型保险",
+      "expected_intents": [
+        "query weather",
+        "query concert tickets",
+        "query flight tickets",
+        "query car rental",
+        "query insurance"
+      ],
+      "note": "五意图-全部带具体参数"
+    },
+    {
+      "id": "C05",
+      "message": "2026年5月1日北京到成都，帮我查高铁和机票，到了成都要看华晨宇演唱会，还要租车和买保险",
+      "expected_intents": [
+        "query train tickets",
+        "query flight tickets",
+        "query concert tickets",
+        "query car rental",
+        "query insurance"
+      ],
+      "note": "五意图-含火车票"
+    },
+    {
+      "id": "C06",
+      "message": "我2026年5月1日去成都旅游，帮我查天气、推荐景点、查北京到成都的机票、看看有没有三日游的团、再帮我租一辆经济型车",
+      "expected_intents": [
+        "query weather",
+        "attraction",
+        "query flight tickets",
+        "query tour group",
+        "query car rental"
+      ],
+      "note": "五意图-含旅行团"
+    },
+    {
+      "id": "C07",
+      "message": "帮我查2026年5月1日成都天气，推荐几个景点，看看薛之谦演唱会门票，帮我订北京飞成都的机票，再租一辆车",
+      "expected_intents": [
+        "query weather",
+        "attraction",
+        "query concert tickets",
+        "query flight tickets",
+        "query car rental"
+      ],
+      "note": "五意图-无保险有旅行团替代"
+    },
+    {
+      "id": "C08",
+      "message": "2026年5月1日北京出发去成都，帮我订机票、查高铁、看天气、推荐景点、查演唱会",
+      "expected_intents": [
+        "query flight tickets",
+        "query train tickets",
+        "query weather",
+        "attraction",
+        "query concert tickets"
+      ],
+      "note": "五意图-含交通双选"
+    },
+    {
+      "id": "C09",
+      "message": "我2026年五一去成都玩三天，帮我查天气、订北京飞成都机票、看邓紫棋演唱会、租一辆别克GL8、买一份医疗型保险、推荐几个景点",
+      "expected_intents": [
+        "query weather",
+        "query flight tickets",
+        "query concert tickets",
+        "query car rental",
+        "query insurance",
+        "attraction"
+      ],
+      "note": "六意图-超复杂（超出系统13个skill，但可合并）"
+    },
+    {
+      "id": "C10",
+      "message": "帮我安排一下：2026年5月1日从北京飞成都，到了以后租车自驾，去看薛之谦演唱会，顺便查一下成都天气，帮我买一份综合型保险",
+      "expected_intents": [
+        "query flight tickets",
+        "query car rental",
+        "query concert tickets",
+        "query weather",
+        "query insurance"
+      ],
+      "note": "五意图-叙事风格"
+    },
+    {
+      "id": "C11",
+      "message": "我2026年5月1日到3日在成都出差，帮我查天气、订北京到成都的往返机票、租一辆SUV、买意外保险，晚上有空的话帮我看看有没有演唱会",
+      "expected_intents": [
+        "query weather",
+        "query flight tickets",
+        "query car rental",
+        "query insurance",
+        "query concert tickets"
+      ],
+      "note": "五意图-出差场景"
+    },
+    {
+      "id": "C12",
+      "message": "帮我规划2026年5月1日成都一日游：查天气、推荐景点、查北京飞成都机票、租车、看看有没有演唱会、买保险",
+      "expected_intents": [
+        "query weather",
+        "attraction",
+        "query flight tickets",
+        "query car rental",
+        "query concert tickets",
+        "query insurance"
+      ],
+      "note": "六意图-一日游全配套"
+    },
+    {
+      "id": "C13",
+      "message": "2026年5月1日北京到成都，帮我查机票和高铁，到成都后租车，看华晨宇演唱会，查天气，买境外型保险",
+      "expected_intents": [
+        "query flight tickets",
+        "query train tickets",
+        "query car rental",
+        "query concert tickets",
+        "query weather",
+        "query insurance"
+      ],
+      "note": "六意图-全类型覆盖"
+    },
+    {
+      "id": "C14",
+      "message": "我打算2026年5月1日带家人去成都，帮我查天气、推荐适合带小孩的景点、订北京飞成都的机票、租一辆7座MPV、买综合型保险",
+      "expected_intents": [
+        "query weather",
+        "attraction",
+        "query flight tickets",
+        "query car rental",
+        "query insurance"
+      ],
+      "note": "五意图-家庭出行场景"
+    },
+    {
+      "id": "C15",
+      "message": "帮我查2026年5月1日成都天气、薛之谦演唱会门票、北京飞成都机票、成都租车、保险，然后帮我报一个成都三日游的团",
+      "expected_intents": [
+        "query weather",
+        "query concert tickets",
+        "query flight tickets",
+        "query car rental",
+        "query insurance",
+        "query tour group"
+      ],
+      "note": "六意图-全意图类型"
+    },
+    {
+      "id": "C16",
+      "message": "我2026年5月1日要去成都看邓紫棋演唱会，帮我从北京订机票过去，到了租车去看演唱会，顺便买保险，再帮我看看成都天气",
+      "expected_intents": [
+        "query concert tickets",
+        "query flight tickets",
+        "query car rental",
+        "query insurance",
+        "query weather"
+      ],
+      "note": "五意图-以演唱会为核心"
+    },
+    {
+      "id": "C17",
+      "message": "2026年五一成都三日游规划：帮我查天气、看看有没有好的旅行团、推荐景点、查北京飞成都机票、租车、买保险",
+      "expected_intents": [
+        "query weather",
+        "query tour group",
+        "attraction",
+        "query flight tickets",
+        "query car rental",
+        "query insurance"
+      ],
+      "note": "六意图-旅行规划场景"
+    },
+    {
+      "id": "C18",
+      "message": "帮我查一下2026年5月1日北京到成都的机票、高铁，到了成都我要看薛之谦演唱会，需要租一辆豪华型车，买一份意外型保险，顺便查下天气",
+      "expected_intents": [
+        "query flight tickets",
+        "query train tickets",
+        "query concert tickets",
+        "query car rental",
+        "query insurance",
+        "query weather"
+      ],
+      "note": "六意图-最全面"
+    },
+    {
+      "id": "C19",
+      "message": "2026年5月1日成都行程：查天气、推荐景点、看华晨宇演唱会、北京飞成都机票、租SUV、买医疗型保险、看看有没有好的旅行团",
+      "expected_intents": [
+        "query weather",
+        "attraction",
+        "query concert tickets",
+        "query flight tickets",
+        "query car rental",
+        "query insurance",
+        "query tour group"
+      ],
+      "note": "七意图-极限复杂度"
+    },
+    {
+      "id": "C20",
+      "message": "我2026年5月1日要从北京去成都，帮我订经济舱机票、到了租一辆坦克300、看薛之谦演唱会内场A区、买综合型保险、查成都三天天气",
+      "expected_intents": [
+        "query flight tickets",
+        "query car rental",
+        "query concert tickets",
+        "query insurance",
+        "query weather"
+      ],
+      "note": "五意图-全部带精确参数"
+    },
+    {
+      "id": "C21",
+      "message": "帮我安排2026年5月1日成都之行：天气、景点、北京飞成都CA4116商务舱、薛之谦VIP内场2张、神州租车SUV、平安保险综合型",
+      "expected_intents": [
+        "query weather",
+        "attraction",
+        "query flight tickets",
+        "query concert tickets",
+        "query car rental",
+        "query insurance"
+      ],
+      "note": "六意图-全部带精确品牌/型号参数"
+    },
+    {
+      "id": "C22",
+      "message": "我2026年5月1日带女朋友去成都看薛之谦演唱会，帮我订北京飞成都机票、推荐浪漫景点、查天气、租一辆好车、买保险",
+      "expected_intents": [
+        "query flight tickets",
+        "attraction",
+        "query concert tickets",
+        "query weather",
+        "query car rental",
+        "query insurance"
+      ],
+      "note": "六意图-情侣出行场景"
+    },
+    {
+      "id": "C23",
+      "message": "2026年5月1日成都出差三天：查天气、订北京飞成都往返机票、租车、买意外保险、看看有没有演唱会可以放松一下",
+      "expected_intents": [
+        "query weather",
+        "query flight tickets",
+        "query car rental",
+        "query insurance",
+        "query concert tickets"
+      ],
+      "note": "五意图-出差+休闲混合"
+    },
+    {
+      "id": "C24",
+      "message": "帮我规划2026年5月1日成都三日游：查天气、推荐景点、查北京到成都机票和高铁、看邓紫棋演唱会、租车、买保险、看看有没有三日游的团",
+      "expected_intents": [
+        "query weather",
+        "attraction",
+        "query flight tickets",
+        "query train tickets",
+        "query concert tickets",
+        "query car rental",
+        "query insurance",
+        "query tour group"
+      ],
+      "note": "八意图-极限全意图覆盖"
+    },
+    {
+      "id": "C25",
+      "message": "我2026年5月1日要从北京去成都看华晨宇演唱会，帮我查北京到成都的机票和高铁、到了租一辆MPV、买一份综合型保险、查成都天气、推荐几个景点、看看有没有好的旅行团可以顺便报一个",
+      "expected_intents": [
+        "query flight tickets",
+        "query train tickets",
+        "query car rental",
+        "query insurance",
+        "query weather",
+        "attraction",
+        "query tour group"
+      ],
+      "note": "七意图-全维度覆盖+叙事风格"
+    }
+  ]
+}
