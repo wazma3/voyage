@@ -37,7 +37,7 @@ class MySQLManager:
         if self._conn is None:
             return False
         try:
-            self._conn.ping(reconnect=False)
+            self._conn.ping(reconnect=False) # 探活
             return True
         except Exception:
             return False

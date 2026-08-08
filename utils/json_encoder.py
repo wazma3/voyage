@@ -21,3 +21,19 @@ class DateDecimalToString(json.JSONEncoder):
         return super().default(obj)
 
 
+if __name__ == '__main__':
+    import json
+    # from utils.json_encoder import DateDecimalToString
+
+    data = {
+        "create_time": datetime.now(),
+        "price": Decimal("99.99")
+    }
+
+    # 不用自定义编码器会报错，用了就正常
+    json_str = json.dumps(
+        data,
+        # 自定义json序列化编码器类，默认使用父类的json.JSONEncoder功能
+        cls=DateDecimalToString,
+        ensure_ascii=False  # 禁止 asc ii 编码
+    )

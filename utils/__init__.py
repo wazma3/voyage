@@ -1,3 +1,7 @@
+# 项目根目录加入 sys.path
+# import os, sys
+# sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from utils.config import CONFIG
 from utils.log import logger
 from utils.mysql_manager import MySQLManager

@@ -1,12 +1,22 @@
-""" 核心推理配套提示词模板
-1. 意图识别：intent_prompt
-    —— 识别用户想做什么
-2. 内容生成：attraction_prompt
-    —— 直接生成景点推荐
-3. 规划/反思：reflect_plan_prompt
-    —— 首次规划（observations 为空）或反思补规划（有执行结果）
-4. ReAct总结：react_summary_prompt
-    —— 最终汇总
+"""
+===============================================================================
+项目目标: 定义主Agent推理链各阶段的提示词模板（意图识别/景点推荐/规划反思/ReAct汇总）
+===============================================================================
+
+模块清单:
+  - SmartVoyagePrompts: 主Agent四阶段提示模板集合，每个静态方法返回一个 ChatPromptTemplate
+
+配置来源:
+  - 子Agent提示词: 不在本文件，在 config.yaml -> a2a_servers[*].summary_prompt
+  - 本文件仅定义主Agent（chat_service_core.py）使用的模板，无额外配置依赖
+
+数据流:
+  chat_service_core.py 调用本文件模板 --> 拼接变量 --> LLM推理 --> 解析结果
+  意图识别: 用户query + 对话历史 + 用户偏好 + 子代理清单 --> intent_prompt --> LLM --> {intents, user_queries, follow_up_message}
+  景点推荐: 用户query --> attraction_prompt --> LLM --> 景点文本
+  规划反思: intents + user_queries + observations --> reflect_plan_prompt --> LLM --> [steps]
+  ReAct汇总: query + all_observations --> react_summary_prompt --> LLM --> 最终回复文本
+===============================================================================
 """
 
 from langchain_core.prompts import ChatPromptTemplate
@@ -27,20 +37,18 @@ class SmartVoyagePrompts:
     @staticmethod
     def intent_prompt():
         """
-        意图识别提示模板 —— 让大模型分析用户输入，判断用户想做什么
-        输入变量：
-            - available_tools: 当前可用子代理及工具列表
-            - intent_info: 意图标识→释义映射（如"weather: 解析自然语言查询天气..."），辅助LLM匹配意图
-            - user_profile: 用户偏好（如"二等座"、"经济舱"）
-            - task_context: 当前任务上下文（如之前查过什么）
-            - conversation_history: 对话历史（最近几轮对话）
-            - query: 用户本次输入
-        输出格式（JSON）：
-            {
-                "intents": ["query weather", "query flight tickets"], # 识别到的意图列表
-                "user_queries": {"query weather": "...", ...}, # 改写后的查询（可能结合历史补充信息）
-                "follow_up_message": ""  # 追问消息（意图不明确时使用）
-            }
+        作用: 构建意图识别提示模板，让LLM分析用户输入并判断想做什么
+        入参: 无（模板变量由调用方 invoke 时传入）
+              - available_tools: 当前可用子代理及工具描述文本
+              - intent_info: 意图标识->释义映射，辅助LLM匹配意图
+              - user_profile: 用户偏好文本（如"二等座"、"经济舱"）
+              - task_context: 当前任务上下文JSON
+              - conversation_history: 短期对话历史文本
+              - query: 用户本次输入
+        出参: ChatPromptTemplate - 调用invoke后LLM输出JSON:
+              {"intents": [...], "user_queries": {...}, "follow_up_message": "..."}
+        步骤: 1) 定义角色为意图识别专家 2) 注入动态变量占位符 3) 返回模板对象
+        边界: 意图超出范围返回'out_of_scope'；信息不足时通过follow_up_message追问
         """
         return ChatPromptTemplate.from_template(
 """
@@ -70,11 +78,11 @@ class SmartVoyagePrompts:
     @staticmethod
     def attraction_prompt():
         """
-        景点推荐提示模板 —— 让大模型直接生成景点推荐内容
-        输入变量：
-            - query: 用户查询（如"推荐几个北京景点"）
-        特点：
-            景点推荐不需要调用外部 agent，大模型本身就有足够的知识来生成推荐。
+        作用: 构建景点推荐提示模板，LLM直接生成景点内容（不调外部Agent）
+        入参: query(str) - 用户查询（如"推荐几个北京景点"）
+        出参: ChatPromptTemplate - 调用invoke后LLM输出景点推荐文本（150-250字）
+        步骤: 1) 定义旅行专家角色 2) 约束推荐数量和格式 3) 返回模板对象
+        边界: 无外部IO，纯LLM生成；query为空时LLM自行兜底
         """
         return ChatPromptTemplate.from_template(
             """系统提示：您是一位旅行专家，基于用户查询生成景点推荐。规则：
@@ -89,6 +97,19 @@ class SmartVoyagePrompts:
     # ==================== 规划/反思 ====================
     @staticmethod
     def reflect_plan_prompt():
+        """
+        作用: 构建任务规划/反思提示模板，将意图拆解为可执行步骤或判断信息是否齐全
+        入参: 无（模板变量由调用方 invoke 时传入）
+              - conversation_history: 对话历史文本
+              - query: 用户本次查询
+              - intents: 识别到的意图列表
+              - user_queries: 改写后的用户查询字典
+              - observations: 已完成步骤及执行结果（空=首次规划，非空=反思阶段）
+        出参: ChatPromptTemplate - 调用invoke后LLM输出JSON数组:
+              [{"step":1, "action":"...", "intent":"...", "depends_on":0}, ...] 或 []（信息齐全时）
+        步骤: 1) 判断首次规划/反思 2) 按意图拆解步骤并标注依赖 3) 返回模板对象
+        边界: 首次规划绝不返回空数组；反思阶段信息齐全返回[]表示可结束
+        """
         return ChatPromptTemplate.from_template("""
 系统提示：你是任务反思及任务规划专家。
 
@@ -110,23 +131,18 @@ class SmartVoyagePrompts:
 输出严格 JSON，不要额外文本：[] 或 [{{"step": 1, "action": "...", "intent": "...", "depends_on": 0}}, ...]
 """)
 
+
     # ==================== ReAct 总结 ====================
     @staticmethod
     def react_summary_prompt():
         """
-        ReAct 最终汇总提示模板 —— 将所有步骤的结果整合成一条连贯回复
-        输入变量：
-            - query: 用户原始输入
-            - all_observations: 所有步骤的执行结果
-        使用场景：
-            当 ReAct 循环中执行了多个步骤（如查机票 + 查天气 + 推荐景点），
-            不能简单地把三个结果拼在一起返回，需要用这个 prompt 让大模型
-            整合成一条连贯、通顺的回复。
-        示例：
-            输入：步骤1(查机票): 机票暂不可用
-                 步骤2(查天气): 未找到数据
-                 步骤3(推荐景点): 外滩、迪士尼...
-            输出："您好！目前机票查询暂时遇到技术问题...不过我可以为您推荐上海的热门景点：外滩、迪士尼..."
+        作用: 构建ReAct最终汇总提示模板，将多步骤执行结果整合为一条连贯回复
+        入参: 无（模板变量由调用方 invoke 时传入）
+              - query: 用户原始输入
+              - all_observations: 所有步骤的执行结果文本
+        出参: ChatPromptTemplate - 调用invoke后LLM输出最终回复文本（300字以内）
+        步骤: 1) 定义旅行顾问角色 2) 注入原始查询和各步骤结果 3) 返回模板对象
+        边界: 某步骤失败时LLM会自然降级（如"机票暂不可用，但推荐景点..."）；不出现用户名字
         """
         return ChatPromptTemplate.from_template(
 """

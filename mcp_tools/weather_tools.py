@@ -90,9 +90,21 @@ query_weather_now（实时查询）
        (外部)         (定时采集)            (持久化)
 
   MCP Client ──► mcp_server ──► query_weather() ──► MySQL
-                              ──► query_weather_now() ──► 和风API (实时)
+                            ──► query_weather_now() ──► 和风API (实时)
 """
 
+"""
+整篇代码要现实:
+1. xxxx
+2. xxxx
+3. xxxx
+
+具体：
+1.1. xxxx
+1.2. xxxx
+
+
+"""
 
 
 import time

@@ -172,8 +172,8 @@ class ConversationMemory:
                 "intent_type, query_content, query_time "
                 "FROM query_history "
                 "WHERE user_id = %s "
-                "ORDER BY query_time "
-                "DESC LIMIT %s",
+                "ORDER BY query_time DESC "
+                "LIMIT %s",
             params=(self.user_id, limit),
             close_after=close_after
         )

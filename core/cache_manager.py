@@ -36,7 +36,7 @@ class CacheManager:
         )
         logger.info("CacheManager 初始化完成 (Redis + Milvus)")
 
-    # ==================== 静态工具方法 ====================
+    # ================== 静态工具方法 =================
     @staticmethod
     def _hash(text: str) -> str:
         """对文本进行 MD5 哈希截取"""
@@ -47,7 +47,7 @@ class CacheManager:
         """生成 Redis 精确缓存的 Key（加入user_id实现用户隔离）"""
         return f"{CONFIG.CACHE_REDIS_KEY_PREFIX}:exact:{user_id}:{CacheManager._hash(text)}"
 
-    # ==================== Redis 精确缓存（用户隔离） ====================
+    # ============= Redis 精确缓存（用户隔离） ========
     def exact_get(self, user_id: str, query: str) -> str | None:
         """精确命中返回响应文本，未命中返回 None"""
         val = self._redis.get(self._k(user_id, query))
@@ -57,10 +57,11 @@ class CacheManager:
         """写入精确缓存，TTL 由 CONFIG.CACHE_REDIS_TTL 控制"""
         self._redis.setex(
             self._k(user_id, query),
-            CONFIG.CACHE_REDIS_TTL, response
+            CONFIG.CACHE_REDIS_TTL,
+            response
         )
 
-    # ==================== Milvus 语义缓存（user_id 隔离） ====================
+    # ======== Milvus 语义缓存（user_id 隔离） =================
     def semantic_get(self, user_id: str, query: str) -> str | None:
         """语义匹配命中返回响应文本，未命中返回 None
         expr 过滤：user_id 隔离 + created_at > 当前时间 - TTL"""
@@ -117,7 +118,7 @@ class CacheManager:
             "created_at": int(time.time()),
         }])
 
-    # ==================== 组合入口（对外暴露的核心方法） ====================
+    # ============= 组合入口（对外暴露的核心方法） ===============
     def get(self, user_id: str, query: str) -> str | None:
         """先 Redis 精确（隔离） → 后 Milvus 语义（隔离），命中返回响应"""
         # 1. 先查用户专属的 Redis 精确缓存
@@ -129,7 +130,7 @@ class CacheManager:
         # 2. 未命中，再查用户隔离的 Milvus 语义缓存
         result = self.semantic_get(user_id, query)
         if result:
-            self.exact_set(user_id, query, result) # 👈回写优化、缓存提升
+            self.exact_set(user_id, query, result) # TODO 👈回写优化、缓存提升
             return result
 
         return None

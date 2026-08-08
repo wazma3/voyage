@@ -32,7 +32,7 @@ weather_mcp.tool(
 
 # ==================== ASGI app 导出 ====================
 # app = weather_mcp.http_app(transport='streamable-http')
-
+# 标准的 ASGI 中间件模式实现 增加自定义路由
 # TODO 增加 /health 服务健康检测接口
 _fastmcp_app = weather_mcp.http_app(transport='streamable-http')
 async def app(scope, receive, send):
@@ -42,6 +42,9 @@ async def app(scope, receive, send):
         from starlette.responses import JSONResponse
         response = JSONResponse({"status": "healthy"})
         await response(scope, receive, send)
+    # 新增 /login POST 接口
+    elif scope["type"] == "http" and scope["path"] == "/login" and scope["method"] == "POST":
+        pass
     else:
         await _fastmcp_app(scope, receive, send)
 

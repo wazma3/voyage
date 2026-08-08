@@ -1,0 +1,3 @@
+2026-08-04 18:20:25 [INFO] milvus_manager.py ensure_collection 40: Collection [travel_rag] 已存在，跳过创建
+2026-08-04 18:20:25 [INFO] milvus_manager.py ensure_collection 40: Collection [query_cache] 已存在，跳过创建
+2026-08-04 18:20:25 [INFO] milvus_init.py init_milvus 145: Milvus 初始化完成: DB=voyage_rag, Collections=travel_rag, query_cache

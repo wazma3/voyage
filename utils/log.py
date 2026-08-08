@@ -35,7 +35,13 @@ def _setup_logger():
     # 文件滚动处理器：单个文件最大10KB，utf8编码
     _fh = RotatingFileHandler(log_path, maxBytes=10 * 1024, encoding="utf-8")
     # 文件日志输出等级，读取配置文件配置，读取失败默认DEBUG
-    _fh.setLevel(getattr(logging, CONFIG.LOG_FILE_LEVEL, logging.DEBUG))
+    _fh.setLevel(
+        getattr(
+            logging,
+            CONFIG.LOG_FILE_LEVEL,
+            logging.DEBUG
+        )
+    )
     _fh.setFormatter(_fmt) # 绑定日志格式
     _logger.addHandler(_fh) # 将文件处理器添加到日志实例
 

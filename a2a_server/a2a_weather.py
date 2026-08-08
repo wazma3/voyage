@@ -1,6 +1,97 @@
 """
 基于A2A的天气查询agent服务
 MCP Streamable HTTP
+
+PS: 已天气查询为例 、 生产提示词参考：
+1. 工具函数 mcp tool
+    1.0. 在 mcp_tools/weather_tools.py 中实现 WeatherCollector 类：
+        a. 和风天气API、动态获取城市location_id：
+            API url 是...
+            官方文档地址是...
+            API KEY是...
+            API HOST是...
+            使用requests包实现、函数名是...、入参city是城市名字
+        b. 和风天气API、基于location_id获取指定城市实时的天气：
+            API url 是...
+            API KEY是...
+            API HOST是...
+            官方文档地址是...
+            使用requests包实现、函数名是...、入参location_id
+        c. 和风天气API、基于location_id获取指定城市FORECAST_DAYS天的天气预报数据：
+            API url 是...
+            API KEY是...
+            API HOST是...
+            官方文档地址是...
+            使用requests包实现、函数名是...、入参location_id
+            FORECAST_DAYS是具体的天数，7天，该值放到初始化函数中
+        d. _create_db函数，没库就创建库，有库就跳过，库名是voyage
+            有没有该库，都 use voyage，在初始化函数中初始化数据库连接对象
+            数据库连接需要 ip、port、username、pwd、charset
+                都从配置utils/config.py中获取
+                数据库连接对象 设置为 自动提交
+        e. _create_table函数，没表就创建表，有表就跳过，表名是weather_data
+            weather_data这个表和data_init/mysql_init.py中的同名表是一个表
+        f. _ensure_connection、_need_refresh、_get_last_update_time三个函数
+            分别为
+            _ensure_connection
+                确认连接存活、不活就重连
+            _need_refresh
+                判断是否需要更新 参数：
+                    last_dt 是_get_last_update_time的返回结果
+                        如果last_dt是None就返回True
+                        如果last_dt距离当前事件大于UPDATE_INTERVAL_MINUTE，就返回True
+                    force=False 否认不进行强制更新，True就让函数返回True
+            _get_last_update_time
+                参数city_name是城市名字，对应weather_data表中的city字段
+                查 weather_data表中该城市的 update_time字段的最大值 并返回
+                如果查不到就返回 None
+        g. save_weather 函数，参数city城市名字，ret_dict是 前边c.步骤函数的返回的数据
+            存入数据库voyage的weather_data表中
+        h. run_once函数，执行一轮指定城市的全量天气预报数据的采集
+            CITY_LOC_DICT是在初始化函数中定义的城市名字和location_id的映射字典
+            基于CITY_LOC_DICT、调用前边实现的函数进行一轮全量采集
+                包括是否更新的判断，需要更新才进行采集，采集后入库保存
+            force_update默认为False，需要进行更新的判断，如果为True就强制更新
+        i. start_scheduler函数，使用schedule包
+            每经过UPDATE_INTERVAL_MINUTE，就调用一次run_once
+            定时任务的心跳检测间隔是 SCHEDULER_CHECK_SECONDS=300秒（放初始化函数中）
+        j. 实现__del__函数，关闭数据库连接、静默处理
+
+    1.1. 获取天气预报 工具函数
+        入参：城市，起始日期，终止日期
+        返回：该城市起始日期到终止日期的天气预报数据（查询数据库获取）
+
+    1.2. 获取实时天气 工具函数
+        入参：城市
+        返回：该城市当前实时天气情况（调用和风天气API获取）
+
+2. mcp server 专用调用 执行tool工具函数
+    2.0. 在 mcp_server/mcp_weather.py 中实现，在必要的时候读取源码：
+    2.1. 用 fastmcp 的 FastMCP 实现 mcp server
+    2.2. 导入 工具函数，并用装饰器进行注册
+    2.3. 创建 mcp server 的 app对象，使用streamable-http的方式
+    2.4. 使用拦截+透传的方式，增加 /health 服务健康检测接口
+    2.5. 在代码中用uvicorn启动 mcp server 的 app
+    2.6. mcp server的对外ip是 127.0.0.1，端口是5001
+
+3. a2a server
+    子Agent，含有mcp_client的功能，向mcp server发请求：
+        通知 mcp server 执行相应的 工具函数
+    使用langchain的MultiServerMCPClient作为mcp client，获取tools
+    使用langchain的ChatOpenAI和create_agent分别构建llm和agent
+    要求agent要绑定tools工具函数
+    使用python_a2a的A2AServer来实现agent server，不开启流式、不开启记忆功能
+    从配置中获取A2A_WEATHER_NAME作为该子agent的名字
+    实现父类A2AServer的 handle_message 和 hanld_task 两个核心函数
+        俩函数都调用 query_weather函数
+    query_weather函数是核心：
+        agent基于用户的输入，识别用哪个工具函数、相应参数
+        agent基于绑定的工具函数，利用对应的mcp client向mcp server发起调用请求
+        获取结果并返回
+    基于python_a2a.server.http的create_flask_app方法，构建agent server app对象
+    基于agent server app对象 添加自定义的GET /health 健康检查接口
+    基于waitress包的serve函数，启动服务
+
 """
 import asyncio
 from datetime import datetime

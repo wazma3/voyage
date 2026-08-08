@@ -39,6 +39,8 @@ class ProfileRequest(BaseModel):
 
 # 创建静态文件目录
 os.makedirs("./static", exist_ok=True)
+# 前后端不分离：前端(页面)通过后端返回给浏览器（前端没有自己的服务器）
+# 前后端分离：前端（页面）通过自己服务器返回给浏览器
 
 @app.get("/")
 async def index():
@@ -169,6 +171,8 @@ async def chat_async(request: ChatRequest):
             _cache.set(request.user_id, request.message, response)
         except Exception as e:
             logger.error("[user_id=%s] 异步任务异常: %s", request.user_id, e)
+            # TODO 向redis中存储异常信息
+            _cache.set(request.user_id, request.message, 'error')
         finally:
             # dict.pop() 是Python内置的同步方法，不是协程，不能加await
             # pycharm可能会误报

@@ -33,7 +33,7 @@ class MilvusManager:
     def ensure_collection(
         self, coll_name: str,
         schema,           # CollectionSchema 对象
-        index_params       # prepare_index_params() 返回值
+        index_params      # prepare_index_params() 返回值
     ):
         """Collection 不存在则创建，存在则加载到内存"""
         if self._client.has_collection(coll_name):
@@ -83,7 +83,8 @@ class MilvusManager:
 
     # ==================== 向量搜索 ====================
     def search(
-            self, coll_name: str,
+            self,
+            coll_name: str,
             vector: list,
             top_k: int = 5,
             output_fields: list[str] | None = None,
