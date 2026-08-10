@@ -1,11 +1,19 @@
 
+import threading
 import pymysql
 from utils import CONFIG
 from utils import logger
 
 
 class MySQLManager:
-    """MySQL工具：
+    """MySQL工具（线程安全版）：每个线程持有独立连接，避免共享连接被多线程并发使用
+
+    改动原因（问题#5）：
+      MCP Server 设置 run_in_thread=True 后，工具函数在线程池中执行，
+      多线程共享同一个 MySQLManager 实例 → 同一个 PyMySQL 连接被并发读写 → 数据错乱。
+      改用 threading.local() 让每个线程自动持有自己的 _conn / _cursor，
+      彻底消除多线程间的连接竞争。
+
     _connect 连接，生成连接对象、带自动提交的游标对象
     is_alive 检测连接存活
     ensure_connection 重连
@@ -13,12 +21,31 @@ class MySQLManager:
     fetch_all 获取全部数据，关闭连接后返回[dict]
     close 关闭游标和连接
     """
-    def __init__(self):
-        self._conn = None
-        self._cursor = None
+    # ── 线程局部存储：每个线程拥有独立的 _conn / _cursor ──
+    _local = threading.local()
+
+    @property
+    def _conn(self):
+        """获取当前线程的 MySQL 连接（线程隔离）"""
+        return getattr(self._local, 'conn', None)
+
+    @_conn.setter
+    def _conn(self, value):
+        """设置当前线程的 MySQL 连接"""
+        self._local.conn = value
+
+    @property
+    def _cursor(self):
+        """获取当前线程的游标（线程隔离）"""
+        return getattr(self._local, 'cursor', None)
+
+    @_cursor.setter
+    def _cursor(self, value):
+        """设置当前线程的游标"""
+        self._local.cursor = value
 
     def _connect(self):
-        """建立数据库连接"""
+        """建立数据库连接（每个线程独立建立）"""
         logger.info("连接 MySQL %s:%d/%s ...", CONFIG.DB_MYSQL_HOST, CONFIG.DB_MYSQL_PORT, CONFIG.DB_MYSQL_DATABASE)
         self._conn = pymysql.connect(
             host=CONFIG.DB_MYSQL_HOST,
@@ -30,22 +57,22 @@ class MySQLManager:
             autocommit=True,
         )
         self._cursor = self._conn.cursor()
-        logger.info("MySQL 连接成功")
+        logger.info("MySQL 连接成功 [thread=%s]", threading.current_thread().name)
 
     def is_alive(self):
-        """检查连接是否存活"""
+        """检查当前线程的连接是否存活"""
         if self._conn is None:
             return False
         try:
-            self._conn.ping(reconnect=False) # 探活
+            self._conn.ping(reconnect=False)  # 探活
             return True
         except Exception:
             return False
 
     def ensure_connection(self):
-        """确保连接存活，否则重新连接"""
+        """确保当前线程的连接存活，否则重新连接"""
         if not self.is_alive():
-            logger.warning("MySQL 连接已断开，正在重连...")
+            logger.warning("MySQL 连接已断开，正在重连... [thread=%s]", threading.current_thread().name)
             self._connect()
 
     def execute(self, sql, params=None):
@@ -87,22 +114,23 @@ class MySQLManager:
                 self.close()
 
     def close(self):
-        """关闭连接"""
+        """关闭当前线程的连接"""
         if self._cursor:
             self._cursor.close()
         if self._conn:
             self._conn.close()
-            logger.info("MySQL 连接已关闭")
+            logger.info("MySQL 连接已关闭 [thread=%s]", threading.current_thread().name)
+        self._cursor = None
+        self._conn = None
 
     def __del__(self):
         """关闭连接（作为忘记手动关闭时的兜底）"""
-        if self._conn:
-            try:
-                self.close()
-            except Exception:
-                # 在对象销毁阶段，忽略所有异常
-                # 防止程序退出时引发连锁报错
-                pass
+        try:
+            self.close()
+        except Exception:
+            # 在对象销毁阶段，忽略所有异常
+            # 防止程序退出时引发连锁报错
+            pass
 
 
 if __name__ == '__main__':
