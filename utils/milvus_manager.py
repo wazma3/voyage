@@ -19,6 +19,7 @@ class MilvusManager:
         self._client = MilvusClient(
             uri=f"http://{self._host}:{self._port}"
         )
+        self._loaded = set() # 用于记录已加载的集合
 
     # ==================== 库管理 ====================
     def ensure_database(self):
@@ -46,6 +47,7 @@ class MilvusManager:
             )
             logger.info("Collection [%s] 创建成功", coll_name)
         self._client.load_collection(coll_name)
+        self._loaded.add(coll_name) # 记录已加载的集合
 
     # ==================== 向量生成 ====================
     def generate_embedding(self, text: str) -> list | None:
@@ -92,7 +94,11 @@ class MilvusManager:
             expr: str | None = None
     ):
         """向量语义搜索，返回 results 列表"""
-        self._client.load_collection(coll_name)  # 将集合加载到内存，准备搜索
+        # 将集合加载到内存，准备搜索
+        if coll_name not in self._loaded:
+            self._client.load_collection(coll_name)
+            self._loaded.add(coll_name)
+
         return self._client.search(
             collection_name=coll_name,  # 要搜索的集合名称
             data=[vector],  # 查询向量（必须是二维列表）

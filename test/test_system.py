@@ -198,7 +198,7 @@ def main():
 
     # 测试2：多意图 ReAct 循环（机票+天气，触发规划→执行→反思→汇总）
     def test_multi_intent():
-        res = _call_api("帮我查北京到上海的机票，再看下明天那边天气怎么样", timeout=180)
+        res = _call_api("帮我查2026年5月1日北京到成都的机票，再看下明天那边天气怎么样", timeout=180)
         assert res["status"] == "success", f"接口状态异常：{res['status']}"
         assert len(res["message"]) > 30, f"多意图回复内容过短：{len(res['message'])}字"
 

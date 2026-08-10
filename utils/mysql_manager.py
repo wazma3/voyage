@@ -51,35 +51,37 @@ class MySQLManager:
     def execute(self, sql, params=None):
         """执行单条参数化SQL，不关闭连接
         params 为 None 时不传参（避免 DDL 中 % 被 PyMySQL 误解析）"""
-        self.ensure_connection()
         try:
+            self.ensure_connection()
             if params is not None:
                 self._cursor.execute(sql, params)
             else:
                 self._cursor.execute(sql)
             logger.debug("SQL 执行成功: %s...", sql.strip()[:60])
+            return True
         except pymysql.Error as e:
-            logger.warning("SQL 跳过: %s", e)
+            logger.warning("SQL 执行失败: %s | SQL: %s", e, sql.strip()[:80])
+            return False
 
     def fetch_all(self, sql, params=(), close_after=True):
         """执行SQL参数化查询，返回字典列表[dict]
-        close_after=True 时关闭连接（默认），False 时保持连接"""
-        self.ensure_connection()
+        close_after=True 时关闭连接（默认），False 时保持连接
+        查询失败时上抛异常，由调用方决定降级策略"""
         try:
+            self.ensure_connection()
             self._cursor.execute(sql, params)
-            if self._cursor.description: # 如果有结果表
-                # 从游标查询结果里，取出所有字段名
+            if self._cursor.description:
                 columns = [col[0] for col in self._cursor.description]
-                # 遍历结果表，将字段名和字段值组成字典，并添加到结果列表中
                 result = [
                     dict(zip(columns, row))
                     for row in self._cursor.fetchall()
                 ]
                 logger.debug("SQL 执行成功: %s...", sql.strip()[:20])
                 return result
-        except Exception as e:
-            logger.warning("SQL 跳过: %s", e)
             return []
+        except pymysql.Error as e:
+            logger.warning("SQL 查询失败: %s | SQL: %s", e, sql.strip()[:80])
+            raise
         finally:
             if close_after:
                 self.close()

@@ -62,10 +62,11 @@ async def chat(request: ChatRequest):
 
     # ── 2. 缓存未命中，创建该用户专属 ChatService 实例 ──
     svc = ChatService(request.user_id)
-    response = await svc.chat(request.message)
+    response, cacheable = await svc.chat(request.message)
 
     # ── 3. 写入双层缓存（Redis 精确 + Milvus 语义）──
-    _cache.set(request.user_id, request.message, response)
+    if cacheable:
+        _cache.set(request.user_id, request.message, response)
 
     return {"status": "success", "message": response}
 
@@ -88,13 +89,15 @@ async def sse_generator(user_id: str, message: str):
 
     # ── 2. 缓存未命中，调用 chat 拿完整结果，逐字推送模拟流式 ──
     svc = ChatService(user_id)
-    full_response = await svc.chat(message)
+    full_response, cacheable = await svc.chat(message)
     for char in full_response:
         yield f"data: {json.dumps({'chunk': char}, ensure_ascii=False)}\n\n"
         await asyncio.sleep(0.03)
 
     # ── 3. 流式结束后，写入双层缓存，供下次命中 ──
-    _cache.set(user_id, message, full_response)
+    if cacheable:
+        _cache.set(user_id, message, full_response)
+
     yield "data: [DONE]\n\n"
 
 
@@ -167,8 +170,9 @@ async def chat_async(request: ChatRequest):
     async def _run():
         try:
             svc = ChatService(request.user_id)
-            response = await svc.chat(request.message)
-            _cache.set(request.user_id, request.message, response)
+            response, cacheable = await svc.chat(request.message)
+            if cacheable:
+                _cache.set(request.user_id, request.message, response)
         except Exception as e:
             logger.error("[user_id=%s] 异步任务异常: %s", request.user_id, e)
             # TODO 向redis中存储异常信息

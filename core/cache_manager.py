@@ -12,6 +12,32 @@ from utils import logger
 from utils import MilvusManager
 
 
+# TODO 简化版雪花算法 生成唯一ID
+import os, time, threading
+_snowflake_lock = threading.Lock() # 防止多线程同时改下面的变量，保证安全。
+_last_ms = 0 # 上次生成ID时的毫秒时间戳
+_seq = 0 # 同一毫秒内的序列号（第几次生成）
+# 同一服务器上的进程号取模，区分不同 worker
+_worker_id = os.getpid() % 1024 # ⬅️唯一漏点：思考：多服务器咋办？
+def _next_id():
+    global _last_ms, _seq
+    ms = int(time.time() * 1000) # 当前毫秒时间戳
+    with _snowflake_lock: # 线程锁上下文
+        if ms == _last_ms:  # 跟上次是同一毫秒
+            _seq += 1 # 序号就+1
+        else:
+            _seq = 0 # 不同毫秒 序列号就归零
+            _last_ms = ms # 更新"上次毫秒"
+    # 把三部分拼成一个63位数 并返回
+    return (ms << 22) | (_worker_id << 12) | (_seq % 4096)
+# 雪花算法生成唯一63位ID分配：
+# | 时间戳(ms) | worker_id | 序列号(seq) |
+# |  41位      |   10位    |   12位      |
+# ms << 22：时间戳左移22位（给worker和seq腾位置）
+# _worker_id << 12：worker_id左移12位（给seq腾位置）
+# _seq % 4096：序列号最多4096个（12位能装0~4095）
+# |：用"或"运算把三部分拼起来
+
 class CacheManager:
     """双层缓存管理器
     第一层 Redis 精确（用户隔离） → 第二层 Milvus 语义（用户隔离）
@@ -110,7 +136,7 @@ class CacheManager:
             logger.warning("Milvus 过期缓存清理失败: %s", e)
 
         self._milvus.insert(CONFIG.CACHE_MILVUS_COLLECTION, [{
-            "id": int(time.time() * 1_000_000) % (2 ** 63 - 1),
+            "id": _next_id(),  # 唯一ID，使用简化版雪花算法生成
             "user_id": user_id,
             "query_text": query,
             "response_text": response,

@@ -7,7 +7,6 @@ update_user_profile
 get_memory_state
 clear_memory
 chat
-chat_stream
 """
 import asyncio
 import json

@@ -491,6 +491,10 @@ class VoyageChatCore:
 
             # 从配置中获取该 agent 的自定义总结提示词模板
             prompt_tpl = self.a2aprompt.get(agent_name, None)
+            if not prompt_tpl: # 如果配置文件漏配，兜底提示词
+                prompt_tpl = ("系统提示："
+                              "请把子代理返回的原始结果整理成通顺、专业的中文回复。"
+                              "\n用户查询：{query}\n子代理结果：{raw_response}")
             # 构造总结链，使用子agent在配置文件中的提示词
             # 子代理的 prompt 管"怎么查"，配置里的 prompt 管"怎么说"
             sum_chain = ChatPromptTemplate.from_template(prompt_tpl) | self.llm
@@ -722,36 +726,14 @@ class VoyageChatCore:
         return result.content.strip()
 
     # ===执行入口=== ✅
-    async def chat(self, user_input: str) -> str:
+    async def chat(self, user_input: str) -> tuple[str, bool]:
         """
-        ┌─ 作用 ─────────────────────────────────────────────┐
-        │ 对外标准异步对话入口：意图识别 → 路由 → 执行 → 返回 │
-        └────────────────────────────────────────────────────┘
+        对外标准异步对话入口：意图识别 → 路由 → 执行 → 返回
 
-        ┌─ 入参 ─────────────────────────────────────────────┐
-        │ user_input (str): 用户本次输入文本                  │
-        └────────────────────────────────────────────────────┘
-
-        ┌─ 出参 ─────────────────────────────────────────────┐
-        │ str: 最终回复文本（正常回复/追问/错误信息）          │
-        └────────────────────────────────────────────────────┘
-
-        ┌─ 逻辑步骤 ─────────────────────────────────────────┐
-        │ 1) 用户输入写入记忆（MySQL + 内存）                  │
-        │ 2) _intent_agent 意图识别                            │
-        │ 3) 分支：out_of_scope/follow_up → 直接返回追问      │
-        │ 4) 分支：单意图 → _run_single_intent 直接执行       │
-        │ 5) 分支：多意图 → _plan_or_reflect 规划              │
-        │              → _react_loop 执行+反思循环             │
-        │ 6) 助手回复写入记忆，返回结果                        │
-        └────────────────────────────────────────────────────┘
-
-        ┌─ 边界与异常 ───────────────────────────────────────┐
-        │ 空值: user_input为空串 → LLM正常处理（不会报错）    │
-        │ 失败: 整体 try/except 捕获，返回错误信息并写入记忆  │
-        │ 幂等: 每次调用都会写入记忆，重复调用产生重复记录    │
-        │ 资源: 记忆写入是追加模式，连接由MySQLManager管理    │
-        └────────────────────────────────────────────────────┘
+        入参: user_input (str) - 用户本次输入文本
+        出参: tuple[str, bool] - (回复文本, 是否可缓存)
+              可缓存: 正常AI回复
+              不可缓存: 追问、暂无结果、异常错误
         """
         # 用户输入添加到记忆中
         self.memory.add_message("user", user_input)
@@ -761,53 +743,42 @@ class VoyageChatCore:
         try:
             # 意图识别 返回意图标识列表、用户输入的改写字典、大模型追问字符串
             intents, user_queries, follow_up_message = await self._intent_agent(user_input)
+
             # 如果超出意图识别范围
             if "out_of_scope" in intents or follow_up_message:
-                # 大模型的追问 添加到记忆中
                 self.memory.add_message("assistant", follow_up_message)
                 self.conversation_history += f"\nAssistant: {follow_up_message}"
                 self.messages.append({"role": "assistant", "content": follow_up_message})
-                logger.info(f"[AI response][user_id={self.user_id}] ："
-                            f"{follow_up_message}")
-                # 大模型的追问作为本次问答的回复结果
-                return follow_up_message
+                logger.info(f"[AI response][user_id={self.user_id}] ：{follow_up_message}")
+                # 追问不缓存（上下文相关，下次可能不同）
+                return follow_up_message, False
+
+            # 如果 intents 是空列表，且追问也是空字符串
+            if not intents and not follow_up_message:
+                return '暂无结果', False
 
             # 判断 单一意图 or 多个意图
-            if len(intents) <= 1:
-                # 单一意图 用户输入的改写只有一个
-                qs = user_queries.get(intents[0], {}) # 用户输入的改写
-                # 执行单一意图
+            elif len(intents) == 1:
+                qs = user_queries.get(intents[0], '')
                 response = await self._run_single_intent(intents[0], qs)
 
-            else: # 多个意图
-                # 首次规划（observations 为空）
+            else:  # 多个意图
                 plan = await self._plan_or_reflect(intents, user_queries)
-                '''reflect_plan_prompt 直接返回 steps 数组：
-                plan = [
-                    {
-                    "step": 1,  # 步骤序号（从1开始）
-                    "action": "查询天气", # 具体动作（如"调用WeatherQueryAssistant查询北京天气"）
-                    "intent": "意图标识", 
-                    "depends_on": 0 # 依赖的前置步骤序号（无依赖则为0）
-                    }, 
-                    ...
-                ] '''
-
-                # 执行 ReAct 循环（传入 intents 用于反思阶段）
                 response = await self._react_loop(plan, intents, user_queries)
 
-            # assistant的输出 添加到记忆中
+            # assistant 的输出添加到记忆中
             self.memory.add_message("assistant", response)
             self.conversation_history += f"\nAssistant: {response}"
             self.messages.append({"role": "assistant", "content": response})
-            logger.info(f"[AI response][user_id={self.user_id}] ："
-                        f"{follow_up_message}")
-            return response # 返回结果
+            logger.info(f"[AI response][user_id={self.user_id}] ：{response}")
+            # 正常回复可缓存
+            return response, True
 
         except Exception:
             err_msg = f"[AI response][user_id={self.user_id}] ：FAIL"
             self.memory.add_message("assistant", err_msg)
             self.messages.append({"role": "assistant", "content": err_msg})
             logger.exception(err_msg)
-            return err_msg
+            # 异常不缓存（可能是临时故障）
+            return err_msg, False
 

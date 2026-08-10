@@ -102,7 +102,6 @@ class DockerConfig(Config):
     通过 _apply_env_overrides() 方法仅覆盖需要从环境变量读取的属性
     未设置环境变量的属性保持 yaml 原值不变，本地也能直接运行
     """
-
     def _env_override(self, env_var: str, cast=None, default=None):
         """优先读取环境变量，读不到则返回当前属性值（yaml 默认值）
         env_var参数：环境变量中的变量名
@@ -110,7 +109,7 @@ class DockerConfig(Config):
             字符串不用传入转换函数，环境变量读取出来的都是str
         """
         v = os.environ.get(env_var)
-        if v:
+        if v:  # cast=str
             return cast(v) if cast else v
         return default
 
@@ -144,6 +143,8 @@ class DockerConfig(Config):
         """
 
         # --- Server ---
+        # 读取环境变量中DOCKER_SERVER_HOST的值，转为str
+        # 如果获取不到就用原来父类的
         self.SERVER_HOST = self._env_override("DOCKER_SERVER_HOST", str, self.SERVER_HOST)
         self.SERVER_PORT = self._env_override("DOCKER_SERVER_PORT", int, self.SERVER_PORT)
 
