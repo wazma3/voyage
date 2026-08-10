@@ -94,6 +94,7 @@ PS: 已天气查询为例 、 生产提示词参考：
 
 """
 import asyncio
+import threading
 from datetime import datetime
 import pytz
 
@@ -113,6 +114,20 @@ from langchain_mcp_adapters.client import MultiServerMCPClient
 # 项目公共工具
 from utils import logger
 from utils import CONFIG
+
+# ===================== 线程局部事件循环（问题#2）=====================
+# 改动原因：waitress threads>1 时多个线程共用 _run_async() 会每次新建/销毁事件循环，
+# MCP 客户端/HTTP 会话绑定在一次性 loop 上，循环销毁后未完成任务报 "Task was destroyed"。
+# 改为每线程复用一个 loop，避免重复创建和任务泄漏。
+_loop_local = threading.local()
+
+def _run_async(coro):
+    """复用当前线程的事件循环执行协程，避免 asyncio.run() 每次新建 loop"""
+    loop = getattr(_loop_local, "loop", None)
+    if loop is None or loop.is_closed():
+        loop = asyncio.new_event_loop()
+        _loop_local.loop = loop
+    return loop.run_until_complete(coro)
 
 # ===================== 全局配置
 # MCP天气服务：Streamable HTTP
@@ -246,7 +261,7 @@ class WeatherQueryA2AServer(A2AServer):
         logger.info(f"收到用户天气查询（message）：{query}")
         try: # 天气查询
             # 使用asyncio.run在同步环境中运行异步函数）
-            query_result = asyncio.run(
+            query_result = _run_async(
                 query_weather(query)
             )
             logger.info(f"MCP工具返回结果：{query_result}")
@@ -281,7 +296,7 @@ class WeatherQueryA2AServer(A2AServer):
         # 从任务消息中获取查询输入
         query = task.message['content']['text']
         try: # 执行异步天气查询（同步方式）
-            query_result = asyncio.run(
+            query_result = _run_async(
                 query_weather(query)
             )
             logger.info(f"MCP工具返回结果：{query_result}")
@@ -380,7 +395,7 @@ if __name__ == "__main__":
         app,
         host=CONFIG.A2A_WEATHER_HOST,
         port=CONFIG.A2A_WEATHER_PORT,
-        threads=1  # 1个线程处理请求
+        threads=4  # 问题#6：4个线程并行处理请求，配合#2的线程局部事件循环
     )
     # waitress是生产级WSGI服务器，适合部署
 
