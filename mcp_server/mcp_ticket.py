@@ -29,7 +29,7 @@ ticket_mcp.tool(
                 "arrival_city(到达城市), "
                 "date(日期YYYY-MM-DD), "
                 "seat_type(座位类型，可选)",
-    run_in_thread=False
+    run_in_thread=True  # 问题#5：阻塞DB调用丢线程池
 )(query_train)
 '''装饰器的两种形态：
 1. 原生写法
@@ -48,7 +48,7 @@ ticket_mcp.tool(
                 "arrival_city(到达城市), "
                 "date(日期YYYY-MM-DD), "
                 "cabin_type(舱位类型，可选)",
-    run_in_thread=False
+    run_in_thread=True  # 问题#5：阻塞DB调用丢线程池
 )(query_flight)
 
 ticket_mcp.tool(
@@ -58,7 +58,7 @@ ticket_mcp.tool(
                 "artist(艺人), "
                 "date(日期YYYY-MM-DD), "
                 "ticket_type(票类型，可选)",
-    run_in_thread=False
+    run_in_thread=True  # 问题#5：阻塞DB调用丢线程池
 )(query_concert)
 
 ticket_mcp.tool(
@@ -68,7 +68,7 @@ ticket_mcp.tool(
                 "train_number(车次), "
                 "seat_type(座位类型), "
                 "number(数量)",
-    run_in_thread=False
+    run_in_thread=True  # 问题#5：阻塞DB调用丢线程池
 )(order_train)
 
 ticket_mcp.tool(
@@ -78,7 +78,7 @@ ticket_mcp.tool(
                 "flight_number(航班号), "
                 "cabin_type(舱位类型), "
                 "number(数量)",
-    run_in_thread=False
+    run_in_thread=True  # 问题#5：阻塞DB调用丢线程池
 )(order_flight)
 
 ticket_mcp.tool(
@@ -89,7 +89,7 @@ ticket_mcp.tool(
                 "venue(场馆), "
                 "ticket_type(票类型), "
                 "number(数量)",
-    run_in_thread=False
+    run_in_thread=True  # 问题#5：阻塞DB调用丢线程池
 )(order_concert)
 
 # ==================== ASGI app 导出 ====================

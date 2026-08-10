@@ -21,13 +21,13 @@ weather_mcp.tool(
                 "city(城市), "
                 "start_date(开始日期YYYY-MM-DD), "
                 "end_date(结束日期YYYY-MM-DD)",
-    run_in_thread=False
+    run_in_thread=True  # 问题#5：阻塞DB调用丢线程池，不卡事件循环
 )(query_weather)
 
 weather_mcp.tool(
     name="query_weather_now",
     description="从和风天气API获取指定城市的实时天气（当前天气），参数：city(城市名称，如：北京、上海、成都)",
-    run_in_thread=False
+    run_in_thread=True  # 问题#5：阻塞DB+API调用丢线程池
 )(query_weather_now)
 
 # ==================== ASGI app 导出 ====================

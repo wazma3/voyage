@@ -30,7 +30,7 @@ trip_mcp.tool(
                 "return_city(还车城市), "
                 "date(日期YYYY-MM-DD), "
                 "car_type(车型，可选：经济型/SUV/豪华型/MPV)",
-    run_in_thread=False
+    run_in_thread=True  # 问题#5：阻塞DB+Milvus调用丢线程池
 )(query_car_rental)
 
 trip_mcp.tool(
@@ -38,7 +38,7 @@ trip_mcp.tool(
     description="查询旅游团（语义搜索），参数："
                 "query_text(查询描述，如'想看雪山的短途旅行'), "
                 "city(城市过滤，可选)",
-    run_in_thread=False
+    run_in_thread=True  # 问题#5：阻塞DB+Milvus调用丢线程池
 )(query_tour_group)
 
 trip_mcp.tool(
@@ -46,7 +46,7 @@ trip_mcp.tool(
     description="查询旅行保险，参数："
                 "insurance_type"
                 "(保险类型，可选：综合型/意外型/医疗型/境外型)",
-    run_in_thread=False
+    run_in_thread=True  # 问题#5：阻塞DB调用丢线程池
 )(query_insurance)
 
 trip_mcp.tool(
@@ -55,7 +55,7 @@ trip_mcp.tool(
                 "date(日期), "
                 "car_type(车型), "
                 "number(数量)",
-    run_in_thread=False
+    run_in_thread=True  # 问题#5：阻塞DB调用丢线程池
 )(order_car_rental)
 
 trip_mcp.tool(
@@ -64,7 +64,7 @@ trip_mcp.tool(
                 "date(出发日期), "
                 "tour_name(团名), "
                 "number(人数)",
-    run_in_thread=False
+    run_in_thread=True  # 问题#5：阻塞DB调用丢线程池
 )(order_tour_group)
 
 trip_mcp.tool(
@@ -73,7 +73,7 @@ trip_mcp.tool(
                 "insurance_type(保险类型), "
                 "date(生效日期), "
                 "number(份数)",
-    run_in_thread=False
+    run_in_thread=True  # 问题#5：阻塞DB调用丢线程池
 )(order_insurance)
 
 # ==================== ASGI app 导出 ====================
