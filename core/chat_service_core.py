@@ -505,6 +505,14 @@ class VoyageChatCore:
             })
             return result.content.strip()
 
+        except asyncio.TimeoutError:
+            # 问题#4：超时与业务异常分离 —— 超时只表示客户端不再等，远端仍在处理
+            logger.warning(
+                "[执行单意图%s][user_id=%s] Agent-%s 任务超时(150s)，"
+                "远端仍在处理，结果将被丢弃",
+                intent, self.user_id, agent_name)
+            return '处理超时，请稍后重试。'
+
         except Exception:
             logger.exception(f"[执行单意图{intent}][user_id={self.user_id}] "
                              f"Agent-{agent_name} 调用异常")
