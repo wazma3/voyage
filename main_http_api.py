@@ -53,23 +53,33 @@ async def chat(request: ChatRequest):
     """
     同步对话接口
     流程：Cache 命中 → 直接返回 | Cache 未命中 → ChatService → 双写缓存 → 返回
+
+    问题#1 改动说明：
+      Redis/Milvus/pymysql 全是同步阻塞调用，直接调用会卡住 uvicorn 事件循环。
+      用 asyncio.to_thread() 把阻塞调用丢进线程池，事件循环保持响应。
     """
-    # ── 1. 双层缓存检查（Redis 用户隔离 + Milvus 语义匹配）──
-    cached = _cache.get(request.user_id, request.message)
+    # ── 1. 双层缓存检查（丢线程池 + 容错降级）──
+    try:
+        cached = await asyncio.to_thread(_cache.get, request.user_id, request.message)
+    except Exception as e:
+        logger.warning("缓存读取失败，降级直连: %s", e)
+        cached = None
     if cached:
-        # 缓存命中，跳过 LLM 调用，直接返回
         return {"status": "success", "message": cached, "cached": True}
 
-    # ── 2. 缓存未命中，创建该用户专属 ChatService 实例 ──
-    svc = ChatService(request.user_id)
+    # ── 2. 缓存未命中，创建 ChatService（构造含 yaml读取+MySQL记忆加载）──
+    svc = await asyncio.to_thread(ChatService, request.user_id)
     try:
         response, cacheable = await svc.chat(request.message)
 
-        # ── 3. 写入双层缓存（Redis 精确 + Milvus 语义）──
+        # ── 3. 写入双层缓存（丢线程池 + 容错降级）──
         if cacheable:
-            _cache.set(request.user_id, request.message, response)
+            try:
+                await asyncio.to_thread(_cache.set, request.user_id, request.message, response)
+            except Exception as e:
+                logger.warning("缓存写入失败: %s", e)
     finally:
-        svc.memory._db.close()  # 释放 MySQL 连接
+        await asyncio.to_thread(svc.memory._db.close)  # 释放 MySQL 连接
 
     return {"status": "success", "message": response}
 
@@ -79,11 +89,15 @@ async def sse_generator(user_id: str, message: str):
     SSE 流式生成器
     - 缓存命中：逐字 yield 缓存内容（模拟打字机效果）
     - 缓存未命中：调用 chat() 拿完整结果 → 逐字 yield → 写入缓存
+
+    问题#1 改动说明：同 /api/chat，阻塞调用丢线程池。
     """
-    # ── 1. 尝试读取双层缓存 ──
-    cached_response = _cache.get(user_id, message)
+    # ── 1. 尝试读取双层缓存（丢线程池 + 容错降级）──
+    try:
+        cached_response = await asyncio.to_thread(_cache.get, user_id, message)
+    except Exception:
+        cached_response = None
     if cached_response:
-        # 命中缓存：逐字推送，50ms 间隔模拟真实生成延迟
         for char in cached_response:
             yield f"data: {json.dumps({'chunk': char}, ensure_ascii=False)}\n\n"
             await asyncio.sleep(0.05)
@@ -91,18 +105,21 @@ async def sse_generator(user_id: str, message: str):
         return
 
     # ── 2. 缓存未命中，调用 chat 拿完整结果，逐字推送模拟流式 ──
-    svc = ChatService(user_id)
+    svc = await asyncio.to_thread(ChatService, user_id)
     try:
         full_response, cacheable = await svc.chat(message)
         for char in full_response:
             yield f"data: {json.dumps({'chunk': char}, ensure_ascii=False)}\n\n"
             await asyncio.sleep(0.03)
 
-        # ── 3. 流式结束后，写入双层缓存，供下次命中 ──
+        # ── 3. 流式结束后，写入双层缓存 ──
         if cacheable:
-            _cache.set(user_id, message, full_response)
+            try:
+                await asyncio.to_thread(_cache.set, user_id, message, full_response)
+            except Exception:
+                pass
     finally:
-        svc.memory._db.close()  # 释放 MySQL 连接
+        await asyncio.to_thread(svc.memory._db.close)  # 释放 MySQL 连接
 
     yield "data: [DONE]\n\n"
 
@@ -159,8 +176,11 @@ async def chat_async(request: ChatRequest):
     - 已有进行中任务 → 返回 redis_key 让前端轮询
     - 无缓存无任务 → 创建后台 Task 执行，返回 redis_key
     """
-    # ── 1. 双层缓存检查 ──
-    cached = _cache.get(request.user_id, request.message)
+    # ── 1. 双层缓存检查（丢线程池）──
+    try:
+        cached = await asyncio.to_thread(_cache.get, request.user_id, request.message)
+    except Exception:
+        cached = None
     if cached:
         return {"status": "completed", "message": cached, "cached": True}
 
@@ -173,20 +193,23 @@ async def chat_async(request: ChatRequest):
         return {"status": "processing", "redis_key": redis_key}
 
     # ── 4. 启动后台任务：chat → 写缓存 ──
+    # 问题#7 改动说明：
+    #   后台 asyncio.Task 内部仍有阻塞 DB/Redis/Milvus 调用，会卡事件循环。
+    #   用 asyncio.to_thread() 把阻塞调用丢线程池，与其他请求并行。
     async def _run():
-        svc = ChatService(request.user_id)
+        svc = await asyncio.to_thread(ChatService, request.user_id)
         try:
             response, cacheable = await svc.chat(request.message)
             if cacheable:
-                _cache.set(request.user_id, request.message, response)
+                try:
+                    await asyncio.to_thread(_cache.set, request.user_id, request.message, response)
+                except Exception:
+                    pass
         except Exception as e:
             logger.error("[user_id=%s] 异步任务异常: %s", request.user_id, e)
-            # TODO 向redis中存储异常信息
             _cache.set(request.user_id, request.message, 'error')
         finally:
-            svc.memory._db.close()  # 释放 MySQL 连接
-            # dict.pop() 是Python内置的同步方法，不是协程，不能加await
-            # pycharm可能会误报
+            await asyncio.to_thread(svc.memory._db.close)  # 释放 MySQL 连接
             _tasks.pop(redis_key, None)
 
     _tasks[redis_key] = asyncio.create_task(_run())
