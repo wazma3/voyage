@@ -585,10 +585,22 @@ def query_weather(city: str,
         )
 
 
+# 模块级懒加载单例：WeatherCollector 只创建一次（建连+DDL 只执行一次）
+# 与 ticket_tools/trip_tools 的模块级 _db 保持一致的设计模式
+_weather_collector = None
+
+def _get_weather_collector():
+    """懒初始化：首次调用时创建 WeatherCollector，后续复用"""
+    global _weather_collector
+    if _weather_collector is None:
+        _weather_collector = WeatherCollector()
+    return _weather_collector
+
+
 def query_weather_now(city: str) -> str:
     """调用 WeatherCollector.get_weather_now() 获取实时天气"""
     logger.info("实时天气查询: city=%s", city)
-    collector = WeatherCollector() # 创建天气查询工具对象
+    collector = _get_weather_collector()  # 复用全局单例，不重复建连
     try:
         loc_id = collector.CITY_LOC_DICT.get(city)
         if loc_id is None:

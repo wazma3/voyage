@@ -230,7 +230,8 @@ def main():
 
     # 测试6：双层缓存命中验证
     def test_cache_hit():
-        test_msg = f"你好，当前时间戳_{int(time.time())}"
+        # 使用简单天气查询（可缓存意图+不会触发追问→cacheable=True）
+        test_msg = "帮我查一下北京明天的天气怎么样"
         # 第一次调用，缓存未命中
         res1 = _call_api(test_msg)
         # 第二次相同消息，应命中 Redis 精确缓存
@@ -243,7 +244,7 @@ def main():
 
     # 测试7：异步任务提交 + 轮询结果（测试 /api/chat_async + /api/chat_result）
     def test_async_flow():
-        test_msg = f"async_weather_{int(time.time())}"
+        test_msg = "帮我查一下上海明天的天气怎么样"
         submit_res = _call_async(test_msg)
         if submit_res.get("cached"):
             print("  异步接口命中缓存，流程正常")

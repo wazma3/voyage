@@ -62,11 +62,14 @@ async def chat(request: ChatRequest):
 
     # ── 2. 缓存未命中，创建该用户专属 ChatService 实例 ──
     svc = ChatService(request.user_id)
-    response, cacheable = await svc.chat(request.message)
+    try:
+        response, cacheable = await svc.chat(request.message)
 
-    # ── 3. 写入双层缓存（Redis 精确 + Milvus 语义）──
-    if cacheable:
-        _cache.set(request.user_id, request.message, response)
+        # ── 3. 写入双层缓存（Redis 精确 + Milvus 语义）──
+        if cacheable:
+            _cache.set(request.user_id, request.message, response)
+    finally:
+        svc.memory._db.close()  # 释放 MySQL 连接
 
     return {"status": "success", "message": response}
 
@@ -89,14 +92,17 @@ async def sse_generator(user_id: str, message: str):
 
     # ── 2. 缓存未命中，调用 chat 拿完整结果，逐字推送模拟流式 ──
     svc = ChatService(user_id)
-    full_response, cacheable = await svc.chat(message)
-    for char in full_response:
-        yield f"data: {json.dumps({'chunk': char}, ensure_ascii=False)}\n\n"
-        await asyncio.sleep(0.03)
+    try:
+        full_response, cacheable = await svc.chat(message)
+        for char in full_response:
+            yield f"data: {json.dumps({'chunk': char}, ensure_ascii=False)}\n\n"
+            await asyncio.sleep(0.03)
 
-    # ── 3. 流式结束后，写入双层缓存，供下次命中 ──
-    if cacheable:
-        _cache.set(user_id, message, full_response)
+        # ── 3. 流式结束后，写入双层缓存，供下次命中 ──
+        if cacheable:
+            _cache.set(user_id, message, full_response)
+    finally:
+        svc.memory._db.close()  # 释放 MySQL 连接
 
     yield "data: [DONE]\n\n"
 
@@ -168,8 +174,8 @@ async def chat_async(request: ChatRequest):
 
     # ── 4. 启动后台任务：chat → 写缓存 ──
     async def _run():
+        svc = ChatService(request.user_id)
         try:
-            svc = ChatService(request.user_id)
             response, cacheable = await svc.chat(request.message)
             if cacheable:
                 _cache.set(request.user_id, request.message, response)
@@ -178,6 +184,7 @@ async def chat_async(request: ChatRequest):
             # TODO 向redis中存储异常信息
             _cache.set(request.user_id, request.message, 'error')
         finally:
+            svc.memory._db.close()  # 释放 MySQL 连接
             # dict.pop() 是Python内置的同步方法，不是协程，不能加await
             # pycharm可能会误报
             _tasks.pop(redis_key, None)
