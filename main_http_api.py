@@ -54,13 +54,15 @@ async def chat(request: ChatRequest):
     同步对话接口
     流程：Cache 命中 → 直接返回 | Cache 未命中 → ChatService → 双写缓存 → 返回
 
-    问题#1 改动说明：
-      Redis/Milvus/pymysql 全是同步阻塞调用，直接调用会卡住 uvicorn 事件循环。
-      用 asyncio.to_thread() 把阻塞调用丢进线程池，事件循环保持响应。
+    Redis/Milvus/pymysql 全是同步阻塞调用，直接调用会卡住 uvicorn 事件循环。
+        用 asyncio.to_thread() 把阻塞调用丢进线程池，事件循环保持响应。
     """
     # ── 1. 双层缓存检查（丢线程池 + 容错降级）──
     try:
-        cached = await asyncio.to_thread(_cache.get, request.user_id, request.message)
+        cached = await asyncio.to_thread(
+            _cache.get,
+            request.user_id, request.message
+        )
     except Exception as e:
         logger.warning("缓存读取失败，降级直连: %s", e)
         cached = None
@@ -75,7 +77,10 @@ async def chat(request: ChatRequest):
         # ── 3. 写入双层缓存（丢线程池 + 容错降级）──
         if cacheable:
             try:
-                await asyncio.to_thread(_cache.set, request.user_id, request.message, response)
+                await asyncio.to_thread(
+                    _cache.set,
+                    request.user_id, request.message, response
+                )
             except Exception as e:
                 logger.warning("缓存写入失败: %s", e)
     finally:
@@ -89,11 +94,10 @@ async def sse_generator(user_id: str, message: str):
     SSE 流式生成器
     - 缓存命中：逐字 yield 缓存内容（模拟打字机效果）
     - 缓存未命中：调用 chat() 拿完整结果 → 逐字 yield → 写入缓存
-
-    问题#1 改动说明：同 /api/chat，阻塞调用丢线程池。
     """
     # ── 1. 尝试读取双层缓存（丢线程池 + 容错降级）──
     try:
+        # 阻塞调用丢线程池。
         cached_response = await asyncio.to_thread(_cache.get, user_id, message)
     except Exception:
         cached_response = None
@@ -193,10 +197,11 @@ async def chat_async(request: ChatRequest):
         return {"status": "processing", "redis_key": redis_key}
 
     # ── 4. 启动后台任务：chat → 写缓存 ──
-    # 问题#7 改动说明：
-    #   后台 asyncio.Task 内部仍有阻塞 DB/Redis/Milvus 调用，会卡事件循环。
-    #   用 asyncio.to_thread() 把阻塞调用丢线程池，与其他请求并行。
     async def _run():
+        """asyncio.Task后台任务：chat → 写缓存"""
+        # 虽然是在后台运行，但它仍然运行在事件循环线程上
+        # 后台 asyncio.Task 内部仍有阻塞 DB/Redis/Milvus 调用，会卡事件循环。
+        # 用 asyncio.to_thread() 把阻塞调用丢线程池，与其他请求并行。
         svc = await asyncio.to_thread(ChatService, request.user_id)
         try:
             response, cacheable = await svc.chat(request.message)
@@ -210,8 +215,10 @@ async def chat_async(request: ChatRequest):
             _cache.set(request.user_id, request.message, 'error')
         finally:
             await asyncio.to_thread(svc.memory._db.close)  # 释放 MySQL 连接
+            # _tasks.pop()不需要to_thread，纯内存操作 纳秒级完成 不会阻塞
             _tasks.pop(redis_key, None)
 
+    # 创建并启动后台任务
     _tasks[redis_key] = asyncio.create_task(_run())
     return {"status": "processing", "redis_key": redis_key}
 

@@ -8,11 +8,12 @@ from utils import logger
 class MySQLManager:
     """MySQL工具（线程安全版）：每个线程持有独立连接，避免共享连接被多线程并发使用
 
-    改动原因（问题#5）：
-      MCP Server 设置 run_in_thread=True 后，工具函数在线程池中执行，
-      多线程共享同一个 MySQLManager 实例 → 同一个 PyMySQL 连接被并发读写 → 数据错乱。
-      改用 threading.local() 让每个线程自动持有自己的 _conn / _cursor，
-      彻底消除多线程间的连接竞争。
+    MCP Server 设置 run_in_thread=True 后，工具函数在线程池中执行，
+      多线程共享同一个 MySQLManager 实例
+        → 同一个 PyMySQL 连接被并发读写
+        → 数据错乱
+    用 threading.local() 让每个线程自动持有自己的 _conn / _cursor，
+        彻底消除多线程间的连接竞争。
 
     _connect 连接，生成连接对象、带自动提交的游标对象
     is_alive 检测连接存活
@@ -64,7 +65,7 @@ class MySQLManager:
         if self._conn is None:
             return False
         try:
-            self._conn.ping(reconnect=False)  # 探活
+            self._conn.ping(reconnect=False)  # 探活，只检测不重连
             return True
         except Exception:
             return False

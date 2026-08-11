@@ -24,7 +24,7 @@ from langchain_mcp_adapters.client import MultiServerMCPClient
 from utils import logger
 from utils import CONFIG
 
-# ===================== 线程局部事件循环（问题#2）=====================
+# ===================== 线程局部事件循环=====================
 _loop_local = threading.local()
 
 def _run_async(coro):
@@ -191,7 +191,7 @@ class TicketQueryA2AServer(A2AServer):
         query = message.content.text  # 从消息中提取查询文本
         logger.info(f"收到用户票务查询（message）：{query}")
         try: # 票务查询
-            # 使用asyncio.run在同步环境中运行异步函数
+            # 复用当前线程的事件循环
             query_result = _run_async(
                 query_tickets(query)
             )
@@ -227,7 +227,8 @@ class TicketQueryA2AServer(A2AServer):
         # 从任务消息中获取查询输入
         query = task.message['content']['text']
         logger.info(f"收到用户票务查询：{query}")
-        try: # 执行异步票务查询（同步方式）
+        try:
+            # 复用当前线程的事件循环
             query_result = _run_async(
                 query_tickets(query)
             )
@@ -311,7 +312,7 @@ if __name__ == "__main__":
         app,
         host=CONFIG.A2A_TICKET_HOST,
         port=CONFIG.A2A_TICKET_PORT,
-        threads=4  # 问题#6：4线程并行处理请求
+        threads=4  # 4线程并行处理请求
     )
     # waitress是生产级WSGI服务器，适合部署
 

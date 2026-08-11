@@ -115,8 +115,8 @@ from langchain_mcp_adapters.client import MultiServerMCPClient
 from utils import logger
 from utils import CONFIG
 
-# ===================== 线程局部事件循环（问题#2）=====================
-# 改动原因：waitress threads>1 时多个线程共用 _run_async() 会每次新建/销毁事件循环，
+# ===================== 线程局部事件循环=====================
+# waitress threads>1 时多个线程共用 _run_async() 会每次新建/销毁事件循环，
 # MCP 客户端/HTTP 会话绑定在一次性 loop 上，循环销毁后未完成任务报 "Task was destroyed"。
 # 改为每线程复用一个 loop，避免重复创建和任务泄漏。
 _loop_local = threading.local()
@@ -260,7 +260,7 @@ class WeatherQueryA2AServer(A2AServer):
         query = message.content.text  # 从消息中提取查询文本
         logger.info(f"收到用户天气查询（message）：{query}")
         try: # 天气查询
-            # 使用asyncio.run在同步环境中运行异步函数）
+            # 复用当前线程的事件循环
             query_result = _run_async(
                 query_weather(query)
             )
@@ -295,7 +295,8 @@ class WeatherQueryA2AServer(A2AServer):
         """
         # 从任务消息中获取查询输入
         query = task.message['content']['text']
-        try: # 执行异步天气查询（同步方式）
+        try:
+            # 复用当前线程的事件循环
             query_result = _run_async(
                 query_weather(query)
             )
@@ -395,7 +396,7 @@ if __name__ == "__main__":
         app,
         host=CONFIG.A2A_WEATHER_HOST,
         port=CONFIG.A2A_WEATHER_PORT,
-        threads=4  # 问题#6：4个线程并行处理请求，配合#2的线程局部事件循环
+        threads=4  # 4个线程并行处理请求
     )
     # waitress是生产级WSGI服务器，适合部署
 

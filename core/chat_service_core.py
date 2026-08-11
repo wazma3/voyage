@@ -477,8 +477,9 @@ class VoyageChatCore:
             # ⚠️ 必须大于 A2AClient 的 timeout=120 秒，否则外层先切断，内层还没返回
             raw_response = await asyncio.wait_for(
                 agent.send_task_async(task), timeout=150)
-            logger.info(f"[执行单意图{intent}][user_id={self.user_id}] "
-                        f"Agent-{agent_name}的原始响应: {raw_response}")
+            logger.info(
+                f"[执行单意图{intent}][user_id={self.user_id}] "
+                f"Agent-{agent_name}的原始响应: {raw_response}")
             # 根据agent返回的任务状态 构造返回结果
             if raw_response.status.state == 'completed' and raw_response.artifacts:
                 # 任务完成 → 返回从任务成果中获取的结果
@@ -505,8 +506,8 @@ class VoyageChatCore:
             })
             return result.content.strip()
 
+        # 超时与业务异常分离 —— 超时只表示客户端不再等，远端仍在处理
         except asyncio.TimeoutError:
-            # 问题#4：超时与业务异常分离 —— 超时只表示客户端不再等，远端仍在处理
             logger.warning(
                 "[执行单意图%s][user_id=%s] Agent-%s 任务超时(150s)，"
                 "远端仍在处理，结果将被丢弃",
