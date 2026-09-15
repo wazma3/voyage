@@ -1,4 +1,28 @@
 
+import hashlib
+import uuid
+
+def _hash_password(password: str, salt: str = "voyage_salt") -> str:
+    """密码哈希：salt + SHA256（与 core/auth.py 保持一致）"""
+    return hashlib.sha256((salt + password).encode()).hexdigest()
+
+
+# ==================== 预置测试账号 ====================
+# 密码规则：voyage_{user_id}
+_TEST_USERS = [
+    ("test_user",  "voyage_test_user",  "测试用户"),
+    ("student_01", "voyage_student_01", "学员01"),
+    ("student_02", "voyage_student_02", "学员02"),
+]
+
+SQL_INSERT_USERS = (
+    "INSERT INTO users (user_id, password_hash, nickname) VALUES\n"
+    + ",\n".join(
+        f"('{uid}', '{_hash_password(pwd)}', '{nick}')"
+        for uid, pwd, nick in _TEST_USERS
+    )
+)
+
 SQL_USE_DATABASE = "USE voyage"
 
 # ==================== 火车票：北京 → 成都（2026-05-01） ====================
@@ -118,6 +142,7 @@ INSERT INTO weather_data (city, fx_date, sunrise, sunset, moonrise, moonset, moo
 # 按执行顺序排列的插入 SQL（先切库）
 INSERT_SQL = [
     SQL_USE_DATABASE,
+    SQL_INSERT_USERS,
     SQL_INSERT_TRAIN_TICKETS,
     SQL_INSERT_FLIGHT_TICKETS,
     SQL_INSERT_CONCERT_TICKETS,

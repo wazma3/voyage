@@ -1,30 +1,72 @@
+# ==================== 智途A2A 配置文件 ====================
+#
+# 本文件是项目的核心配置，包含所有服务的启动参数、API密钥、数据库连接等
+# 修改后需重启相关服务才能生效
+#
+# 配置结构概览：
+#   server       - 主 API 服务入口（FastAPI）
+#   mcp_servers  - MCP 工具服务（提供工具能力）
+#   a2a_servers  - A2A Agent 服务（智能体代理层）
+#   llm          - 大语言模型配置
+#   embedding    - 向量嵌入模型配置
+#   db           - 数据库配置（MySQL + Milvus）
+#   cache        - 缓存配置（Redis + Milvus 语义缓存）
+#   logging      - 日志配置
+#   weather      - 天气 API 配置
+#   tools        - 工具开关配置（可插拔架构）
 
-# 智途A2A 入口API
+# ==================== 主 API 服务入口 ====================
+# FastAPI 服务监听地址，提供 /api/chat 等接口给前端调用
 server:
-  host: "127.0.0.1"
-  port: 8888
+  host: "127.0.0.1"    # 监听地址（127.0.0.1 = 仅本机访问）
+  port: 8888            # 监听端口
 
-# MCP 服务
+# ==================== MCP 工具服务配置 ====================
+# MCP (Model Context Protocol) 服务提供工具能力给 A2A Agent 调用
+# 每个 MCP 服务对应一个业务领域的工具集合
+# 架构：MCP Server → 提供工具 → A2A Agent 调用
 mcp_servers:
+  # 天气工具服务：提供天气查询能力
   weather:
     host: "127.0.0.1"
-    port: 5001
-    name: "WeatherTools"
+    port: 5001          # 监听端口
+    name: "WeatherTools"  # 服务名称（用于日志识别）
+  # 票务工具服务：提供机票/火车票/演唱会票查询和预订能力
   ticket:
     host: "127.0.0.1"
     port: 5002
     name: "TicketTools"
+  # 行程工具服务：提供租车/旅游团/保险查询和预订能力
   trip:
     host: "127.0.0.1"
     port: 5003
     name: "TripTools"
+  # 外部工具服务：提供航班搜索/周边搜索/路径规划等能力
+  external:
+    host: "127.0.0.1"
+    port: 5004
+    name: "ExternalTools"
 
-# Agent Server
+# ==================== A2A Agent 服务配置 ====================
+# A2A (Agent-to-Agent) 服务是智能体代理层
+# 每个 A2A Agent 负责：
+#   1. 接收用户请求
+#   2. 调用 MCP 工具获取数据
+#   3. 用 LLM 整理数据，生成自然语言回复
+#
+# 关键参数：
+#   - host/port: 服务监听地址
+#   - name: Agent 名称（用于路由匹配）
+#   - prompt: 给子代理的系统提示词，指导如何整理和输出数据
+#     · {query} 占位符：用户原始查询
+#     · {raw_response} 占位符：MCP 工具返回的原始数据
 a2a_servers:
+  # 天气助手 Agent：负责天气查询相关
   weather:
     host: "127.0.0.1"
-    port: 6001
-    name: "WeatherQueryAssistant"
+    port: 6001          # 监听端口（与 MCP 服务对应，6xxx = A2A，5xxx = MCP）
+    name: "WeatherQueryAssistant"  # Agent 名称
+    # 系统提示词：指导 Agent 如何整理天气数据并输出
     prompt: |
       系统提示：您是一位专业的天气预报员，以生动、准确的风格总结天气信息。基于查询和结果：
       - 核心描述点：城市、日期、温度范围、天气描述、湿度、风向、降水等。
@@ -35,10 +77,12 @@ a2a_servers:
 
       查询：{query}
       结果：{raw_response}
+  # 票务助手 Agent：负责机票/火车票/演唱会票查询和预订
   ticket:
     host: "127.0.0.1"
     port: 6002
     name: "TicketAssistant"
+    # 系统提示词：指导 Agent 如何整理票务数据并输出
     prompt: |
       系统提示：您是一位专业的旅行顾问，以热情、精确的风格总结票务信息。基于查询和结果：
       - 核心描述点：
@@ -53,10 +97,12 @@ a2a_servers:
 
       查询：{query}
       结果：{raw_response}
+  # 行程助手 Agent：负责租车/旅游团/保险查询和预订
   trip:
     host: "127.0.0.1"
     port: 6003
     name: "TripAssistant"
+    # 系统提示词：指导 Agent 如何整理行程数据并输出
     prompt: |
       系统提示：您是一位专业的行程管家，以热情、清晰的风格总结行程信息。基于查询和结果：
       - 核心描述点：
@@ -72,64 +118,248 @@ a2a_servers:
 
       查询：{query}
       结果：{raw_response}
+  # 外部数据助手 Agent：负责航班搜索/周边搜索/路径规划等
+  external:
+    host: "127.0.0.1"
+    port: 6004
+    name: "ExternalDataAssistant"
+    # 系统提示词：指导 Agent 如何整理外部数据并输出
+    prompt: |
+      系统提示：您是一位专业的外部数据源助手，以准确、全面的风格总结查询结果。基于查询和结果：
+      - 核心描述点：
+        · 航班信息：航班号、航空公司、出发/到达城市、时间、价格、舒适度；
+        · 旅行攻略：目的地信息、旅游知识、出行建议；
+        · 周边搜索：POI名称、地址、距离、评分、营业时间；
+        · 路径规划：出发地、目的地、距离、预计时间、路线详情（支持自驾/公交/步行/骑行）。
+      - 如果结果为空或者意思为需要补充数据，则委婉提示"未找到数据，请确认或修改条件"
+      - 语气：专业助手，如"为您查询到以下航班信息..."。
+      - 保持中文，500字以内。
+      - 如果查询无关，返回"请提供相关查询。"
 
-# 大模型配置
+      查询：{query}
+      结果：{raw_response}
+
+# ==================== 大语言模型配置 ====================
+# 用于 Agent 推理、意图识别、数据整理等
 llm:
-  model_name: "qwen3.7-plus"
-  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
-  api_key_env: "AliApiKey"
-  temperature: 0.1
-# 向量模型配置
+  model_name: "qwen3.7-flash"  # 模型名称（阿里云通义千问）
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"  # API 地址（OpenAI 兼容格式）
+  api_key_env: "AliApiKey"      # API Key 从环境变量读取（安全考虑，不直接写在配置里）
+  temperature: 0.1              # 温度：越低越确定，0.1 = 几乎确定性输出
+
+# ==================== 向量嵌入模型配置 ====================
+# 用于将文本转换为向量，供 Milvus 进行语义检索
 embedding:
-  model_name: "text-embedding-v3"
-  url: "https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings"
-  api_key_env: "AliApiKey"
-  dimension: 1024
+  model_name: "qwen3.7-text-embedding"  # 嵌入模型名称
+  url: "https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings"  # 嵌入 API 地址
+  api_key_env: "AliApiKey"      # API Key 从环境变量读取
+  dimension: 1024               # 向量维度（必须与 Milvus collection 配置一致）
 
-# 数据库配置
+# ==================== 数据库配置 ====================
+# 项目使用两种数据库：
+#   - MySQL: 存储结构化数据（用户信息、订单、工具配置等）
+#   - Milvus: 向量数据库，存储嵌入向量，用于语义检索（RAG）
 db:
+  # MySQL 关系型数据库
   mysql:
-    host: "192.168.88.101"
-    port: 3306
-    user: "root"
-    password: "123456"
-    database: "voyage"
-    charset: "utf8mb4"
-  # 向量库配置
+    host: "192.168.88.101"    # 数据库服务器地址
+    port: 3306                # MySQL 默认端口
+    user: "root"              # 用户名
+    password: "123456"        # 密码（生产环境应使用环境变量）
+    database: "voyage"        # 数据库名称
+    charset: "utf8mb4"        # 字符集（支持 emoji 等 Unicode 字符）
+  # Milvus 向量数据库（用于 RAG 语义检索）
   milvus:
-    host: "192.168.88.101"
-    port: 19530
-    db_name: "voyage_rag"
-    collection: "travel_rag"
+    host: "192.168.88.101"    # Milvus 服务器地址
+    port: 19530               # Milvus 默认端口
+    db_name: "voyage_rag"     # 数据库名称
+    collection: "travel_rag"  # Collection 名称（存储旅游知识的向量集合）
 
-# 缓存配置
+# ==================== 缓存配置 ====================
+# 项目使用双层缓存架构：
+#   - Redis: 精确缓存，存储完全相同的查询结果
+#   - Milvus: 语义缓存，存储相似查询的结果（向量相似度匹配）
 cache:
+  # Redis 精确缓存
   redis:
-    host: "192.168.88.101"
-    port: 6379
-    db: 0
-    password: '123456'
-    key_prefix: "voyage"
-    ttl: 600
+    host: "192.168.88.101"    # Redis 服务器地址
+    port: 6379                # Redis 默认端口
+    db: 0                     # 使用的数据库编号（0-15）
+    password: '123456'        # 密码
+    key_prefix: "voyage"      # Key 前缀（避免与其他应用冲突）
+    ttl: 600                  # 缓存过期时间（秒），600 = 10分钟
+  # Milvus 语义缓存（基于向量相似度）
   milvus:
-    host: "192.168.88.101"
-    port: 19530
-    db_name: "voyage_rag"
-    cache_collection: "query_cache"
-    similarity_threshold: 0.92
-    ttl: 600
+    host: "192.168.88.101"    # Milvus 服务器地址
+    port: 19530               # Milvus 默认端口
+    db_name: "voyage_rag"     # 数据库名称
+    cache_collection: "query_cache"  # 缓存 Collection 名称
+    similarity_threshold: 0.92  # 相似度阈值：0.92 = 92% 相似才命中缓存
+    ttl: 600                  # 缓存过期时间（秒）
 
-# 日志配置
+# ==================== 日志配置 ====================
+# 日志输出到文件和控制台，方便调试和监控
 logging:
-  log_dir: "log"
-  log_file: "voyage"
-  file_level: "DEBUG"
-  console_level: "INFO"
+  log_dir: "log"              # 日志文件目录
+  log_file: "voyage"          # 日志文件名前缀（实际文件名会加日期后缀）
+  file_level: "DEBUG"         # 文件日志级别（DEBUG = 最详细，包含所有调试信息）
+  console_level: "INFO"       # 控制台日志级别（INFO = 只输出关键信息，避免刷屏）
 
-# 天气mcp工具配置
+# ==================== 天气 API 配置 ====================
+# 和风天气 API，用于获取实时天气和预报
 weather:
-  source: "qweather.com和风天气api"
-  api_key_env: "QwApiKey"
-  api_host: "mx49vkdvd9.re.qweatherapi.com"
-  timezone: "Asia/Shanghai"
+  source: "qweather.com和风天气api"  # 数据源说明
+  api_key_env: "QwApiKey"            # API Key 从环境变量读取
+  api_host: "mx49vkdvd9.re.qweatherapi.com"  # API 主机地址
+  timezone: "Asia/Shanghai"          # 时区设置
+
+# ==================== 工具配置（可插拔架构）====================
+# 按业务领域分类，每个工具可以独立启用/禁用
+# 新增工具只需在此添加一段配置，设置 enabled 开关和 api_key_env（如需）
+#
+# 业务领域说明：
+#   - transport: 出行交通（机票、火车票、租车等）
+#   - accommodation: 住宿（酒店查询/预订）
+#   - info_service: 信息服务（天气、搜索等）
+#   - local_life: 本地生活（餐厅、景点、加油站等）
+tools:
+  # ==================== 出行交通类 ====================
+  # 火车票查询（模拟数据）
+  query_train:
+    enabled: true           # 是否启用
+    domain: "transport"     # 业务领域
+  # 演唱会票查询（模拟数据）
+  query_concert:
+    enabled: true
+    domain: "transport"
+  # 机票预订（模拟数据）
+  order_flight:
+    enabled: true
+    domain: "transport"
+  # 火车票预订（模拟数据）
+  order_train:
+    enabled: true
+    domain: "transport"
+  # 演唱会票预订（模拟数据）
+  order_concert:
+    enabled: true
+    domain: "transport"
+  # 飞常准航班搜索（真实 API）
+  variflight_search:
+    enabled: true
+    domain: "transport"
+    api_key_env: "VariFlightApiKey"  # API Key 从环境变量读取
+  # 飞常准航班状态查询
+  variflight_status:
+    enabled: true
+    domain: "transport"
+    api_key_env: "VariFlightApiKey"
+  # 飞常准航班路线查询
+  variflight_route:
+    enabled: true
+    domain: "transport"
+    api_key_env: "VariFlightApiKey"
+  # 飞常准机场信息查询
+  variflight_airport:
+    enabled: true
+    domain: "transport"
+    api_key_env: "VariFlightApiKey"
+  # 飞常准机票价格查询
+  variflight_price:
+    enabled: true
+    domain: "transport"
+    api_key_env: "VariFlightApiKey"
+
+  # ==================== 住宿类 ====================
+  # 酒店查询（模拟数据）
+  query_hotel:
+    enabled: true
+    domain: "accommodation"
+  # 酒店预订（模拟数据）
+  order_hotel:
+    enabled: true
+    domain: "accommodation"
+
+  # ==================== 行程管家类 ====================
+  # 租车查询（模拟数据）
+  query_car_rental:
+    enabled: true
+    domain: "transport"
+  # 旅游团查询（模拟数据）
+  query_tour_group:
+    enabled: true
+    domain: "local_life"
+  # 保险查询（模拟数据）
+  query_insurance:
+    enabled: true
+    domain: "info_service"
+  # 租车预订（模拟数据）
+  order_car_rental:
+    enabled: true
+    domain: "transport"
+  # 旅游团预订（模拟数据）
+  order_tour_group:
+    enabled: true
+    domain: "local_life"
+  # 保险预订（模拟数据）
+  order_insurance:
+    enabled: true
+    domain: "info_service"
+
+  # ==================== 信息服务类 ====================
+  # 天气预报查询（调用和风天气 API）
+  query_weather:
+    enabled: true
+    domain: "info_service"
+  # 实时天气查询（调用和风天气 API）
+  query_weather_now:
+    enabled: true
+    domain: "info_service"
+  # 博查搜索（真实 API，用于网络搜索）
+  bocha_search:
+    enabled: true
+    domain: "info_service"
+    api_key_env: "BochaApiKey"  # API Key 从环境变量读取
+
+  # ==================== 本地生活类（高德地图 API）====================
+  # 周边搜索（餐厅、景点、加油站等）
+  amap_nearby_search:
+    enabled: true
+    domain: "local_life"
+    api_key_env: "AmapApiKey"  # 高德地图 API Key
+  # 餐厅搜索
+  amap_restaurant:
+    enabled: true
+    domain: "local_life"
+    api_key_env: "AmapApiKey"
+  # 景点搜索
+  amap_attraction:
+    enabled: true
+    domain: "local_life"
+    api_key_env: "AmapApiKey"
+  # 酒店搜索
+  amap_hotel:
+    enabled: true
+    domain: "local_life"
+    api_key_env: "AmapApiKey"
+  # 加油站搜索
+  amap_gas_station:
+    enabled: true
+    domain: "local_life"
+    api_key_env: "AmapApiKey"
+  # 医院搜索
+  amap_hospital:
+    enabled: true
+    domain: "local_life"
+    api_key_env: "AmapApiKey"
+  # 停车场搜索
+  amap_parking:
+    enabled: true
+    domain: "local_life"
+    api_key_env: "AmapApiKey"
+  # 公交/地铁路线规划
+  amap_transit:
+    enabled: true
+    domain: "local_life"
+    api_key_env: "AmapApiKey"
 

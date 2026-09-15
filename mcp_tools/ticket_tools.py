@@ -1,5 +1,5 @@
 """票务工具函数 —— 纯业务逻辑，无MCP依赖
-包含：火车票/机票/演唱会票的查询与预定
+包含：火车票/演唱会票的查询与预定
 """
 
 import json
@@ -53,50 +53,6 @@ def query_train(
         )
     except Exception as e:
         logger.error("火车票查询异常: %s", e)
-        return json.dumps(
-            {"status": "error", "message": str(e)},
-            ensure_ascii=False
-        )
-
-
-def query_flight(
-        departure_city: str,
-        arrival_city: str,
-        date: str,
-        cabin_type: str = None) -> str:
-    """航班机票查询接口"""
-    logger.info("机票查询: %s→%s, date=%s, cabin=%s",
-                departure_city, arrival_city, date, cabin_type)
-    try:
-        sql = """
-        SELECT id, departure_city, arrival_city, 
-        departure_time, arrival_time, flight_number, 
-        cabin_type, price, remaining_seats
-        FROM flight_tickets
-        WHERE departure_city = %s 
-        AND arrival_city = %s 
-        AND DATE(departure_time) = %s
-        """
-        params = [departure_city, arrival_city, date]
-        if cabin_type:
-            sql += " AND cabin_type = %s"
-            params.append(cabin_type)
-        rows = _db.fetch_all(sql, params)
-        if rows:
-            return json.dumps(
-                {"status": "success", "data": rows},
-                cls=DateDecimalToString,
-                ensure_ascii=False
-            )
-        return json.dumps(
-            {
-                "status": "no_data",
-                "message": "未找到机票数据，请确认查询条件。"
-            },
-            ensure_ascii=False
-        )
-    except Exception as e:
-        logger.error("机票查询异常: %s", e)
         return json.dumps(
             {"status": "error", "message": str(e)},
             ensure_ascii=False

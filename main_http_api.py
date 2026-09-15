@@ -25,10 +25,60 @@ from utils import CONFIG
 from utils import logger
 from main import ChatService
 from core.cache_manager import CacheManager
+from core.auth import AUTH_MANAGER
+from core.tool_init import init_tools
+from core.tool_registry import TOOL_REGISTRY
 # 启动时即创建全局缓存实例（Redis + Milvus 双层缓存）
 _cache = CacheManager()
 
 app = FastAPI(title="SmartVoyage API", description="基于A2A的旅行智能助手")
+
+# ===================== Token 认证中间件 =====================
+# 白名单：这些接口不需要 Token 认证
+_AUTH_WHITELIST = {"/", "/health", "/api/login", "/api/register", "/docs", "/openapi.json", "/redoc"}
+
+
+@app.middleware("http")
+async def auth_middleware(request, call_next):
+    """Token 认证中间件
+    
+    迭代改进新增：借鉴新版 V8.2-beta 的认证机制
+    - 白名单接口（/、/health、/api/login）不需要认证
+    - 其余接口需要 Authorization header 携带有效 Token
+    """
+    path = request.url.path
+    
+    # 白名单放行
+    if path in _AUTH_WHITELIST:
+        return await call_next(request)
+    
+    # 从 header 提取 Token
+    token = request.headers.get("Authorization", "")
+    if token.startswith("Bearer "):
+        token = token[7:]  # 去掉 "Bearer " 前缀
+    
+    # 校验 Token
+    is_valid, user_id = AUTH_MANAGER.verify_token(token)
+    if not is_valid:
+        from fastapi.responses import JSONResponse
+        return JSONResponse(
+            status_code=401,
+            content={"status": "error", "message": "未授权，请先登录获取 Token"}
+        )
+    
+    # Token 有效，将 user_id 注入 request state（后续接口可用）
+    request.state.auth_user_id = user_id
+    return await call_next(request)
+
+
+class LoginRequest(BaseModel):
+    user_id: str
+    password: str
+
+class RegisterRequest(BaseModel):
+    user_id: str
+    password: str
+    nickname: str = ""
 
 class ChatRequest(BaseModel):
     user_id: str
@@ -46,6 +96,38 @@ os.makedirs("./static", exist_ok=True)
 async def index():
     """返回前端页面"""
     return FileResponse("static/index.html")
+
+
+# ===================== Token 认证接口 =====================
+@app.post("/api/login")
+async def login(request: LoginRequest):
+    """登录接口 —— 获取 Token"""
+    token = AUTH_MANAGER.login(request.user_id, request.password)
+    if token:
+        return {"status": "success", "token": token, "user_id": request.user_id}
+    return {"status": "error", "message": "登录失败，请检查用户名和密码"}
+
+
+@app.post("/api/register")
+async def register(request: RegisterRequest):
+    """注册接口 —— 创建新用户"""
+    ok, msg = AUTH_MANAGER.register(request.user_id, request.password, request.nickname)
+    if ok:
+        return {"status": "success", "message": msg}
+    return {"status": "error", "message": msg}
+
+
+@app.post("/api/logout")
+async def logout(request: ChatRequest):
+    """注销接口 —— 销毁 Token
+    
+    注意：前端需要在 logout 时把当前 Token 传过来
+    """
+    token = request.headers.get("Authorization", "")
+    if token.startswith("Bearer "):
+        token = token[7:]
+    AUTH_MANAGER.logout(token)
+    return {"status": "success", "message": "已注销"}
 
 
 @app.post("/api/chat")
@@ -235,6 +317,35 @@ async def chat_result(request: ChatRequest):
 @app.get("/health")
 async def health():
     return {"status": "healthy"}
+
+
+@app.get("/api/tools")
+async def get_tools(domain: str = None):
+    """查看所有已注册的工具（可按业务域过滤）
+    
+    迭代改进新增：可插拔架构的工具发现接口
+    """
+    tools = TOOL_REGISTRY.discover(domain)
+    return {
+        "status": "success",
+        "total": len(tools),
+        "tools": [
+            {
+                "name": t.name,
+                "description": t.description,
+                "domain": t.domain,
+                "enabled": t.enabled,
+            }
+            for t in tools
+        ],
+    }
+
+
+@app.on_event("startup")
+async def startup_event():
+    """启动时初始化工具注册中心"""
+    init_tools()
+    logger.info(f"工具注册中心初始化完成: {TOOL_REGISTRY}")
 
 
 if __name__ == "__main__":

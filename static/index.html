@@ -14,7 +14,82 @@
             display: flex;
             flex-direction: column;
         }
-        /* Header */
+
+        /* ========== Login Overlay ========== */
+        .login-overlay {
+            position: fixed; inset: 0; z-index: 1000;
+            background: #1a1a2e;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .login-overlay.hidden { display: none; }
+        .login-card {
+            background: #16213e;
+            border: 1px solid #0f3460;
+            border-radius: 16px;
+            padding: 40px 36px 32px;
+            width: 380px;
+            box-shadow: 0 8px 32px rgba(0,0,0,.4);
+        }
+        .login-card h2 {
+            text-align: center;
+            color: #e94560;
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+        .login-card .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+        .login-card label {
+            display: block;
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 6px;
+        }
+        .login-card input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid #0f3460;
+            background: #1a1a2e;
+            color: #e0e0e0;
+            font-size: 14px;
+            outline: none;
+            margin-bottom: 16px;
+        }
+        .login-card input:focus { border-color: #e94560; }
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: #e94560;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 4px;
+        }
+        .login-btn:hover { background: #c73550; }
+        .login-btn:disabled { background: #555; cursor: not-allowed; }
+        .login-error {
+            color: #e94560;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 12px;
+            min-height: 20px;
+        }
+        .login-hint {
+            color: #666;
+            font-size: 11px;
+            text-align: center;
+            margin-top: 16px;
+            line-height: 1.6;
+        }
+
+        /* ========== Header ========== */
         .header {
             background: #16213e;
             padding: 16px 24px;
@@ -24,7 +99,21 @@
             gap: 12px;
         }
         .header h1 { font-size: 20px; color: #e94560; }
-        .header p { font-size: 13px; color: #888; }
+        .header p { font-size: 13px; color: #888; flex: 1; }
+        .header .user-info {
+            font-size: 12px; color: #888;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .logout-btn {
+            padding: 4px 12px;
+            border-radius: 6px;
+            border: 1px solid #0f3460;
+            background: transparent;
+            color: #aaa;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .logout-btn:hover { border-color: #e94560; color: #e94560; }
 
         /* Layout */
         .main {
@@ -201,12 +290,36 @@
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1>SmartVoyage智途v7.9</h1>
-        <p>基于A2A的旅行智能助手</p>
+    <!-- ========== Login Overlay ========== -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-card">
+            <h2>SmartVoyage 智途</h2>
+            <p class="subtitle">基于A2A的旅行智能助手</p>
+            <label for="loginUserId">用户名</label>
+            <input type="text" id="loginUserId" placeholder="输入用户名" autocomplete="username">
+            <label for="loginNickname" id="nicknameLabel" style="display:none;">昵称</label>
+            <input type="text" id="loginNickname" placeholder="输入昵称（可选）" style="display:none;">
+            <label for="loginPassword">密码</label>
+            <input type="password" id="loginPassword" placeholder="输入密码" autocomplete="current-password">
+            <button class="login-btn" id="loginBtn" onclick="doLogin()">登 录</button>
+            <div class="login-error" id="loginError"></div>
+            <div class="login-hint">
+                <a href="#" id="toggleAuthMode" onclick="toggleMode(event)" style="color:#e94560;text-decoration:none;">没有账号？去注册</a>
+            </div>
+        </div>
     </div>
 
-    <div class="main">
+    <!-- ========== Main App (hidden until login) ========== -->
+    <div class="header" id="appHeader" style="display:none;">
+        <h1>SmartVoyage智途v7.9</h1>
+        <p>基于A2A的旅行智能助手</p>
+        <div class="user-info">
+            <span id="headerUserId"></span>
+            <button class="logout-btn" onclick="doLogout()">退出</button>
+        </div>
+    </div>
+
+    <div class="main" id="appMain" style="display:none;">
         <!-- Chat Area -->
         <div class="chat-area">
             <div class="chat-messages" id="chatMessages">
@@ -232,18 +345,214 @@
         </div>
     </div>
 
-    <div class="footer">Powered by 黑马程序员 | SmartVoyage智途 v7.9</div>
+    <div class="footer" id="appFooter" style="display:none;">Powered by 黑马程序员 | SmartVoyage智途 v7.9</div>
 
     <script>
-        // ── 多用户隔离：生成持久化 user_id ──
-        const USER_ID = localStorage.getItem('voyage_user_id') ||
-            (() => { const arr = new Uint8Array(4); crypto.getRandomValues(arr); const id = 'u-' + Array.from(arr, b => b.toString(16).padStart(2, '0')).join(''); localStorage.setItem('voyage_user_id', id); return id; })();
+        // ── Token 管理 ──
+        function getToken() { return localStorage.getItem('voyage_token'); }
+        function setToken(t) { localStorage.setItem('voyage_token', t); }
+        function clearToken() { localStorage.removeItem('voyage_token'); }
 
+        // ── 多用户隔离：生成持久化 user_id ──
+        function getOrCreateUserId() {
+            let id = localStorage.getItem('voyage_user_id');
+            if (!id) {
+                const arr = new Uint8Array(4);
+                crypto.getRandomValues(arr);
+                id = 'u-' + Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+                localStorage.setItem('voyage_user_id', id);
+            }
+            return id;
+        }
+        let USER_ID = getOrCreateUserId();
+
+        // ── 带认证的 fetch 封装 ──
+        async function authFetch(url, options = {}) {
+            const token = getToken();
+            if (!options.headers) options.headers = {};
+            if (token) options.headers['Authorization'] = 'Bearer ' + token;
+            if (options.body && !options.headers['Content-Type']) {
+                options.headers['Content-Type'] = 'application/json';
+            }
+            const resp = await fetch(url, options);
+            // Token 过期 → 自动跳回登录
+            if (resp.status === 401) {
+                clearToken();
+                showLogin('登录已过期，请重新登录');
+                throw new Error('Unauthorized');
+            }
+            return resp;
+        }
+
+        // ── 登录 / 登出 ──
+        function showLogin(errorMsg) {
+            document.getElementById('loginOverlay').classList.remove('hidden');
+            document.getElementById('appHeader').style.display = 'none';
+            document.getElementById('appMain').style.display = 'none';
+            document.getElementById('appFooter').style.display = 'none';
+            if (errorMsg) document.getElementById('loginError').textContent = errorMsg;
+        }
+
+        function showApp() {
+            document.getElementById('loginOverlay').classList.add('hidden');
+            document.getElementById('appHeader').style.display = '';
+            document.getElementById('appMain').style.display = '';
+            document.getElementById('appFooter').style.display = '';
+            document.getElementById('headerUserId').textContent = USER_ID;
+        }
+
+        async function doLogin() {
+            const userIdInput = document.getElementById('loginUserId').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const errEl = document.getElementById('loginError');
+            const btn = document.getElementById('loginBtn');
+
+            if (!userIdInput || !password) {
+                errEl.textContent = '请输入用户名和密码';
+                return;
+            }
+
+            btn.disabled = true;
+            errEl.textContent = '';
+            errEl.style.color = '#e94560';
+
+            try {
+                const resp = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user_id: userIdInput, password })
+                });
+                const data = await resp.json();
+                if (data.status === 'success') {
+                    setToken(data.token);
+                    // 登录成功后把 user_id 固定下来（和 token 绑定）
+                    USER_ID = data.user_id;
+                    localStorage.setItem('voyage_user_id', USER_ID);
+                    showApp();
+                    // 加载数据
+                    loadAgents();
+                    loadMemory();
+                } else {
+                    errEl.textContent = data.message || '登录失败';
+                }
+            } catch (e) {
+                errEl.textContent = '网络错误，请检查后端是否启动';
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        // ── 登录/注册模式切换 ──
+        let isRegisterMode = false;
+
+        function toggleMode(e) {
+            e.preventDefault();
+            isRegisterMode = !isRegisterMode;
+            const nicknameLabel = document.getElementById('nicknameLabel');
+            const nicknameInput = document.getElementById('loginNickname');
+            const btn = document.getElementById('loginBtn');
+            const toggle = document.getElementById('toggleAuthMode');
+            const errEl = document.getElementById('loginError');
+            errEl.textContent = '';
+
+            if (isRegisterMode) {
+                nicknameLabel.style.display = '';
+                nicknameInput.style.display = '';
+                btn.textContent = '注 册';
+                btn.onclick = doRegister;
+                toggle.textContent = '已有账号？去登录';
+            } else {
+                nicknameLabel.style.display = 'none';
+                nicknameInput.style.display = 'none';
+                btn.textContent = '登 录';
+                btn.onclick = doLogin;
+                toggle.textContent = '没有账号？去注册';
+            }
+        }
+
+        async function doRegister() {
+            const userIdInput = document.getElementById('loginUserId').value.trim();
+            const nickname = document.getElementById('loginNickname').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const errEl = document.getElementById('loginError');
+            const btn = document.getElementById('loginBtn');
+
+            if (!userIdInput || !password) {
+                errEl.textContent = '请输入用户名和密码';
+                return;
+            }
+
+            btn.disabled = true;
+            errEl.textContent = '';
+
+            try {
+                const resp = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user_id: userIdInput, password, nickname })
+                });
+                const data = await resp.json();
+                if (data.status === 'success') {
+                    errEl.style.color = '#4caf50';
+                    errEl.textContent = '注册成功，请登录';
+                    // 切回登录模式
+                    toggleMode(new Event('click'));
+                } else {
+                    errEl.style.color = '#e94560';
+                    errEl.textContent = data.message || '注册失败';
+                }
+            } catch (e) {
+                errEl.style.color = '#e94560';
+                errEl.textContent = '网络错误，请检查后端是否启动';
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function doLogout() {
+            try {
+                await authFetch('/api/logout', { method: 'POST' });
+            } catch (e) { /* ignore */ }
+            clearToken();
+            showLogin();
+            // 清空登录表单
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('loginError').textContent = '';
+        }
+
+        // ── 页面初始化 ──
+        (function init() {
+            const token = getToken();
+            if (token) {
+                // 有 token，直接显示主界面
+                showApp();
+                loadAgents();
+                loadMemory();
+            } else {
+                // 无 token，显示登录界面
+                // 预填上次登录的用户名
+                const savedId = localStorage.getItem('voyage_user_id');
+                if (savedId) document.getElementById('loginUserId').value = savedId;
+                showLogin();
+            }
+        })();
+
+        // ── 登录表单回车提交 ──
+        document.getElementById('loginPassword').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); doLogin(); }
+        });
+        document.getElementById('loginUserId').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                document.getElementById('loginPassword').focus();
+            }
+        });
+
+        // ── 以下为原有聊天逻辑（fetch 全部替换为 authFetch） ──
         const chatMessages = document.getElementById('chatMessages');
         const chatInput = document.getElementById('chatInput');
         const sendBtn = document.getElementById('sendBtn');
 
-        // Enter key to send
         chatInput.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
@@ -297,9 +606,8 @@
 
             let fullText = '';
             try {
-                const response = await fetch('/api/chat/stream', {
+                const response = await authFetch('/api/chat/stream', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ user_id: USER_ID, message: text })
                 });
 
@@ -335,7 +643,6 @@
                     }
                 }
 
-                // Remove cursor when done
                 bubble.innerHTML = escapeHtml(fullText);
                 if (!fullText) {
                     bubble.innerHTML = '<span style="color:#888;">（未收到回复）</span>';
@@ -343,7 +650,9 @@
 
             } catch (err) {
                 hideTyping();
-                addMessage('assistant', '请求失败，请检查网络连接。');
+                if (err.message !== 'Unauthorized') {
+                    addMessage('assistant', '请求失败，请检查网络连接。');
+                }
             } finally {
                 sendBtn.disabled = false;
                 chatInput.focus();
@@ -354,7 +663,7 @@
 
         async function loadAgents() {
             try {
-                const response = await fetch('/api/agents');
+                const response = await authFetch('/api/agents');
                 const data = await response.json();
                 const container = document.getElementById('agentCards');
                 container.innerHTML = data.data.map(agent => `
@@ -372,7 +681,7 @@
 
         async function loadMemory() {
             try {
-                const response = await fetch('/api/memory?user_id=' + encodeURIComponent(USER_ID));
+                const response = await authFetch('/api/memory?user_id=' + encodeURIComponent(USER_ID));
                 const data = await response.json();
                 const m = data.data;
                 const container = document.getElementById('memoryPanel');
@@ -426,7 +735,7 @@
         async function clearMemory() {
             if (!confirm('确定要清空所有记忆吗？')) return;
             try {
-                await fetch('/api/memory/clear?user_id=' + encodeURIComponent(USER_ID), { method: 'POST' });
+                await authFetch('/api/memory/clear?user_id=' + encodeURIComponent(USER_ID), { method: 'POST' });
                 chatMessages.innerHTML = '<div class="loading">记忆已清空，欢迎体验智能对话！</div>';
                 loadMemory();
             } catch (err) {
@@ -465,21 +774,15 @@
                 if (k && v) profile[k] = v;
             }
             try {
-                await fetch('/api/memory/profile', {
+                await authFetch('/api/memory/profile', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ user_id: USER_ID, profile })
                 });
-                // 刷新侧边栏显示
                 loadMemory();
             } catch (err) {
                 console.error('Failed to save profile:', err);
             }
         }
-
-        // Initial load
-        loadAgents();
-        loadMemory();
     </script>
 </body>
 </html>

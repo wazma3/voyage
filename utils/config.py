@@ -71,6 +71,9 @@ class Config:
         self.MCP_TRIP_HOST = _raw["mcp_servers"]["trip"]["host"]
         self.MCP_TRIP_PORT = int(_raw["mcp_servers"]["trip"]["port"])
         self.MCP_TRIP_NAME = _raw["mcp_servers"]["trip"]["name"]
+        self.MCP_EXTERNAL_HOST = _raw["mcp_servers"]["external"]["host"]
+        self.MCP_EXTERNAL_PORT = int(_raw["mcp_servers"]["external"]["port"])
+        self.MCP_EXTERNAL_NAME = _raw["mcp_servers"]["external"]["name"]
 
         # ==================== A2A Servers ====================
         self.A2A_WEATHER_HOST = _raw["a2a_servers"]["weather"]["host"]
@@ -82,6 +85,9 @@ class Config:
         self.A2A_TRIP_HOST = _raw["a2a_servers"]["trip"]["host"]
         self.A2A_TRIP_PORT = int(_raw["a2a_servers"]["trip"]["port"])
         self.A2A_TRIP_NAME = _raw["a2a_servers"]["trip"]["name"]
+        self.A2A_EXTERNAL_HOST = _raw["a2a_servers"]["external"]["host"]
+        self.A2A_EXTERNAL_PORT = int(_raw["a2a_servers"]["external"]["port"])
+        self.A2A_EXTERNAL_NAME = _raw["a2a_servers"]["external"]["name"]
 
         # ==================== 和风天气数据采集工具 ====================
         self.QW_API_KEY = os.environ.get(_raw["weather"]["api_key_env"], "")
@@ -172,11 +178,13 @@ class DockerConfig(Config):
         self._override_url_attrs("DOCKER_MCP_WEATHER_URL", "MCP_WEATHER")
         self._override_url_attrs("DOCKER_MCP_TICKET_URL", "MCP_TICKET")
         self._override_url_attrs("DOCKER_MCP_TRIP_URL", "MCP_TRIP")
+        self._override_url_attrs("DOCKER_MCP_EXTERNAL_URL", "MCP_EXTERNAL")
 
         # --- A2A Servers（完整 URL，自动解析 host + port） ---
         self._override_url_attrs("DOCKER_A2A_WEATHER_URL", "A2A_WEATHER")
         self._override_url_attrs("DOCKER_A2A_TICKET_URL", "A2A_TICKET")
         self._override_url_attrs("DOCKER_A2A_TRIP_URL", "A2A_TRIP")
+        self._override_url_attrs("DOCKER_A2A_EXTERNAL_URL", "A2A_EXTERNAL")
 
         # --- API Keys ---
         ali_key = os.environ.get("DOCKER_ALI_API_KEY")

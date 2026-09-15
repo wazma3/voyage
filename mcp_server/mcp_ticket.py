@@ -8,7 +8,6 @@ from utils import CONFIG
 from utils import logger
 from mcp_tools.ticket_tools import (
     query_train,
-    query_flight,
     query_concert,
     order_train,
     order_flight,
@@ -18,7 +17,7 @@ from mcp_tools.ticket_tools import (
 # ==================== FastMCP 实例化 ====================
 ticket_mcp = FastMCP(
     name=CONFIG.MCP_TICKET_NAME,
-    instructions="票务工具，支持火车票、机票、演唱会票的查询与预定",
+    instructions="票务工具，支持火车票、演唱会票的查询与预定",
 )
 
 # ==================== 工具注册 ====================
@@ -40,16 +39,6 @@ ticket_mcp.tool(
         ...
 ⬆️二者一致，都是装饰器效果！
 '''
-
-ticket_mcp.tool(
-    name="query_flight",
-    description="查询机票，参数："
-                "departure_city(出发城市), "
-                "arrival_city(到达城市), "
-                "date(日期YYYY-MM-DD), "
-                "cabin_type(舱位类型，可选)",
-    run_in_thread=True  # 开启线程池
-)(query_flight)
 
 ticket_mcp.tool(
     name="query_concert",

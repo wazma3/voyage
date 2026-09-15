@@ -33,8 +33,14 @@ from collections import OrderedDict # 有序（插入）字典
 
 from langchain_openai import ChatOpenAI # llm
 from langchain_core.prompts import ChatPromptTemplate # 提示词模板
-from python_a2a import (AgentNetwork, A2AClient, TextContent,
-                        Message, MessageRole, Task) # A2A 协议
+# A2A 协议（a2a-sdk 客户端 + 类型）
+from a2a.client import ClientFactory, ClientConfig
+from a2a.types import (
+    AgentCard, AgentInterface, AgentCapabilities,
+    SendMessageRequest,
+    Message as A2AMessage, Part, Role, TaskState,
+)
+import httpx  # 用于获取远程 Agent 名片
 # 项目内部模块
 from utils import CONFIG
 from utils import logger
@@ -81,7 +87,9 @@ class VoyageChatCore:
         """
         self.user_id = user_id
         self.llm = llm
-        self._network = AgentNetwork(name="Voyage智途agent网络")
+        # 子Agent注册表：{name: {"url": str, "client": BaseClient, "card": AgentCard|None}}
+        # 替代旧版 python-a2a 的 AgentNetwork
+        self._agent_registry = {}
 
         # 拼接 config.yaml 绝对路径
         project_root = os.path.dirname(
@@ -105,7 +113,7 @@ class VoyageChatCore:
         # 生成所有子Agent、工具及描述文本，用于提示词
         self._available_tools_text = self._get_available_tools()
 
-        logger.info(f'agent_network：skill→agent 映射：'
+        logger.info(f'agent_registry：skill→agent 映射：'
                     f'{self.intent_agentname_dict}')
 
         # ========== 记忆模块 ==========
@@ -117,27 +125,45 @@ class VoyageChatCore:
     # === agent network 动态添加 agent server ===✅
     def _add_a2aserver(self, cfg):
         """
-        作用: 从config.yaml读取子Agent配置，逐一注册到AgentNetwork
+        作用: 从config.yaml读取子Agent配置，用 a2a-sdk ClientFactory 创建客户端
         入参: cfg(dict) - yaml.safe_load(config.yaml) 的解析结果
-        出参: 无（直接修改 self._network）
-        步骤: 1) 构建host/port映射表（优先CONFIG，Docker环境变量覆盖） 2) 遍历a2a_servers逐一add
-        边界: A2AClient timeout=120秒（覆盖默认30秒，给足LLM+MCP执行时间）
+        出参: 无（直接修改 self._agent_registry）
+        步骤: 1) 构建host/port映射表 2) 遍历a2a_servers逐一创建Client
+        边界: 同步创建Client（无需网络请求），名片异步获取时再填充
         """
-        # 遍历获取，逐一添加
         # URL 从 CONFIG 对象读取（DockerConfig 环境变量覆盖后指向正确的容器地址）
-        # name 仍从 cfg 读取（Agent 名称不受部署环境影响）
         _svc_config_map = {
-            "weather": (CONFIG.A2A_WEATHER_HOST, CONFIG.A2A_WEATHER_PORT),
-            "ticket":  (CONFIG.A2A_TICKET_HOST,  CONFIG.A2A_TICKET_PORT),
-            "trip":    (CONFIG.A2A_TRIP_HOST,    CONFIG.A2A_TRIP_PORT),
+            "weather":  (CONFIG.A2A_WEATHER_HOST,  CONFIG.A2A_WEATHER_PORT),
+            "ticket":   (CONFIG.A2A_TICKET_HOST,   CONFIG.A2A_TICKET_PORT),
+            "trip":     (CONFIG.A2A_TRIP_HOST,     CONFIG.A2A_TRIP_PORT),
+            "external": (CONFIG.A2A_EXTERNAL_HOST, CONFIG.A2A_EXTERNAL_PORT),
         }
+        # 同步创建 ClientFactory（全局复用）
+        # 自定义 httpx 客户端：默认 timeout 太短，多日天气等大数据量查询会超时
+        _httpx_client = httpx.AsyncClient(timeout=httpx.Timeout(180.0))
+        factory = ClientFactory(ClientConfig(streaming=False, httpx_client=_httpx_client))
         for key, svc in cfg["a2a_servers"].items():
             host, port = _svc_config_map.get(key, (svc["host"], svc["port"]))
             a2a_url = f"http://{host}:{port}"
-            self._network.add(
-                svc["name"],
-                A2AClient(a2a_url, timeout=120)
-            )  # timeout=120秒，覆盖默认30秒，给足LLM+MCP执行时间
+            # 用最小名片同步创建客户端（不发起网络请求）
+            card = AgentCard(
+                supported_interfaces=[
+                    AgentInterface(protocol_binding="JSONRPC", url=a2a_url)
+                ],
+                capabilities=AgentCapabilities(),
+                default_input_modes=[],
+                default_output_modes=[],
+                description="",
+                skills=[],
+                version="",
+                name=svc["name"],
+            )
+            client = factory.create(card)
+            self._agent_registry[svc["name"]] = {
+                "url": a2a_url,
+                "client": client,
+                "card": None,  # 名片延迟获取（需异步HTTP）
+            }
 
     # === 动态获取 子agent的 提示词 ===✅
     def _get_a2aprompt(self, cfg):
@@ -153,47 +179,79 @@ class VoyageChatCore:
             a2a_prompt[svc["name"]] = svc.get("prompt", None)
         return a2a_prompt
 
+    async def _ensure_agent_card(self, agent_name: str) -> AgentCard:
+        """确保指定Agent的名片已获取并缓存
+
+        首次调用时通过HTTP从远程Agent获取名片（/.well-known/agent-card.json），
+        后续调用直接返回缓存。失败时返回本地构造的空名片。
+        """
+        entry = self._agent_registry.get(agent_name)
+        if not entry:
+            raise ValueError(f"未知Agent: {agent_name}")
+        # 已缓存则直接返回
+        if entry["card"] is not None:
+            return entry["card"]
+        # 通过HTTP获取远程名片
+        url = entry["url"]
+        try:
+            async with httpx.AsyncClient(timeout=10) as http:
+                resp = await http.get(f"{url}/.well-known/agent-card.json")
+                resp.raise_for_status()
+            from google.protobuf.json_format import Parse
+            card = Parse(resp.text, AgentCard())
+            entry["card"] = card
+            logger.info(f"获取Agent名片成功: {agent_name}")
+            return card
+        except Exception as e:
+            logger.warning(f"获取Agent名片失败({agent_name}): {e}，使用空名片")
+            # 构造空名片兜底
+            card = AgentCard(
+                name=agent_name,
+                description="",
+                skills=[],
+                capabilities=AgentCapabilities(),
+                default_input_modes=[],
+                default_output_modes=[],
+                version="",
+            )
+            entry["card"] = card
+            return card
+
+    def _run_async(self, coro):
+        """在同步上下文中运行异步协程
+
+        处理三种场景：
+        1. 已有事件循环运行中 → 创建新线程+新循环执行
+        2. 无事件循环 → asyncio.run()
+        """
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:
+            loop = None
+        if loop and loop.is_running():
+            # 已在异步事件循环中（如 uvicorn 处理请求时）
+            # 不能在同一线程再次 run_until_complete，开新线程
+            import concurrent.futures
+            with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+                future = pool.submit(asyncio.run, coro)
+                return future.result(timeout=30)
+        else:
+            return asyncio.run(coro)
+
     # === 获取 意图↔️agent映射字典，意图识别提示词注入文本 ====✅
     def _load_intent_info(self):
         """
-        ┌─ 作用 ─────────────────────────────────────────────┐
-        │ 从AgentNetwork收集所有子Agent的技能名片，构建       │
-        │ 意图路由映射 + 意图识别提示词注入文本                │
-        └────────────────────────────────────────────────────┘
-
-        ┌─ 入参 ─────────────────────────────────────────────┐
-        │ 无（使用 self._network）                            │
-        └────────────────────────────────────────────────────┘
-
-        ┌─ 出参 ─────────────────────────────────────────────┐
-        │ tuple: (                                            │
-        │   intent_agentname_dict: {skill_name: agent_name},  │
-        │     用于路由分发：意图标识 -> 归属Agent名称          │
-        │     特殊值 "__local__" 表示本地LLM处理（如attraction）│
-        │   _intent_info_text: str,                           │
-        │     格式化后的意图描述文本，注入到意图识别Prompt      │
-        │ )                                                   │
-        └────────────────────────────────────────────────────┘
-
-        ┌─ 逻辑步骤 ─────────────────────────────────────────┐
-        │ 1) 遍历AgentNetwork所有agent，提取skill.name/desc   │
-        │ 2) 构建 skill→agent 映射 + skill→desc 映射          │
-        │ 3) 手动加入 "attraction" → "__local__"（本地LLM）   │
-        │ 4) 拼接 "- skill_name: skill_desc" 格式的文本        │
-        └────────────────────────────────────────────────────┘
-
-        ┌─ 边界与异常 ───────────────────────────────────────┐
-        │ 空值: 网络无agent时返回空dict+空字符串              │
-        │ 幂等: 纯读取操作，无副作用                          │
-        └────────────────────────────────────────────────────┘
+        作用: 从子Agent获取技能名片，构建意图路由映射 + 意图识别提示词文本
+        入参: 无（使用 self._agent_registry）
+        出参: tuple(intent_agentname_dict, _intent_info_text)
+        步骤: 1) 遍历注册表，异步获取名片 2) 提取skill构建映射 3) 加本地意图
+        边界: 名片获取失败时该Agent无skill被跳过；attraction始终加入
         """
-        # skill名称（意图标识） → 归属Agent名称（意图识别、路由用）
         intent_agentname_dict = {}
-        # skill名称/意图标识 → 技能描述（塞进意图识别 Prompt）
-        skillname_info_dict = {} # skill名称就是意图标识！
-        # 遍历所有agent网络，生成技能与归属关系
-        for agent_name in self._network.agents.keys():
-            card = self._network.get_agent_card(agent_name)
+        skillname_info_dict = {}
+        # 遍历所有注册的Agent，获取名片提取技能信息
+        for agent_name in self._agent_registry:
+            card = self._run_async(self._ensure_agent_card(agent_name))
             for skill in card.skills:
                 intent_agentname_dict[skill.name] = agent_name
                 skillname_info_dict[skill.name] = skill.description
@@ -212,7 +270,7 @@ class VoyageChatCore:
     def _get_available_tools(self) -> str:
         """
         作用: 生成所有子Agent及技能的描述文本，注入到意图识别Prompt
-        入参: 无（使用 self._network）
+        入参: 无（使用 self._agent_registry）
         出参: str - 格式化文本（"- Agent: xxx\n  Skill: yyy"），失败时返回"当前无可用agent及工具"
         步骤: 1) 获取所有agent名片 2) 拼接Agent+Skill描述 3) 异常时降级为提示文本
         边界: 获取失败不抛异常，返回兜底文本
@@ -275,22 +333,21 @@ class VoyageChatCore:
     def _get_agent_cards(self) -> list:
         """
         作用: 获取所有子Agent名片，组装为标准字典列表
-        入参: 无（使用 self._network）
+        入参: 无（使用 self._agent_registry）
         出参: list[dict] - [{"name","skills","description","url","status"}, ...]
-        步骤: 1) 遍历网络中所有agent 2) 提取名片信息组装字典
-        边界: 无
+        步骤: 1) 遍历注册表 2) 异步获取名片 3) 提取信息组装字典
         """
         cards = []
-        for agent_name in self._network.agents.keys():
-            agent_card = self._network.get_agent_card(agent_name)
+        for agent_name, entry in self._agent_registry.items():
+            card = self._run_async(self._ensure_agent_card(agent_name))
             cards.append({
                 "name": agent_name,
                 "skills": [
                     f"{s.name}: {s.description}"
-                    for s in agent_card.skills
+                    for s in card.skills
                 ],
-                "description": agent_card.description,
-                "url": agent_card.url,
+                "description": card.description,
+                "url": entry["url"],
                 "status": "在线",
             })
         return cards
@@ -465,29 +522,60 @@ class VoyageChatCore:
             # 调用本地agent并返回结果
             return await self._local_agent(query_str, intent)
 
-        # ── A2A远程调用agent ──
-        agent = self._network.get_agent(agent_name) # 获取agent对象
-        # 构造 Task 对象
-        msg = Message(content=TextContent(text=query_str), role=MessageRole.USER)
-        task = Task(id="task-" + str(uuid.uuid4()), message=msg.to_dict())
+        # ── A2A远程调用agent（a2a-sdk客户端） ──
+        entry = self._agent_registry.get(agent_name)
+        if not entry:
+            return '暂不支持此意图。'
+        client = entry["client"]
+        # 构造 SendMessageRequest（替代旧版 Message + TextContent + Task）
+        # 注意：message_id 是 a2a-sdk 1.1.2 Message protobuf 的 REQUIRED 字段
+        request = SendMessageRequest(
+            message=A2AMessage(
+                message_id=str(uuid.uuid4()),
+                role=Role.ROLE_USER,
+                parts=[Part(text=query_str)],
+            )
+        )
 
         try:
-            # 创建协程并执行：向 agent（a2a server）发送任务，并获取结果
-            # 该协程任务总时长为150秒，超时就报错
-            # ⚠️ 必须大于 A2AClient 的 timeout=120 秒，否则外层先切断，内层还没返回
-            raw_response = await asyncio.wait_for(
-                agent.send_task_async(task), timeout=150)
+            # 通过 a2a-sdk 客户端发送消息，收集异步迭代器中的响应
+            # asyncio.wait_for 超时150秒（> 服务端LLM+MCP执行时间）
+            async def _collect_response():
+                """收集 send_message 异步迭代器的完整响应"""
+                final_task = None
+                async for stream_resp in client.send_message(request):
+                    if stream_resp.HasField("task"):
+                        final_task = stream_resp.task
+                    elif stream_resp.HasField("message"):
+                        # 直接消息回复（非任务模式）
+                        text_parts = [p.text for p in stream_resp.message.parts if p.text]
+                        return "".join(text_parts), True  # (结果, 是否直接返回)
+                if final_task:
+                    return final_task, False
+                return None, True
+
+            result_obj, is_direct = await asyncio.wait_for(
+                _collect_response(), timeout=150)
+
             logger.info(
                 f"[执行单意图{intent}][user_id={self.user_id}] "
-                f"Agent-{agent_name}的原始响应: {raw_response}")
-            # 根据agent返回的任务状态 构造返回结果
-            if raw_response.status.state == 'completed' and raw_response.artifacts:
-                # 任务完成 → 返回从任务成果中获取的结果
-                agent_result = raw_response.artifacts[0]['parts'][0]['text']
-            elif raw_response.status.state == 'input-required':
-                # 追问状态 → 返回追问消息
-                agent_result = raw_response.status.message['content']['text']
-            else: # 其他情况 → 直接返回 '暂不支持此意图。'
+                f"Agent-{agent_name}的原始响应: {result_obj}")
+
+            if is_direct:
+                # 直接消息回复
+                agent_result = result_obj
+            elif result_obj is not None:
+                # 从 Task 对象提取结果（protobuf字段访问）
+                state = result_obj.status.state
+                if state == TaskState.TASK_STATE_COMPLETED and result_obj.artifacts:
+                    agent_result = result_obj.artifacts[0].parts[0].text
+                elif state == TaskState.TASK_STATE_INPUT_REQUIRED:
+                    # 追问状态 → 从 status.message 提取追问文本
+                    msg = result_obj.status.message
+                    agent_result = msg.parts[0].text if msg.parts else '需要更多信息'
+                else:
+                    return '暂不支持此意图。'
+            else:
                 return '暂不支持此意图。'
 
             # 从配置中获取该 agent 的自定义总结提示词模板

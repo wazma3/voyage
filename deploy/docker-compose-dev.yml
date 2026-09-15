@@ -1,0 +1,160 @@
+# ============================================================
+# SmartVoyage business services
+# 10 containers: 9 business + 1 unified nginx proxy
+# Only exposed port: 8888 (API gateway)
+# Middleware via external docker-compose.yml
+# ============================================================
+
+services:
+
+  # ======================== API gateway ========================
+  api-gateway:
+    build:
+      context: ./code
+      dockerfile: deploy/Dockerfile
+    command: uvicorn main_http_api:app --host 0.0.0.0 --port 8888
+    environment:
+      - DOCKER_SERVER_HOST=0.0.0.0
+      - DOCKER_SERVER_PORT=8888
+      - DOCKER_DB_MYSQL_HOST=mysql
+      - DOCKER_DB_MYSQL_PORT=3306
+      - DOCKER_DB_MILVUS_HOST=milvus
+      - DOCKER_DB_MILVUS_PORT=19530
+      - DOCKER_CACHE_REDIS_HOST=redis
+      - DOCKER_CACHE_REDIS_PORT=6379
+      - DOCKER_CACHE_REDIS_PASSWORD=123456
+      - DOCKER_MCP_WEATHER_URL=http://nginx-proxy:5001
+      - DOCKER_MCP_TICKET_URL=http://nginx-proxy:5002
+      - DOCKER_MCP_TRIP_URL=http://nginx-proxy:5003
+      - DOCKER_MCP_EXTERNAL_URL=http://nginx-proxy:5004
+      - DOCKER_A2A_WEATHER_URL=http://nginx-proxy:6001
+      - DOCKER_A2A_TICKET_URL=http://nginx-proxy:6002
+      - DOCKER_A2A_TRIP_URL=http://nginx-proxy:6003
+      - DOCKER_A2A_EXTERNAL_URL=http://nginx-proxy:6004
+      - AliApiKey=${AliApiKey}
+      - QwApiKey=${QwApiKey}
+      - VariFlightApiKey=${VariFlightApiKey}
+      - BochaApiKey=${BochaApiKey}
+      - AmapApiKey=${AmapApiKey}
+    volumes:
+      - ./code/config.yaml:/app/config.yaml:ro
+
+  # ======================== MCP tool services ========================
+  mcp-weather:
+    build:
+      context: ./code
+      dockerfile: deploy/Dockerfile
+    command: uvicorn mcp_server.mcp_weather:app --host 0.0.0.0 --port 5001
+    environment:
+      - QwApiKey=${QwApiKey}
+    volumes:
+      - ./code/config.yaml:/app/config.yaml:ro
+
+  mcp-ticket:
+    build:
+      context: ./code
+      dockerfile: deploy/Dockerfile
+    command: uvicorn mcp_server.mcp_ticket:app --host 0.0.0.0 --port 5002
+    volumes:
+      - ./code/config.yaml:/app/config.yaml:ro
+
+  mcp-trip:
+    build:
+      context: ./code
+      dockerfile: deploy/Dockerfile
+    command: uvicorn mcp_server.mcp_trip:app --host 0.0.0.0 --port 5003
+    volumes:
+      - ./code/config.yaml:/app/config.yaml:ro
+
+  mcp-external:
+    build:
+      context: ./code
+      dockerfile: deploy/Dockerfile
+    command: uvicorn mcp_server.mcp_external:app --host 0.0.0.0 --port 5004
+    environment:
+      - VariFlightApiKey=${VariFlightApiKey}
+      - BochaApiKey=${BochaApiKey}
+      - AmapApiKey=${AmapApiKey}
+    volumes:
+      - ./code/config.yaml:/app/config.yaml:ro
+
+  # ======================== A2A agent services ========================
+  a2a-weather:
+    build:
+      context: ./code
+      dockerfile: deploy/Dockerfile
+    command: uvicorn a2a_server.a2a_weather:app --host 0.0.0.0 --port 6001
+    environment:
+      - AliApiKey=${AliApiKey}
+      - DOCKER_MCP_WEATHER_URL=http://nginx-proxy:5001
+    volumes:
+      - ./code/config.yaml:/app/config.yaml:ro
+
+  a2a-ticket:
+    build:
+      context: ./code
+      dockerfile: deploy/Dockerfile
+    command: uvicorn a2a_server.a2a_ticket:app --host 0.0.0.0 --port 6002
+    environment:
+      - AliApiKey=${AliApiKey}
+      - DOCKER_MCP_TICKET_URL=http://nginx-proxy:5002
+    volumes:
+      - ./code/config.yaml:/app/config.yaml:ro
+
+  a2a-trip:
+    build:
+      context: ./code
+      dockerfile: deploy/Dockerfile
+    command: uvicorn a2a_server.a2a_trip:app --host 0.0.0.0 --port 6003
+    environment:
+      - AliApiKey=${AliApiKey}
+      - DOCKER_MCP_TRIP_URL=http://nginx-proxy:5003
+    volumes:
+      - ./code/config.yaml:/app/config.yaml:ro
+
+  a2a-external:
+    build:
+      context: ./code
+      dockerfile: deploy/Dockerfile
+    command: uvicorn a2a_server.a2a_external:app --host 0.0.0.0 --port 6004
+    environment:
+      - AliApiKey=${AliApiKey}
+      - DOCKER_MCP_EXTERNAL_URL=http://nginx-proxy:5004
+      - VariFlightApiKey=${VariFlightApiKey}
+      - BochaApiKey=${BochaApiKey}
+      - AmapApiKey=${AmapApiKey}
+    volumes:
+      - ./code/config.yaml:/app/config.yaml:ro
+
+  # ======================== unified nginx proxy ========================
+  nginx-proxy:
+    image: nginx:alpine
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - api-gateway
+      - mcp-weather
+      - mcp-ticket
+      - mcp-trip
+      - mcp-external
+      - a2a-weather
+      - a2a-ticket
+      - a2a-trip
+      - a2a-external
+
+  # ======================== scheduled task ========================
+  weather-collector:
+    build:
+      context: ./code
+      dockerfile: deploy/Dockerfile
+    command: python -m mcp_tools.weather_tools
+    environment:
+      - DOCKER_DB_MYSQL_HOST=mysql
+      - DOCKER_DB_MYSQL_PORT=3306
+      - DOCKER_CACHE_REDIS_PASSWORD=123456
+      - QwApiKey=${QwApiKey}
+    volumes:
+      - ./code/config.yaml:/app/config.yaml:ro
+    restart: always
