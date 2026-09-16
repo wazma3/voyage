@@ -1,4 +1,4 @@
-""" A2A SERVER 参数run_in_thread
+""" MCP SERVER 参数run_in_thread
 run_in_thread=False 有效性验证
 ================================
 对比：串行执行（run_in_thread=False的效果）vs 多线程并发（run_in_thread=True的效果）
