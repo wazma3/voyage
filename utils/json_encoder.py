@@ -37,3 +37,4 @@ if __name__ == '__main__':
         cls=DateDecimalToString,
         ensure_ascii=False  # 禁止 asc ii 编码
     )
+    print(json_str)

@@ -37,7 +37,7 @@ from langchain_core.output_parsers import StrOutputParser
 llm = ChatOpenAI(
     base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",  # API 地址
     api_key=os.environ.get("AliApiKey"),        # 从环境变量读取 API Key
-    model="qwen3.7-flash-2026-07-15",              # 模型名称（qwen3-max 免费额度已用完，改用 flash）
+    model="qwen3.8-max",              # 模型名称（qwen3-max 免费额度已用完，改用 flash）
     temperature=0.1,                            # 温度：越低越确定
 )
 
@@ -54,6 +54,10 @@ decompose_prompt = ChatPromptTemplate.from_template("""
 查询: {query}
 """)
 # LangChain 链：Prompt → LLM → 字符串解析
+# 组装一个“拆解提示词”的处理流水线：
+# 1. 先用 decompose_prompt 把原始问题包装成提示词；
+# 2. 再丢给 llm 这个大模型去跑一遍；
+# 3. 最后用 StrOutputParser 把模型返回的结果提取成纯字符串。
 decompose_chain = decompose_prompt | llm | StrOutputParser()
 
 
@@ -64,11 +68,14 @@ async def send_query(client, query):
     :param query: 用户查询文本
     :return: Agent 返回的结果文本
     """
+
+    # 发请求
     request = SendMessageRequest(
+        # 消息
         message=A2AMessage(
-            message_id="msg-001",
-            role=Role.ROLE_USER,
-            parts=[Part(text=query)],
+            message_id="msg-001", # 消息ID
+            role=Role.ROLE_USER, # 用户角色
+            parts=[Part(text=query)], # 查询文本
         )
     )
     async for resp in client.send_message(request):
@@ -130,16 +137,29 @@ async def main():
     # asyncio.gather 会同时启动所有任务，等待全部完成
     # 这是多意图的核心：并行执行，提高效率
     tasks = [
-        route_and_execute(sq, router_client, agent_map)
+        route_and_execute(sq, router_client, agent_map) # 异步函数调用对象 ≠ 执行！
         for sq in sub_queries
     ]
+    # [异步函数调用对象1， 异步函数调用对象2, ...]
+
     results = await asyncio.gather(*tasks)
+    """
+    results = await asyncio.gather(
+        异步函数调用对象1,
+        异步函数调用对象2,
+        ...
+    )
+    """
+
 
     # ========== 步骤3：汇总结果 ==========
     print(f"\n{'='*50}")
     print("[主控] 全部结果：")
     for i, result in enumerate(results, 1):
         print(f"  {i}. {result}")
+
+    # ========== 步骤4：LLM总结 ==========
+    pass
 
 
 if __name__ == "__main__":

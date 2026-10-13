@@ -37,4 +37,6 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    def func():
+        asyncio.run(main()) # 创建异步事件循环对象，循环对象运行main函数 —— 协程
+    func()

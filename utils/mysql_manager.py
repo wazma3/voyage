@@ -104,6 +104,7 @@ class MySQLManager:
                     dict(zip(columns, row))
                     for row in self._cursor.fetchall()
                 ]
+                # [ {列名1: 值1, 列名2: 值2, ...} , {列名1: 值1, 列名2: 值2, ...} ]
                 logger.debug("SQL 执行成功: %s...", sql.strip()[:20])
                 return result
             return []

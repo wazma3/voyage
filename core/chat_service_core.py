@@ -99,7 +99,7 @@ class VoyageChatCore:
         with open(yaml_path, "r", encoding="utf-8") as _f:
             cfg = yaml.safe_load(_f)
 
-        # network 动态添加 agent server
+        # 向self._agent_registry字典中 添加 agent server
         self._add_a2aserver(cfg)
         # 动态获取 子agent和对应提示词字典
         self.a2aprompt = self._get_a2aprompt(cfg)
@@ -122,7 +122,7 @@ class VoyageChatCore:
         self.conversation_history = ""  # 拼接式对话文本
         self._load_memory_from_db() # 加载持久化记忆
 
-    # === agent network 动态添加 agent server ===✅
+    # === agent network 动态添加 agent server ===✅✅
     def _add_a2aserver(self, cfg):
         """
         作用: 从config.yaml读取子Agent配置，用 a2a-sdk ClientFactory 创建客户端
@@ -165,7 +165,7 @@ class VoyageChatCore:
                 "card": None,  # 名片延迟获取（需异步HTTP）
             }
 
-    # === 动态获取 子agent的 提示词 ===✅
+    # === 动态获取 子agent的 提示词 ===✅✅
     def _get_a2aprompt(self, cfg):
         """
         作用: 从config.yaml提取各子Agent的summary_prompt，构建 {agent_name: prompt} 字典
@@ -238,7 +238,7 @@ class VoyageChatCore:
         else:
             return asyncio.run(coro)
 
-    # === 获取 意图↔️agent映射字典，意图识别提示词注入文本 ====✅
+    # === 获取 意图↔️agent映射字典，意图识别提示词注入文本 ====✅✅
     def _load_intent_info(self):
         """
         作用: 从子Agent获取技能名片，构建意图路由映射 + 意图识别提示词文本
@@ -247,10 +247,11 @@ class VoyageChatCore:
         步骤: 1) 遍历注册表，异步获取名片 2) 提取skill构建映射 3) 加本地意图
         边界: 名片获取失败时该Agent无skill被跳过；attraction始终加入
         """
-        intent_agentname_dict = {}
-        skillname_info_dict = {}
+        intent_agentname_dict = {} # 技能名字：所属agent名字
+        skillname_info_dict = {} # 技能名字：技能描述
         # 遍历所有注册的Agent，获取名片提取技能信息
         for agent_name in self._agent_registry:
+            # 异步获取Agent名片（扔到线程池执行）
             card = self._run_async(self._ensure_agent_card(agent_name))
             for skill in card.skills:
                 intent_agentname_dict[skill.name] = agent_name
@@ -266,7 +267,7 @@ class VoyageChatCore:
         # 返回
         return intent_agentname_dict, _intent_info_text
 
-    # ===生成所有子Agent、工具及描述文本，用于提示词===✅
+    # ===生成所有子Agent、工具及描述文本，用于提示词===✅✅
     def _get_available_tools(self) -> str:
         """
         作用: 生成所有子Agent及技能的描述文本，注入到意图识别Prompt
@@ -288,7 +289,8 @@ class VoyageChatCore:
             _available_tools_text = "当前无可用agent及工具"
         return _available_tools_text
 
-    # ===记忆加载=== ✅
+
+    # ===记忆加载=== ✅✅
     def _load_memory_from_db(self):
         """
         ┌─ 作用 ─────────────────────────────────────────────┐
@@ -329,7 +331,7 @@ class VoyageChatCore:
         except Exception:
             logger.exception(f"[user_id={self.user_id}] 记忆加载失败")
 
-    # ===获取所有子agent名片，返回列表[{card}]===✅
+    # ===获取所有子agent名片，返回列表[{card}]===✅✅
     def _get_agent_cards(self) -> list:
         """
         作用: 获取所有子Agent名片，组装为标准字典列表
@@ -352,7 +354,7 @@ class VoyageChatCore:
             })
         return cards
 
-    # ===本地 agent：LLM直接生成 [当前仅有attraction景点推荐]=== ✅
+    # ===本地 agent：LLM直接生成 [当前仅有attraction景点推荐]=== ✅✅
     async def _local_agent(self, user_input: str, intent='attraction'):
         """
         作用: 本地LLM直接生成内容（不走远程A2A），当前仅支持景点推荐
@@ -367,7 +369,7 @@ class VoyageChatCore:
             return result.content.strip()
         return "暂不支持此意图。"
 
-    # ===意图识别 agent=== ✅
+    # ===意图识别 agent=== ✅✅
     async def _intent_agent(self, user_input: str):
         """
         ┌─ 作用 ─────────────────────────────────────────────┐
@@ -473,7 +475,7 @@ class VoyageChatCore:
         raw = re.sub(r'^```json\s*|\s*```$', '', raw).strip()
         return json.loads(raw)
 
-    # === 执行单一意图 === ✅
+    # === 执行单一意图 === ✅✅
     async def _run_single_intent(self, intent: str, query_str: str) -> str:
         """
         ┌─ 作用 ─────────────────────────────────────────────┐
@@ -607,7 +609,7 @@ class VoyageChatCore:
                              f"Agent-{agent_name} 调用异常")
             return '暂不支持此意图。'
 
-    # === ReAct执行一个步骤：调用_run_single_intent === ✅
+    # === ReAct执行一个步骤：调用_run_single_intent === ✅✅
     async def _execute_step(self, step: dict, user_queries: dict) -> str:
         """
         作用: ReAct单步执行：从步骤字典提取意图，调用_run_single_intent
@@ -630,7 +632,7 @@ class VoyageChatCore:
         ret_str = await self._run_single_intent(intent, query_str)
         return ret_str
 
-    # === ReAct执行所有步骤组：调用ReAct单步执行 === ✅
+    # === ReAct执行所有步骤组：调用ReAct单步执行 === ✅✅
     async def _execute_all_stepgroups(self, steps: list, user_queries: dict) -> list:
         """
         ┌─ 作用 ─────────────────────────────────────────────┐
@@ -733,7 +735,7 @@ class VoyageChatCore:
         # 返回步骤结果列表
         return step_results
 
-    # === ReAct循环 === ✅
+    # === ReAct循环 === ✅✅
     async def _react_loop(self, steps: list, intents: list, user_queries: dict) -> str:
         """
         ┌─ 作用 ─────────────────────────────────────────────┐
@@ -822,7 +824,7 @@ class VoyageChatCore:
         })
         return result.content.strip()
 
-    # ===执行入口=== ✅
+    # ===执行入口=== ✅✅
     async def chat(self, user_input: str) -> tuple[str, bool]:
         """
         对外标准异步对话入口：意图识别 → 路由 → 执行 → 返回

@@ -72,6 +72,7 @@ class SmartVoyagePrompts:
 当前任务上下文：{task_context}
 对话历史：{conversation_history}
 用户查询：{query}
+当前日期：{current_date}
 """)
 
     # ==================== 内容生成 ====================

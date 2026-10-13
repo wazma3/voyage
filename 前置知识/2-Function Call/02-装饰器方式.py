@@ -32,7 +32,7 @@ api_key = os.environ.get("AliApiKey")
 ali_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
 llm = ChatOpenAI(base_url=ali_url,
                  api_key=api_key,
-                 model='qwen3.7-flash-2026-07-15',
+                 model='qwen3.8-max',
                  temperature=0.1)
 # todo: 第4步：绑定工具，允许模型自动选择工具
 llm_with_tools = llm.bind_tools(tools, tool_choice="auto")
@@ -64,10 +64,12 @@ try:
             列表元素是被装饰的函数定义，确切说是StructuredTool工具对象
             该方式极度依赖工具函数的三引号注释
             '''
+            # selected_tool(形参=实参，。。。)
             tool_output = selected_tool.invoke(tool_call["args"])
             # 创建工具输出消息对象
             tool_message = ToolMessage(
                 content=tool_output,
+                # TODO langchain要求 tool msg 必须有这个id
                 tool_call_id=tool_call["id"]
             )
             # 将工具输出消息添加到消息列表中

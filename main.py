@@ -54,7 +54,7 @@ class ChatService(VoyageChatCore):
         self.conversation_history = ""
 
     # 5. 对话主入口对外接口
-    async def chat(self, user_input: str) -> str:
+    async def chat(self, user_input: str) -> tuple[str, bool]:
         """对外标准对话入口"""
         return await super().chat(user_input)
 

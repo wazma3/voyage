@@ -11,7 +11,7 @@
 # 运行前确保 MCP Server（6005）和 A2A Agent Server（8005）已启动
 
 import asyncio
-import httpx
+import httpx # requests
 from a2a.client import ClientFactory, ClientConfig
 from a2a.types import (
     SendMessageRequest,      # 发送消息的请求结构

@@ -34,10 +34,10 @@ class FunctionTool(ToolBase):
 
     def __init__(self, name: str, description: str, domain: str,
                  func, parameters: dict = None):
-        self._name = name
+        self._name = name  # 'query_flight'
         self._description = description
         self._domain = domain
-        self._func = func
+        self._func = func  # query_flight
         self._parameters = parameters or {
             "type": "object",
             "properties": {},
@@ -67,11 +67,14 @@ class FunctionTool(ToolBase):
     async def execute(self, **kwargs):
         """调用原始函数（支持同步和异步函数）"""
         import asyncio
+        # 问 Python 一句："self._func 这个函数是用 async def 定义的吗？"
+        # 是 → 返回 True，不是 → 返回 False
         if asyncio.iscoroutinefunction(self._func):
+            # 异步函数直接执行
             return await self._func(**kwargs)
         else:
             # 同步函数丢线程池
-            loop = asyncio.get_event_loop()
+            loop = asyncio.get_event_loop() # 获取当前的异步（协程）事件循环对象
             return await loop.run_in_executor(None, lambda: self._func(**kwargs))
 
 
@@ -79,6 +82,11 @@ def init_tools():
     """初始化：将所有现有工具注册到 Registry
     
     启动时调用一次，按 config.yaml 中的 tools 配置过滤启用的工具
+
+    domain 业务域：
+        transport 出行交通
+        info_service 信息服务
+        local_life 本地生活
     """
     # ── 出行交通类：票务工具 ──
     try:

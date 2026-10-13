@@ -36,6 +36,7 @@ async def main():
     # 3. 等待后台任务完成
     print("[主程序] 等待后台任务...")
     result = await task
+    # result2 = await background_tasks[user_id]
     print(f"[主程序] 后台任务完成: {result}")
     print(f"[主程序] 任务状态: done={task.done()}")
 

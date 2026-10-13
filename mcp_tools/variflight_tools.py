@@ -100,6 +100,7 @@ def search_flights(date: str, depcity: str = "", dep: str = "",
         args["depcity"] = depcity
     elif dep:
         args["dep"] = dep
+
     if arrcity:
         args["arrcity"] = arrcity
     elif arr:

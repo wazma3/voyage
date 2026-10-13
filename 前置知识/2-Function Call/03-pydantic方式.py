@@ -21,7 +21,7 @@ class Add(BaseModel):
 
     def invoke(self, args):
         # 规则触发 必须传俩参数，自动转换为int类型
-        tool_instance = self.__class__(**args)  
+        tool_instance = self.__class__(**args)
         return tool_instance.a + tool_instance.b
 
 class Multiply(BaseModel):
@@ -44,7 +44,7 @@ api_key = os.environ.get("AliApiKey")
 ali_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
 llm = ChatOpenAI(base_url=ali_url,
                  api_key=api_key,
-                 model='qwen3.7-flash-2026-07-15',
+                 model='qwen3.8-max',
                  temperature=0.1)
 # todo: 第4步：绑定工具，允许模型自动选择工具
 llm_with_tools = llm.bind_tools(tools, tool_choice="auto")

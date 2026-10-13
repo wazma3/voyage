@@ -28,8 +28,8 @@ async def run_client():
         )
         print('MCP streamable function call get_weather➡️ ：', result)
 
-        # 终止子进程，避免退出时的资源清理警告
-        await mcp_client.transport.close()
+        # # 终止子进程，避免退出时的资源清理警告
+        # await mcp_client.transport.close()
 
     return
 

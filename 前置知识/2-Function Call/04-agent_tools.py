@@ -32,7 +32,7 @@ api_key = os.environ.get("AliApiKey")
 ali_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
 llm = ChatOpenAI(base_url=ali_url,
                  api_key=api_key,
-                 model='qwen3.7-flash-2026-07-15',
+                 model='qwen3.8-max',
                  temperature=0.1)
 
 # todo: 第三步：创建Agent

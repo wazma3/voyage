@@ -260,3 +260,7 @@ class ConversationMemory:
         return memory
 
 
+# 对象 👉 字典 👉 对象
+# user_memory_obj = ConversationMemory(user_id='123')
+# user_memory_dict = user_memory_obj.to_dict()
+# user_memory_obj = ConversationMemory.from_dict(user_memory_dict, user_id="123")

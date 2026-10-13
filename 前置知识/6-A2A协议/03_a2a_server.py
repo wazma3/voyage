@@ -107,6 +107,8 @@ add_a2a_routes_to_fastapi(
         request_handler=request_handler,  # 请求处理器
         rpc_url="/",                      # JSON-RPC 端点路径
         enable_v0_3_compat=True,          # 兼容 A2A 协议 v0.3 版本
+        # A2A v0.3 支持 http json(restful api) 和 Json rpc
+        # A2A v1.0 仅支持 Json rpc(仅支持 POST 请求)
     ),
 )
 

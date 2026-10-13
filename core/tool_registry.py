@@ -35,6 +35,8 @@ class ToolRegistry:
     def __init__(self):
         # _tools: {tool_name: tool_instance}
         self._tools: dict[str, "ToolBase"] = {}
+        # from tool_base import ToolBase
+        # self._tools: dict[str, ToolBase] = {}
 
     def register(self, tool) -> None:
         """注册一个工具
@@ -133,6 +135,7 @@ class ToolRegistry:
         for t in self._tools.values():
             domains[t.domain] = domains.get(t.domain, 0) + 1
         domain_str = ", ".join(f"{k}={v}" for k, v in sorted(domains.items()))
+        # 显示工具数量 <ToolRegistry: 12 tools (xxx=2, xxx=2, xxx=4, xxx=4)>
         return f"<ToolRegistry: {self.count} tools ({domain_str})>"
 
 

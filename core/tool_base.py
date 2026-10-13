@@ -39,6 +39,16 @@ class ToolBase(ABC):
                 # 具体查询逻辑
                 return {"flights": [...]}
     """
+    # todo 新知识点：
+    # @abstractmethod = 给子类立的一张"必须完成的清单"。
+    # 父类说"这几个方法我规定了签名但故意不实现，你们谁继承我，就必须挨个把这些方法写出来，写不全就别想创建对象。"
+    # 继承 ABC，才能用 @abstractmethod
+
+    # @property 是 Python 的一个装饰器，作用是：把一个方法"伪装"成属性来访问
+    #   调用时不用加括号，像读字段一样读它，但背后其实执行的是函数逻辑。
+
+    # ... 在 Python 里是一个合法的对象，官方名字叫 Ellipsis（省略号），它是内置常量，跟 None、True 一个级别。
+    # 写在这里纯粹是当"占位符"用，表示"这里先空着，什么都不做"。作用和pass一样
 
     @property
     @abstractmethod
@@ -107,6 +117,9 @@ class ToolBase(ABC):
         子类可重写此方法实现更复杂的校验逻辑
         """
         required = self.parameters.get("required", [])
+        # 遍历必填参数列表，找出"未传入"或"传入值为None"的项，收进 missing 供后续校验
+        # kwargs 是实际传入的参数字典
+        # required 是必填参数列表
         missing = [k for k in required if k not in kwargs or kwargs[k] is None]
         if missing:
             raise ValueError(f"工具 {self.name} 缺少必填参数: {', '.join(missing)}")
@@ -141,5 +154,11 @@ class ToolBase(ABC):
             "parameters": self.parameters,
         }
 
+
     def __repr__(self) -> str:
+        """
+        __repr__ = "当别人打印我时，我就以这句话自我展示"。
+            所有 print(obj)、f"{obj}"、日志，都会调用 __repr__ 方法
+                print：优先 __str__，没有再退回 __repr__
+        """
         return f"<Tool: {self.name} (domain={self.domain}, enabled={self.enabled})>"

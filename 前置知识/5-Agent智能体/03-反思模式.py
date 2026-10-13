@@ -10,8 +10,9 @@ ali_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
 llm = ChatOpenAI(
     base_url=ali_url,
     api_key=api_key,
-    model="qwen3.7-flash-2026-07-15",
-    temperature=0.1
+    model="qwen3.8-max",
+    temperature=0.1,
+    # max_tokens=200,
 )
 
 # ==================== 第2步：搭第一条链（生成初步回答）

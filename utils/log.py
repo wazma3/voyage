@@ -33,7 +33,7 @@ def _setup_logger():
     # 日志文件名：前缀_启动脚本.log
     log_path = os.path.join(CONFIG.LOG_DIR, f"{CONFIG.LOG_FILE}_{_startup_name}.log")
     # 文件滚动处理器：单个文件最大10KB，utf8编码
-    _fh = RotatingFileHandler(log_path, maxBytes=10 * 1024, encoding="utf-8")
+    _fh = RotatingFileHandler(log_path, maxBytes=10 * 1024, encoding="utf-8", backupCount=5)
     # 文件日志输出等级，读取配置文件配置，读取失败默认DEBUG
     _fh.setLevel(
         getattr(

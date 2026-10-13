@@ -67,7 +67,7 @@ MCP_SERVER_CFG = {
 llm = ChatOpenAI(
     base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",  # API 地址
     api_key=os.environ.get("AliApiKey"),        # 从环境变量读取 API Key
-    model="qwen3.7-flash-2026-07-15",           # 模型名称
+    model="qwen3.8-max",           # 模型名称
     temperature=0.1,                            # 温度：越低越确定，越高越随机
     timeout=60,                                 # 超时时间（秒），工具调用链路可能需要较长时间
 )

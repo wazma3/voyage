@@ -83,6 +83,7 @@ class RegisterRequest(BaseModel):
 class ChatRequest(BaseModel):
     user_id: str
     message: str
+
 class ProfileRequest(BaseModel):
     user_id: str
     profile: dict
@@ -114,6 +115,7 @@ async def register(request: RegisterRequest):
     ok, msg = AUTH_MANAGER.register(request.user_id, request.password, request.nickname)
     if ok:
         return {"status": "success", "message": msg}
+
     return {"status": "error", "message": msg}
 
 
@@ -128,7 +130,7 @@ async def logout(request: ChatRequest):
         token = token[7:]
     AUTH_MANAGER.logout(token)
     return {"status": "success", "message": "已注销"}
-
+# ===================== Token 认证接口👆 =====================
 
 @app.post("/api/chat")
 async def chat(request: ChatRequest):
@@ -356,3 +358,6 @@ if __name__ == "__main__":
         host=CONFIG.SERVER_HOST,
         port=CONFIG.SERVER_PORT,
     )
+
+    # python main_http_api.py
+    # python -m uvicorn main_http_api:app --host 0.0.0.0 --port 8888 --workers 2

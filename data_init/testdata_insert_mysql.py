@@ -3,7 +3,9 @@ import hashlib
 import uuid
 
 def _hash_password(password: str, salt: str = "voyage_salt") -> str:
-    """密码哈希：salt + SHA256（与 core/auth.py 保持一致）"""
+    """密码哈希：salt + SHA256（与 core/auth.py 保持一致）
+    salt 盐：用于增加密码哈希的随机性，防止彩虹表攻击
+    """
     return hashlib.sha256((salt + password).encode()).hexdigest()
 
 

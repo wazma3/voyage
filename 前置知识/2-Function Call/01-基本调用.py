@@ -72,7 +72,7 @@ api_key = os.environ.get("AliApiKey")
 ali_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
 llm = ChatOpenAI(base_url=ali_url,
                  api_key=api_key,
-                 model='qwen3.7-flash-2026-07-15',
+                 model='qwen3.8-max',
                  temperature=0.1)
 # 绑定工具，tool_choice="auto" 允许模型自动选择工具
 llm_with_tools = llm.bind_tools(tools, tool_choice="auto")
@@ -96,6 +96,7 @@ try:
             # 根据工具名称选择工具函数
             selected_tool = tool_dict[tool_call["name"].lower()]
             # 调用工具函数并返回，传参解包：**tool_call["args"]
+            # todo add函数调用执行 👇
             tool_output = selected_tool(**tool_call["args"])
             # 创建工具输出消息对象
             tool_message = ToolMessage(
@@ -110,7 +111,7 @@ try:
         final_response = llm_with_tools.invoke(messages)
         print(f"\n最终模型响应：\n{final_response.content}")
     else:
-        print("模型未生成工具调用，直接返回文本:")
+        print("模型未生成工具调用的内容，直接返回文本:")
         print(ai_msg.content)
 except Exception as e:
     print(f"模型调用失败: {str(e)}")
