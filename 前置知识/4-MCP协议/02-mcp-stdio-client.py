@@ -30,7 +30,7 @@ if fix_server_encoding:
     ''' 关于 Stdio传输层参数对象 StdioTransport：
     1. 因为要解决mcpserver子进程输出的中文乱码问题
         所以必须使用 StdioTransport 传输层参数对象
-        传入临时的当前系统的环境变量（设置使用utf8）   
+        传入临时的当前系统的环境变量（设置使用utf8）
     2. 本来会默认使用当前py解释器
         一旦使用StdioTransport，就必须指定mcpserver的启动命令和参数
         command=sys.executable 就是当前环境下py解释器的绝对路径

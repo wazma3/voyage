@@ -68,7 +68,7 @@ from a2a.types import (
 from a2a.server.agent_execution.agent_executor import AgentExecutor
 from a2a.server.request_handlers.default_request_handler import LegacyRequestHandler
 from a2a.server.tasks.inmemory_task_store import InMemoryTaskStore
-from a2a.server.routes.fastapi_routes import add_a2a_routes_to_fastapi
+from a2a.server.routes.fastapi_routes import add_a2a_routes_to_fastapi # todo 创建a2a的路由到fastapi
 from a2a.server.routes.agent_card_routes import create_agent_card_routes
 from a2a.server.routes.jsonrpc_routes import create_jsonrpc_routes
 
@@ -214,6 +214,7 @@ class WeatherAgentExecutor(AgentExecutor):
             if query_result["status"] == "success":
                 if "请提供" in reply:
                     await event_queue.enqueue_event(
+                        # todo 加上任务状态更新事件
                         TaskStatusUpdateEvent(
                             task_id=context.task_id,
                             context_id=context.context_id,

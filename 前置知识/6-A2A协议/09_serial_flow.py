@@ -31,6 +31,8 @@ async def send_query(client, query):
     :return: Agent 返回的结果文本
     """
     # 构造请求消息
+    # todo sendMessageRequest是发送消息请求
+    #   message是具体消息内容，A2AMessage是具体的消息形式
     request = SendMessageRequest(
         message=A2AMessage(
             message_id="msg-001",

@@ -3,13 +3,13 @@
 # MySQL + Redis + Milvus 栈（etcd + MinIO + Milvus + Attu）
 # 数据卷：共用 /root/docker-infra/data/（所有项目共享）
 # ============================================================
+name: voyage
 
 services:
-
   # ======================== MySQL ========================
   mysql:
     image: mysql:8.0.43
-    container_name: infra-mysql
+    container_name: voyage-mysql
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: "123456"
@@ -36,7 +36,7 @@ services:
   # ======================== Redis ========================
   redis:
     image: redis:8.2
-    container_name: infra-redis
+    container_name: voyage-redis
     restart: unless-stopped
     ports:
       - "6379:6379"
@@ -54,8 +54,8 @@ services:
 
   # ======================== etcd（Milvus 依赖）========================
   etcd:
-    image: quay.m.daocloud.io/coreos/etcd:v3.5.5
-    container_name: stack-etcd
+    image: quay.io/coreos/etcd:v3.5.18
+    container_name: voyage-etcd
     environment:
       - ETCD_AUTO_COMPACTION_MODE=revision
       - ETCD_AUTO_COMPACTION_RETENTION=1000
@@ -79,8 +79,8 @@ services:
 
   # ======================== MinIO（Milvus 依赖）========================
   minio:
-    image: quay.m.daocloud.io/minio/minio:RELEASE.2025-06-13T11-33-47Z
-    container_name: stack-minio
+    image: milvusdb/minio:RELEASE.2024-12-18T13-15-44Z
+    container_name: voyage-minio
     environment:
       - MINIO_ACCESS_KEY=minioadmin
       - MINIO_SECRET_KEY=minioadmin
@@ -103,7 +103,7 @@ services:
   # ======================== Milvus ========================
   milvus:
     image: milvusdb/milvus:v2.6.6
-    container_name: stack-milvus
+    container_name: voyage-milvus
     depends_on:
       - etcd
       - minio
@@ -132,7 +132,7 @@ services:
   # ======================== Attu（Milvus Web UI）========================
   attu:
     image: zilliz/attu:v2.6
-    container_name: stack-attu
+    container_name: voyage-attu
     depends_on:
       - milvus
     environment:

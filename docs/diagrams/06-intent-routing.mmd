@@ -1,0 +1,60 @@
+flowchart TB
+    START(["用户输入"]) --> INTENT["_intent_agent<br/>intent_prompt | LLM<br/>注入 skill→agent 映射"]
+
+    INTENT --> Q{"判定"}
+    Q -- "out_of_scope<br/>或 follow_up" --> FOLLOW["返回追问<br/>cacheable = False"]
+    Q -- "intents 为空" --> EMPTY["返回「暂无结果」<br/>cacheable = False"]
+    Q -- "len == 1" --> SINGLE["_run_single_intent"]
+    Q -- "len > 1" --> MULTI["_plan_or_reflect 首次规划"]
+
+    subgraph SINGLE_FLOW["单意图路由"]
+        SINGLE --> LOOKUP{"intent_agentname_dict"}
+        LOOKUP -- "__local__" --> LOCAL["_local_agent<br/>仅支持 attraction<br/>attraction_prompt | LLM"]
+        LOOKUP -- "WeatherQueryAssistant" --> A1["A2A :6001"]
+        LOOKUP -- "TicketAssistant" --> A2["A2A :6002"]
+        LOOKUP -- "TripAssistant" --> A3["A2A :6003"]
+        LOOKUP -- "ExternalDataAssistant" --> A4["A2A :6004"]
+        LOOKUP -- "未命中" --> NOSUP["返回「暂不支持此意图。」"]
+        A1 --> SUM["config.yaml a2a_servers[key].prompt<br/>二次总结（本地 LLM）"]
+        A2 --> SUM
+        A3 --> SUM
+        A4 --> SUM
+    end
+
+    subgraph MULTI_FLOW["多意图 ReAct（最多 3 轮）"]
+        MULTI --> PLAN["_plan_or_reflect<br/>steps[{step, action, intent, depends_on}]"]
+        PLAN --> GROUP["_execute_all_stepgroups<br/>按 depends_on 分组<br/>组间串行 · 组内 asyncio.gather"]
+        GROUP --> STEP["_execute_step → _run_single_intent"]
+        STEP --> INDEP{"depends_on 全为 0 ?"}
+        INDEP -- "是" --> SKIP["跳过反思，直接汇总"]
+        INDEP -- "否" --> REFLECT["_plan_or_reflect(observations)"]
+        REFLECT --> NEW{"有新步骤?"}
+        NEW -- "是 · 未满 3 轮" --> GROUP
+        NEW -- "否 / 满 3 轮" --> SUMMARY["react_summary_prompt"]
+        SKIP --> SUMMARY
+        SUMMARY --> R3{"结果数"}
+        R3 -- "0" --> R0["暂无结果"]
+        R3 -- "1" --> R1["直接返回单结果"]
+        R3 -- ">1" --> R2["LLM 整合多结果"]
+    end
+
+    SUM --> OK["返回 (response, cacheable=True)"]
+    LOCAL --> OK
+    R0 --> DONE(["响应"])
+    R1 --> OK
+    R2 --> OK
+    NOSUP --> DONE
+    FOLLOW --> DONE
+    EMPTY --> DONE
+    OK --> DONE
+
+    classDef entry fill:#e8f0fe,stroke:#4285f4,color:#174ea6
+    classDef dec fill:#fef7e0,stroke:#f9ab00,color:#7f5c00
+    classDef agent fill:#fce8e6,stroke:#ea4335,color:#8b1a12
+    classDef ok fill:#e6f4ea,stroke:#34a853,color:#0d652d
+    classDef bad fill:#f1f3f4,stroke:#9aa0a6,color:#3c4043
+    class START,DONE entry
+    class Q,LOOKUP,INDEP,NEW,R3 dec
+    class A1,A2,A3,A4,LOCAL,PLAN,GROUP,STEP,REFLECT,SUM,SUMMARY agent
+    class OK,R1,R2,R0 ok
+    class FOLLOW,EMPTY,NOSUP,SKIP bad

@@ -44,7 +44,7 @@ import os
 import yaml
 from utils import logger
 
-
+# todo 这里面主要是读取配置文件，管理工具的配置信息
 class ToolConfig:
     """工具配置管理器 —— 从 config.yaml 读取工具配置"""
 
@@ -149,3 +149,7 @@ class ToolConfig:
 
 # 全局单例
 TOOL_CONFIG = ToolConfig()
+# env_param = TOOL_CONFIG.get_param("variflight_search", "api_key_env")
+# print("TOOL_CONFIG:", os.getenv(env_param) )
+# print(TOOL_CONFIG.list_all())
+# print(TOOL_CONFIG.list_by_domain("transport"))

@@ -16,7 +16,8 @@
 import os
 import json
 import asyncio
-from fastapi import FastAPI
+
+from fastapi import FastAPI,Request
 from fastapi.responses import FileResponse
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
@@ -39,7 +40,7 @@ _AUTH_WHITELIST = {"/", "/health", "/api/login", "/api/register", "/docs", "/ope
 
 
 @app.middleware("http")
-async def auth_middleware(request, call_next):
+async def auth_middleware(request, call_next):# 视图函数
     """Token 认证中间件
     
     迭代改进新增：借鉴新版 V8.2-beta 的认证机制
@@ -101,6 +102,7 @@ async def index():
 
 # ===================== Token 认证接口 =====================
 @app.post("/api/login")
+# todo 前端传来的request中，请求体中的json会自动转化为LoginRequest类型，无需手动解析
 async def login(request: LoginRequest):
     """登录接口 —— 获取 Token"""
     token = AUTH_MANAGER.login(request.user_id, request.password)
@@ -120,7 +122,7 @@ async def register(request: RegisterRequest):
 
 
 @app.post("/api/logout")
-async def logout(request: ChatRequest):
+async def logout(request: Request):
     """注销接口 —— 销毁 Token
     
     注意：前端需要在 logout 时把当前 Token 传过来
@@ -158,7 +160,7 @@ async def chat(request: ChatRequest):
     try:
         response, cacheable = await svc.chat(request.message)
 
-        # ── 3. 写入双层缓存（丢线程池 + 容错降级）──
+        #todo  ── 3. 写入双层缓存（丢线程池 + 容错降级）──
         if cacheable:
             try:
                 await asyncio.to_thread(
@@ -256,6 +258,7 @@ async def get_agents():
 # 用于避免同一请求重复提交后台任务
 _tasks: dict[str, asyncio.Task] = {}
 
+# todo 用来异步请求，前面是同步请求，请求到了之后直接返回processing，不断轮询，直到得到结果返回前端
 @app.post("/api/chat_async")
 async def chat_async(request: ChatRequest):
     """

@@ -1,0 +1,110 @@
+flowchart LR
+    subgraph app["业务层"]
+        API["main_http_api.py"]
+        MAIN["main.py"]
+        CORE1["core/chat_service_core.py"]
+        CORE2["core/memory_manager.py"]
+        CORE3["core/prompts.py"]
+        CORE4["core/auth.py"]
+        CORE5["core/cache_manager.py"]
+        CORE6["core/tool_init.py"]
+        CORE7["core/tool_registry.py"]
+        CORE8["core/tool_config.py"]
+        CORE9["core/tool_base.py"]
+    end
+
+    subgraph tools["工具实现 mcp_tools/"]
+        T1["amap_tools.py"]
+        T2["bocha_tools.py"]
+        T3["ticket_tools.py"]
+        T4["trip_tools.py"]
+        T5["variflight_tools.py"]
+        T6["weather_tools.py"]
+    end
+
+    subgraph proto["协议层"]
+        M1["mcp_server/mcp_weather.py"]
+        M2["mcp_server/mcp_ticket.py"]
+        M3["mcp_server/mcp_trip.py"]
+        M4["mcp_server/mcp_external.py"]
+        A1["a2a_server/a2a_weather.py"]
+        A2["a2a_server/a2a_ticket.py"]
+        A3["a2a_server/a2a_trip.py"]
+        A4["a2a_server/a2a_external.py"]
+    end
+
+    subgraph infra["基础设施 utils/"]
+        U0["utils/__init__.py<br/>统一导出"]
+        U1["utils/config.py"]
+        U2["utils/log.py"]
+        U3["utils/mysql_manager.py"]
+        U4["utils/milvus_manager.py"]
+        U5["utils/json_encoder.py"]
+    end
+
+    API --> MAIN
+    API --> CORE4
+    API --> CORE5
+    API --> CORE6
+    API --> CORE7
+    API --> U0
+    MAIN --> CORE1
+    MAIN --> U0
+    CORE1 --> CORE2
+    CORE1 --> CORE3
+    CORE1 --> U0
+    CORE2 --> U0
+    CORE6 --> CORE9
+    CORE6 --> CORE8
+    CORE6 --> CORE7
+    CORE6 --> T1
+    CORE6 --> T2
+    CORE6 --> T3
+    CORE6 --> T4
+    CORE6 --> T5
+    CORE6 --> T6
+    CORE6 --> U0
+    CORE5 --> U0
+    CORE4 --> U0
+    CORE7 --> U0
+    CORE8 --> U0
+    CORE9 --> U0
+
+    M1 --> T6
+    M2 --> T3
+    M3 --> T4
+    M4 --> T1
+    M4 --> T2
+    M4 --> T5
+    M1 --> U0
+    M2 --> U0
+    M3 --> U0
+    M4 --> U0
+
+    A1 --> U0
+    A2 --> U0
+    A3 --> U0
+    A4 --> U0
+
+    U0 --> U1
+    U0 --> U2
+    U0 --> U3
+    U0 --> U4
+    U0 --> U5
+    U2 --> U1
+    U3 -. "循环导入" .-> U0
+    U4 -. "循环导入" .-> U0
+
+    NOTE["关键边界：a2a_server/* 不 import 任何 mcp_tools<br/>只通过 HTTP（MultiServerMCPClient）拿工具"]
+    NOTE -.- proto
+
+    classDef biz fill:#e6f4ea,stroke:#34a853,color:#0d652d
+    classDef tls fill:#e4f7fb,stroke:#12a4b5,color:#0a5c67
+    classDef pr fill:#fce8e6,stroke:#ea4335,color:#8b1a12
+    classDef inf fill:#f1f3f4,stroke:#5f6368,color:#202124
+    classDef cyc fill:#fff1f0,stroke:#d93025,color:#a50e0e,stroke-dasharray:4 3
+    class API,MAIN,CORE1,CORE2,CORE3,CORE4,CORE5,CORE6,CORE7,CORE8,CORE9 biz
+    class T1,T2,T3,T4,T5,T6 tls
+    class M1,M2,M3,M4,A1,A2,A3,A4 pr
+    class U0,U1,U2,U3,U4,U5 inf
+    class NOTE cyc

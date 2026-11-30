@@ -4,15 +4,15 @@
 # Only exposed port: 8888 (API gateway)
 # Middleware via external docker-compose.yml
 # ============================================================
-
+# todo docker会自动加一个桥接网络bridge，内置dns会把服务名自动解析为对应的容器的ip
 services:
-
   # ======================== API gateway ========================
   api-gateway:
     build:
-      context: ./code
+      context: ..
       dockerfile: deploy/Dockerfile
     command: uvicorn main_http_api:app --host 0.0.0.0 --port 8888
+    # todo 这里面是为了覆盖默认的环境变量，因为进入到容器中就不能使用localhost了，而是要使用容器名
     environment:
       - DOCKER_SERVER_HOST=0.0.0.0
       - DOCKER_SERVER_PORT=8888
@@ -20,6 +20,8 @@ services:
       - DOCKER_DB_MYSQL_PORT=3306
       - DOCKER_DB_MILVUS_HOST=milvus
       - DOCKER_DB_MILVUS_PORT=19530
+      - DOCKER_CACHE_MILVUS_HOST=milvus
+      - DOCKER_CACHE_MILVUS_PORT=19530
       - DOCKER_CACHE_REDIS_HOST=redis
       - DOCKER_CACHE_REDIS_PORT=6379
       - DOCKER_CACHE_REDIS_PASSWORD=123456
@@ -33,42 +35,55 @@ services:
       - DOCKER_A2A_EXTERNAL_URL=http://nginx-proxy:6004
       - AliApiKey=${AliApiKey}
       - QwApiKey=${QwApiKey}
+      - DOCKER_QW_API_KEY=${QwApiKey}
       - VariFlightApiKey=${VariFlightApiKey}
       - BochaApiKey=${BochaApiKey}
       - AmapApiKey=${AmapApiKey}
     volumes:
-      - ./code/config.yaml:/app/config.yaml:ro
+      - ../config.yaml:/app/config.yaml:ro
 
   # ======================== MCP tool services ========================
   mcp-weather:
     build:
-      context: ./code
+      context: ..
       dockerfile: deploy/Dockerfile
     command: uvicorn mcp_server.mcp_weather:app --host 0.0.0.0 --port 5001
     environment:
+      - DOCKER_DB_MYSQL_HOST=mysql
+      - DOCKER_DB_MYSQL_PORT=3306
       - QwApiKey=${QwApiKey}
+      - DOCKER_QW_API_KEY=${QwApiKey}
+    # todo ro是read-only只读
     volumes:
-      - ./code/config.yaml:/app/config.yaml:ro
+      - ../config.yaml:/app/config.yaml:ro
 
   mcp-ticket:
     build:
-      context: ./code
+      context: ..
       dockerfile: deploy/Dockerfile
     command: uvicorn mcp_server.mcp_ticket:app --host 0.0.0.0 --port 5002
+    environment:
+      - DOCKER_DB_MYSQL_HOST=mysql
+      - DOCKER_DB_MYSQL_PORT=3306
     volumes:
-      - ./code/config.yaml:/app/config.yaml:ro
+      - ../config.yaml:/app/config.yaml:ro
 
   mcp-trip:
     build:
-      context: ./code
+      context: ..
       dockerfile: deploy/Dockerfile
     command: uvicorn mcp_server.mcp_trip:app --host 0.0.0.0 --port 5003
+    environment:
+      - DOCKER_DB_MYSQL_HOST=mysql
+      - DOCKER_DB_MYSQL_PORT=3306
+      - DOCKER_DB_MILVUS_HOST=milvus
+      - DOCKER_DB_MILVUS_PORT=19530
     volumes:
-      - ./code/config.yaml:/app/config.yaml:ro
+      - ../config.yaml:/app/config.yaml:ro
 
   mcp-external:
     build:
-      context: ./code
+      context: ..
       dockerfile: deploy/Dockerfile
     command: uvicorn mcp_server.mcp_external:app --host 0.0.0.0 --port 5004
     environment:
@@ -76,45 +91,45 @@ services:
       - BochaApiKey=${BochaApiKey}
       - AmapApiKey=${AmapApiKey}
     volumes:
-      - ./code/config.yaml:/app/config.yaml:ro
+      - ../config.yaml:/app/config.yaml:ro
 
   # ======================== A2A agent services ========================
   a2a-weather:
     build:
-      context: ./code
+      context: ..
       dockerfile: deploy/Dockerfile
     command: uvicorn a2a_server.a2a_weather:app --host 0.0.0.0 --port 6001
     environment:
       - AliApiKey=${AliApiKey}
       - DOCKER_MCP_WEATHER_URL=http://nginx-proxy:5001
     volumes:
-      - ./code/config.yaml:/app/config.yaml:ro
+      - ../config.yaml:/app/config.yaml:ro
 
   a2a-ticket:
     build:
-      context: ./code
+      context: ..
       dockerfile: deploy/Dockerfile
     command: uvicorn a2a_server.a2a_ticket:app --host 0.0.0.0 --port 6002
     environment:
       - AliApiKey=${AliApiKey}
       - DOCKER_MCP_TICKET_URL=http://nginx-proxy:5002
     volumes:
-      - ./code/config.yaml:/app/config.yaml:ro
+      - ../config.yaml:/app/config.yaml:ro
 
   a2a-trip:
     build:
-      context: ./code
+      context: ..
       dockerfile: deploy/Dockerfile
     command: uvicorn a2a_server.a2a_trip:app --host 0.0.0.0 --port 6003
     environment:
       - AliApiKey=${AliApiKey}
       - DOCKER_MCP_TRIP_URL=http://nginx-proxy:5003
     volumes:
-      - ./code/config.yaml:/app/config.yaml:ro
+      - ../config.yaml:/app/config.yaml:ro
 
   a2a-external:
     build:
-      context: ./code
+      context: ..
       dockerfile: deploy/Dockerfile
     command: uvicorn a2a_server.a2a_external:app --host 0.0.0.0 --port 6004
     environment:
@@ -124,7 +139,7 @@ services:
       - BochaApiKey=${BochaApiKey}
       - AmapApiKey=${AmapApiKey}
     volumes:
-      - ./code/config.yaml:/app/config.yaml:ro
+      - ../config.yaml:/app/config.yaml:ro
 
   # ======================== unified nginx proxy ========================
   nginx-proxy:
@@ -147,7 +162,7 @@ services:
   # ======================== scheduled task ========================
   weather-collector:
     build:
-      context: ./code
+      context: ..
       dockerfile: deploy/Dockerfile
     command: python -m mcp_tools.weather_tools
     environment:
@@ -155,6 +170,7 @@ services:
       - DOCKER_DB_MYSQL_PORT=3306
       - DOCKER_CACHE_REDIS_PASSWORD=123456
       - QwApiKey=${QwApiKey}
+      - DOCKER_QW_API_KEY=${QwApiKey}
     volumes:
-      - ./code/config.yaml:/app/config.yaml:ro
+      - ../config.yaml:/app/config.yaml:ro
     restart: always

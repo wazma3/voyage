@@ -142,7 +142,7 @@ a2a_servers:
 # ==================== 大语言模型配置 ====================
 # 用于 Agent 推理、意图识别、数据整理等
 llm:
-  model_name: "qwen3.8-max"  # 模型名称（阿里云通义千问）
+  model_name: "qwen3.7-flash"  # 模型名称（阿里云通义千问）
   base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"  # API 地址（OpenAI 兼容格式）
   api_key_env: "AliApiKey"      # API Key 从环境变量读取（安全考虑，不直接写在配置里）
   temperature: 0.1              # 温度：越低越确定，0.1 = 几乎确定性输出
@@ -162,7 +162,7 @@ embedding:
 db:
   # MySQL 关系型数据库
   mysql:
-    host: "192.168.88.101"    # 数据库服务器地址
+    host: "127.0.0.1"    # 数据库服务器地址
     port: 3306                # MySQL 默认端口
     user: "root"              # 用户名
     password: "123456"        # 密码（生产环境应使用环境变量）
@@ -170,7 +170,7 @@ db:
     charset: "utf8mb4"        # 字符集（支持 emoji 等 Unicode 字符）
   # Milvus 向量数据库（用于 RAG 语义检索）
   milvus:
-    host: "192.168.88.101"    # Milvus 服务器地址
+    host: "127.0.0.1"    # Milvus 服务器地址
     port: 19530               # Milvus 默认端口
     db_name: "voyage_rag"     # 数据库名称
     collection: "travel_rag"  # Collection 名称（存储旅游知识的向量集合）
@@ -182,7 +182,7 @@ db:
 cache:
   # Redis 精确缓存
   redis:
-    host: "192.168.88.101"    # Redis 服务器地址
+    host: "127.0.0.1"    # Redis 服务器地址
     port: 6379                # Redis 默认端口
     db: 0                     # 使用的数据库编号（0-15）
     password: '123456'        # 密码
@@ -190,7 +190,7 @@ cache:
     ttl: 600                  # 缓存过期时间（秒），600 = 10分钟
   # Milvus 语义缓存（基于向量相似度）
   milvus:
-    host: "192.168.88.101"    # Milvus 服务器地址
+    host: "127.0.0.1"    # Milvus 服务器地址
     port: 19530               # Milvus 默认端口
     db_name: "voyage_rag"     # 数据库名称
     cache_collection: "query_cache"  # 缓存 Collection 名称
@@ -210,7 +210,7 @@ logging:
 weather:
   source: "qweather.com和风天气api"  # 数据源说明
   api_key_env: "QwApiKey"            # API Key 从环境变量读取
-  api_host: "mx49vkdvd9.re.qweatherapi.com"  # API 主机地址
+  api_host: "ng5cty3uec.re.qweatherapi.com"  # API 主机地址
   timezone: "Asia/Shanghai"          # 时区设置
 
 # ==================== 工具配置（可插拔架构）====================

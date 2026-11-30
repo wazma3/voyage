@@ -12,16 +12,15 @@ import json
 import requests
 from utils import logger
 from utils import CONFIG
+from core.tool_config import TOOL_CONFIG
 
 # ===================== VariFlight MCP 客户端 =====================
 VARIFLIGHT_MCP_URL = "https://ai.variflight.com/servers/aviation/mcp"
-VARIFLIGHT_API_KEY = CONFIG.get_api_key("variflight_search") if hasattr(CONFIG, 'get_api_key') else ""
-
+VARIFLIGHT_API_KEY = TOOL_CONFIG.get_api_key("variflight_search") if hasattr(TOOL_CONFIG, 'get_api_key') else ""
 # 兜底：从环境变量直接读取
 import os
 if not VARIFLIGHT_API_KEY:
     VARIFLIGHT_API_KEY = os.environ.get("VariFlightApiKey", "")
-
 
 class VariFlightClient:
     """飞常准 MCP 客户端 —— JSON-RPC 2.0 over HTTP POST"""

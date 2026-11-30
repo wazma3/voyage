@@ -1,0 +1,58 @@
+flowchart TB
+    subgraph MYSQL["MySQL · voyage（10 张表）"]
+        direction LR
+        USERS["users<br/>PK user_id<br/>password_hash · nickname"]
+        PROFILES["user_profiles<br/>PK (user_id, profile_key)<br/>profile_value"]
+        MESSAGES["short_term_messages<br/>PK id · IDX user_id<br/>role · content · message_order"]
+        HISTORY["query_history<br/>PK id · IDX (user_id, query_time)<br/>intent_type · query_content"]
+        WEATHER["weather_data<br/>PK id<br/>city · fx_date · 温度/湿度/风/降水"]
+        TRAIN["train_tickets<br/>UK (departure_time, train_number, seat_type)"]
+        FLIGHT["flight_tickets<br/>UK (departure_time, flight_number, cabin_type)"]
+        CONCERT["concert_tickets<br/>UK (start_time, artist, ticket_type)"]
+        CAR["car_rentals<br/>UK (company, car_model, pickup_date)"]
+        INS["insurances<br/>UK (name)"]
+    end
+
+    subgraph MILVUS["Milvus · voyage_rag"]
+        RAG[("travel_rag<br/>旅游知识 RAG<br/>dim=1024")]
+        QC[("query_cache<br/>语义缓存<br/>query_text + response_text<br/>user_id 过滤 · TTL 600s")]
+    end
+
+    subgraph REDIS["Redis · db0"]
+        RK[("voyage:exact:{user_id}:{md5}<br/>精确缓存 TTL 600s")]
+    end
+
+    subgraph WRITERS["读写方"]
+        AUTH["core/auth.py<br/>AuthManager"]
+        MEM["core/memory_manager.py<br/>ConversationMemory"]
+        WT["mcp_tools/weather_tools.py<br/>WeatherCollector 定时采集"]
+        TT["mcp_tools/ticket_tools.py"]
+        PT["mcp_tools/trip_tools.py"]
+        CACHE["core/cache_manager.py"]
+        INIT["data_init/*.py<br/>建库建表 + 测试数据"]
+    end
+
+    AUTH --> USERS
+    MEM --> PROFILES
+    MEM --> MESSAGES
+    WT --> WEATHER
+    TT --> TRAIN
+    TT --> FLIGHT
+    TT --> CONCERT
+    PT --> CAR
+    PT --> INS
+    PT --> RAG
+    CACHE --> RK
+    CACHE --> QC
+    INIT -. 初始化 .-> MYSQL
+    INIT -. 初始化 .-> RAG
+    INIT -. 初始化 .-> QC
+
+    classDef mysql fill:#e6f4ea,stroke:#34a853,color:#0d652d
+    classDef milvus fill:#f3e8fd,stroke:#9334e6,color:#5b1f8a
+    classDef redis fill:#fce8e6,stroke:#ea4335,color:#8b1a12
+    classDef writer fill:#e4f7fb,stroke:#12a4b5,color:#0a5c67
+    class USERS,PROFILES,MESSAGES,HISTORY,WEATHER,TRAIN,FLIGHT,CONCERT,CAR,INS mysql
+    class RAG,QC milvus
+    class RK redis
+    class AUTH,MEM,WT,TT,PT,CACHE,INIT writer

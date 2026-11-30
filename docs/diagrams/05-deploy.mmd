@@ -1,0 +1,79 @@
+flowchart TB
+    subgraph HOST["宿主机 · 仅暴露 8888"]
+        USER["浏览器"]
+    end
+
+    subgraph COMPOSE_DEV["docker-compose-dev.yml · 10 容器"]
+        NG["nginx-proxy :8888<br/>统一入口 + 端口转发"]
+
+        subgraph BIZ["业务容器（同一镜像 deploy/Dockerfile · python:3.10-slim）"]
+            GWC["api-gateway<br/>uvicorn :8888"]
+            MWC["mcp-weather :5001"]
+            MTC["mcp-ticket :5002"]
+            MPC["mcp-trip :5003"]
+            MEC["mcp-external :5004"]
+            AWC["a2a-weather :6001"]
+            ATC["a2a-ticket :6002"]
+            APC["a2a-trip :6003"]
+            AEC["a2a-external :6004"]
+            WC["weather-collector<br/>python -m mcp_tools.weather_tools<br/>定时采集 · restart: always"]
+        end
+    end
+
+    subgraph COMPOSE_INFRA["docker-compose.yml · 中间件栈"]
+        MYSQLC["voyage-mysql<br/>mysql:8.0.43 :3306<br/>limit 1536M"]
+        REDISC["voyage-redis<br/>redis:8.2 :6379<br/>limit 256M"]
+        ETCD["voyage-etcd<br/>v3.5.18"]
+        MINIO["voyage-minio<br/>:9000/:9001"]
+        MILVUSC["voyage-milvus<br/>v2.6.6 :19530<br/>limit 2048M"]
+        ATTUC["voyage-attu<br/>Milvus UI :3000"]
+    end
+
+    subgraph ENV["环境变量注入（DockerConfig 覆盖 config.yaml）"]
+        E1["DOCKER_*_URL → host/port"]
+        E2["AliApiKey · QwApiKey<br/>VariFlightApiKey · BochaApiKey · AmapApiKey"]
+    end
+
+    USER --> NG
+    NG --> GWC
+    NG --> MWC
+    NG --> MTC
+    NG --> MPC
+    NG --> MEC
+    NG --> AWC
+    NG --> ATC
+    NG --> APC
+    NG --> AEC
+
+    GWC -- "http://nginx-proxy:6001-6004" --> AWC
+    GWC -- "http://nginx-proxy:6001-6004" --> ATC
+    GWC -- "http://nginx-proxy:6001-6004" --> APC
+    GWC -- "http://nginx-proxy:6001-6004" --> AEC
+    AWC -- "http://nginx-proxy:5001" --> MWC
+    ATC -- "http://nginx-proxy:5002" --> MTC
+    APC -- "http://nginx-proxy:5003" --> MPC
+    AEC -- "http://nginx-proxy:5004" --> MEC
+
+    GWC --> MYSQLC
+    GWC --> REDISC
+    GWC --> MILVUSC
+    WC --> MYSQLC
+    MEC --> MYSQLC
+    MPC --> MILVUSC
+    ETCD --> MILVUSC
+    MINIO --> MILVUSC
+    MILVUSC --> ATTUC
+
+    ENV -. 注入 .-> BIZ
+    GWC -. "volume: ./code/config.yaml:/app/config.yaml:ro" .- ENV
+
+    classDef user fill:#e8f0fe,stroke:#4285f4,color:#174ea6
+    classDef ng fill:#fef7e0,stroke:#f9ab00,color:#7f5c00
+    classDef biz fill:#e4f7fb,stroke:#12a4b5,color:#0a5c67
+    classDef infra fill:#f1f3f4,stroke:#5f6368,color:#202124
+    classDef env fill:#fff8e1,stroke:#ffa000,color:#8a5a00
+    class USER user
+    class NG ng
+    class GWC,MWC,MTC,MPC,MEC,AWC,ATC,APC,AEC,WC biz
+    class MYSQLC,REDISC,ETCD,MINIO,MILVUSC,ATTUC infra
+    class E1,E2 env

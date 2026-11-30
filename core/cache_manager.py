@@ -156,6 +156,7 @@ class CacheManager:
         # 2. 未命中，再查用户隔离的 Milvus 语义缓存
         result = self.semantic_get(user_id, query)
         if result:
+            # todo redis中没有，milvus中有，需要写回redis
             self.exact_set(user_id, query, result) # TODO 👈回写优化、缓存提升
             return result
 

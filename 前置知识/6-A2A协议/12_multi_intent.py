@@ -37,7 +37,7 @@ from langchain_core.output_parsers import StrOutputParser
 llm = ChatOpenAI(
     base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",  # API 地址
     api_key=os.environ.get("AliApiKey"),        # 从环境变量读取 API Key
-    model="qwen3.8-max",              # 模型名称（qwen3-max 免费额度已用完，改用 flash）
+    model="qwen3.7-flash",              # 模型名称（qwen3-max 免费额度已用完，改用 flash）
     temperature=0.1,                            # 温度：越低越确定
 )
 
@@ -68,7 +68,6 @@ async def send_query(client, query):
     :param query: 用户查询文本
     :return: Agent 返回的结果文本
     """
-
     # 发请求
     request = SendMessageRequest(
         # 消息

@@ -17,7 +17,6 @@ import os
 BOCHA_API_KEY = os.environ.get("BochaApiKey", "")
 BOCHA_API_URL = "https://api.bochaai.com/v1/web-search"
 
-
 def _call_bocha_api(query: str, count: int = 5) -> list:
     """调用博查搜索 API
     

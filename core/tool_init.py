@@ -75,9 +75,17 @@ class FunctionTool(ToolBase):
         else:
             # 同步函数丢线程池
             loop = asyncio.get_event_loop() # 获取当前的异步（协程）事件循环对象
-            return await loop.run_in_executor(None, lambda: self._func(**kwargs))
+            return await loop.run_in_executor(None, lambda: self._func(**kwargs)) # todo 将同步任务交给一个线程去执行，executor
 
-
+"""
+注册的tools有这些:
+- 票务：query_train、query_concert、order_flight、order_train、order_concert
+- 租车/旅游/保险：query_car_rental、order_car_rental、query_tour_group、order_tour_group、query_insurance、order_insurance
+- 天气：query_weather、query_weather_now
+- 飞常准 VariFlight：variflight_search、variflight_price、variflight_route、variflight_airport、variflight_status
+- 博查搜索：bocha_search
+- 高德地图：amap_nearby_search、amap_restaurant、amap_attraction、amap_hotel、amap_gas_station、amap_hospital、amap_parking、amap_transit
+"""
 def init_tools():
     """初始化：将所有现有工具注册到 Registry
     

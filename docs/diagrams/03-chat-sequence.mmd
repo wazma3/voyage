@@ -1,0 +1,60 @@
+sequenceDiagram
+    autonumber
+    participant U as 前端 index.html
+    participant G as API 网关<br/>main_http_api.py
+    participant C as CacheManager<br/>Redis + Milvus
+    participant S as ChatService<br/>VoyageChatCore
+    participant M as ConversationMemory<br/>MySQL
+    participant L as LLM 通义千问
+    participant A as A2A 子 Agent<br/>:6001-6004
+    participant T as MCP 工具<br/>:5001-5004
+
+    U->>G: POST /api/chat {user_id, message}
+    G->>G: auth_middleware 校验 Bearer Token
+    G->>C: asyncio.to_thread(cache.get)
+    C-->>G: 命中则直接返回 cached=true
+
+    Note over G,C: 未命中 → 进入主链路
+    G->>S: asyncio.to_thread(ChatService(user_id))
+    S->>M: load_profile / load_entities / load_messages
+    M-->>S: 用户偏好 + 实体历史 + 短期对话
+
+    G->>S: await svc.chat(message)
+    S->>M: add_message("user") · 写 short_term_messages
+    S->>L: _intent_agent · intent_prompt
+    L-->>S: {intents[], user_queries{}, follow_up}
+
+    alt 追问 / out_of_scope
+        S-->>G: (follow_up, cacheable=False)
+    else 单意图
+        S->>S: _run_single_intent(intent, query)
+        alt intent = attraction（本地）
+            S->>L: attraction_prompt
+            L-->>S: 景点推荐文本
+        else 远程 A2A
+            S->>A: client.send_message(SendMessageRequest) · wait_for 150s
+            A->>T: MultiServerMCPClient 调工具
+            T-->>A: 原始数据
+            A->>L: create_agent 整理数据
+            L-->>A: 自然语言结果
+            A-->>S: TaskState COMPLETED / INPUT_REQUIRED
+            S->>L: a2a_servers[key].prompt 二次总结
+            L-->>S: 最终回复
+        end
+    else 多意图
+        S->>L: _plan_or_reflect（首次规划）
+        L-->>S: steps[{action,intent,depends_on}]
+        loop 最多 3 轮：执行 ↔ 反思
+            S->>S: _execute_all_stepgroups<br/>组间串行 / 组内 asyncio.gather 并行
+            S->>L: 反思：是否需要补步骤
+            L-->>S: 新 steps（空则退出）
+        end
+        S->>L: react_summary_prompt 汇总
+        L-->>S: 最终回复
+    end
+
+    S->>M: add_message("assistant")
+    S-->>G: (response, cacheable)
+    G->>C: asyncio.to_thread(cache.set) 双写 Redis + Milvus
+    G->>S: svc.memory._db.close 释放连接
+    G-->>U: {status: success, message}

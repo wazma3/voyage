@@ -123,6 +123,7 @@ class VoyageChatCore:
         self._load_memory_from_db() # 加载持久化记忆
 
     # === agent network 动态添加 agent server ===✅✅
+    # todo 添加子Agent服务器形式字典{"name": {"url": str, "client": BaseClient, "card": AgentCard|None}}
     def _add_a2aserver(self, cfg):
         """
         作用: 从config.yaml读取子Agent配置，用 a2a-sdk ClientFactory 创建客户端
@@ -166,6 +167,7 @@ class VoyageChatCore:
             }
 
     # === 动态获取 子agent的 提示词 ===✅✅
+    # todo 添加子Agent提示词形式字典{"name": prompt}
     def _get_a2aprompt(self, cfg):
         """
         作用: 从config.yaml提取各子Agent的summary_prompt，构建 {agent_name: prompt} 字典
@@ -179,12 +181,14 @@ class VoyageChatCore:
             a2a_prompt[svc["name"]] = svc.get("prompt", None)
         return a2a_prompt
 
+    # todo 根据agent名称，确保名片获取，缓存结果
     async def _ensure_agent_card(self, agent_name: str) -> AgentCard:
         """确保指定Agent的名片已获取并缓存
 
         首次调用时通过HTTP从远程Agent获取名片（/.well-known/agent-card.json），
         后续调用直接返回缓存。失败时返回本地构造的空名片。
         """
+        # todo 这个缓存就是self._agent_registry这个字典，在内存中，可以直接使用
         entry = self._agent_registry.get(agent_name)
         if not entry:
             raise ValueError(f"未知Agent: {agent_name}")
@@ -194,9 +198,13 @@ class VoyageChatCore:
         # 通过HTTP获取远程名片
         url = entry["url"]
         try:
+            # todo 异步请求，with是安全关闭请求的就是自动close，async是异步的
             async with httpx.AsyncClient(timeout=10) as http:
                 resp = await http.get(f"{url}/.well-known/agent-card.json")
+                # todo 检查响应状态码，防止4xx和5xx错误，让他们直接报错
                 resp.raise_for_status()
+            # todo 普通的json解析只是转化为字典，而这个将其转化为指定的AgentCard对象
+            #  protocol buffer是一种数据序列化工具
             from google.protobuf.json_format import Parse
             card = Parse(resp.text, AgentCard())
             entry["card"] = card
@@ -217,9 +225,9 @@ class VoyageChatCore:
             entry["card"] = card
             return card
 
+    # todo 传入协程，在同步上下文中异步执行，返回结果
     def _run_async(self, coro):
         """在同步上下文中运行异步协程
-
         处理三种场景：
         1. 已有事件循环运行中 → 创建新线程+新循环执行
         2. 无事件循环 → asyncio.run()
@@ -239,6 +247,8 @@ class VoyageChatCore:
             return asyncio.run(coro)
 
     # === 获取 意图↔️agent映射字典，意图识别提示词注入文本 ====✅✅
+    # todo 返回意图识别提示词文本，技能名字：描述和所属agent名字
+    #  形式是{"skill_name": "description",}{ "skill_name": "description"}
     def _load_intent_info(self):
         """
         作用: 从子Agent获取技能名片，构建意图路由映射 + 意图识别提示词文本
@@ -252,6 +262,7 @@ class VoyageChatCore:
         # 遍历所有注册的Agent，获取名片提取技能信息
         for agent_name in self._agent_registry:
             # 异步获取Agent名片（扔到线程池执行）
+            # todo 同步函数中不能直接await，需要使用run_async，将异步函数扔到线程池执行
             card = self._run_async(self._ensure_agent_card(agent_name))
             for skill in card.skills:
                 intent_agentname_dict[skill.name] = agent_name
@@ -264,10 +275,12 @@ class VoyageChatCore:
         for skill_name, skill_desc in skillname_info_dict.items():
             intent_lines.append(f"- {skill_name}: {skill_desc}")
         _intent_info_text = "\n".join(intent_lines)
-        # 返回
+        # todo 技能名字：agentname  ，技能名字：描述
         return intent_agentname_dict, _intent_info_text
 
     # ===生成所有子Agent、工具及描述文本，用于提示词===✅✅
+    # todo 生成所有子Agent及技能的描述文本，用于提示词
+    #  形式是"- Agent: xxx-> description \n  Skill: yyy"
     def _get_available_tools(self) -> str:
         """
         作用: 生成所有子Agent及技能的描述文本，注入到意图识别Prompt
@@ -289,8 +302,9 @@ class VoyageChatCore:
             _available_tools_text = "当前无可用agent及工具"
         return _available_tools_text
 
-
     # ===记忆加载=== ✅✅
+    # todo 从MySQL加载用户全部记忆到内存
+    #  这里是memory 是一个列表
     def _load_memory_from_db(self):
         """
         ┌─ 作用 ─────────────────────────────────────────────┐
@@ -370,6 +384,7 @@ class VoyageChatCore:
         return "暂不支持此意图。"
 
     # ===意图识别 agent=== ✅✅
+    # todo 返回意图识别结果，包含意图列表、改写查询、追问消息
     async def _intent_agent(self, user_input: str):
         """
         ┌─ 作用 ─────────────────────────────────────────────┐
@@ -489,7 +504,7 @@ class VoyageChatCore:
         └────────────────────────────────────────────────────┘
 
         ┌─ 出参 ─────────────────────────────────────────────┐
-        │ str: 最终处理后的回复文本                            │
+        │ str: 最终处理后的回复文本                             │
         └────────────────────────────────────────────────────┘
 
         ┌─ 逻辑步骤 ─────────────────────────────────────────┐
@@ -562,7 +577,8 @@ class VoyageChatCore:
             logger.info(
                 f"[执行单意图{intent}][user_id={self.user_id}] "
                 f"Agent-{agent_name}的原始响应: {result_obj}")
-
+            # todo 如果为false，那么result就是task对象
+            #  如果为True，那么result是消息可以直接使用
             if is_direct:
                 # 直接消息回复
                 agent_result = result_obj
@@ -688,6 +704,7 @@ class VoyageChatCore:
 
         step_results = [] # 存放完整步骤结果：{步骤序号，步骤描述，步骤结果}
         # 按依赖序号的顺序进行遍历，遍历每一个步骤组
+        # todo 这里每个step_list都是一个可以并行执行的步骤组
         for step_list in step_group_list:
             '''这里是有可能只有一个step_dict步骤的！
             用户说："帮我查北京到上海的机票，也看看火车票"

@@ -1,0 +1,83 @@
+flowchart TB
+    subgraph CLIENT["客户端"]
+        WEB["static/index.html<br/>前端页面"]
+    end
+
+    subgraph L1["① 接入层 :8888 · uvicorn"]
+        GW["main_http_api.py<br/>FastAPI 网关<br/>Token 认证中间件 · 双层缓存 · SSE · 异步任务"]
+    end
+
+    subgraph L2["② 主 Agent 层 · core/"]
+        CS["main.py ChatService<br/>对外薄封装（继承）"]
+        VC["core/chat_service_core.py<br/>VoyageChatCore<br/>意图识别 → 路由 → ReAct → 汇总"]
+        MEM["core/memory_manager.py<br/>ConversationMemory"]
+        CACHE["core/cache_manager.py<br/>CacheManager"]
+        AUTH["core/auth.py<br/>AuthManager"]
+        TREG["core/tool_*.py<br/>可插拔工具框架"]
+        PR["core/prompts.py<br/>4 套 Prompt 模板"]
+    end
+
+    subgraph L3["③ A2A 子 Agent 层 :6001-6004 · a2a-sdk + FastAPI"]
+        AW["a2a_weather.py<br/>WeatherAgentExecutor<br/>skill × 1"]
+        AT["a2a_ticket.py<br/>TicketAgentExecutor<br/>skill × 4"]
+        AP["a2a_trip.py<br/>TripAgentExecutor<br/>skill × 6"]
+        AE["a2a_external.py<br/>ExternalAgentExecutor<br/>skill × 3"]
+    end
+
+    subgraph L4["④ MCP 工具服务层 :5001-5004 · FastMCP streamable-http"]
+        MW["mcp_weather.py<br/>tool × 2"]
+        MT["mcp_ticket.py<br/>tool × 5"]
+        MP["mcp_trip.py<br/>tool × 8"]
+        ME["mcp_external.py<br/>tool × 14"]
+    end
+
+    subgraph L5["⑤ 工具实现层 · mcp_tools/"]
+        TW["weather_tools.py<br/>WeatherCollector 650行"]
+        TT["ticket_tools.py"]
+        TTT["trip_tools.py"]
+        TE["amap_tools<br/>bocha_tools<br/>variflight_tools"]
+    end
+
+    subgraph L6["⑥ 数据与外部服务"]
+        MYSQL[("MySQL voyage<br/>10 张表")]
+        REDIS[("Redis<br/>精确缓存 TTL 600s")]
+        MILVUS[("Milvus<br/>语义缓存 0.92 / RAG")]
+        EXTAPI["和风天气 · 高德<br/>博查 · 飞常准"]
+    end
+
+    WEB --> GW
+    GW --> CS
+    GW --> CACHE
+    GW --> AUTH
+    GW --> TREG
+    CS --> VC
+    VC --> MEM
+    VC --> PR
+    TREG --> L5
+
+    VC -- "A2A JSON-RPC · send_message · 150s" --> L3
+    VC -. "本地 LLM · attraction" .-> PR
+
+    L3 -- "MultiServerMCPClient · /mcp" --> L4
+    L4 --> L5
+    L5 --> EXTAPI
+    L5 --> MYSQL
+    MEM --> MYSQL
+    CACHE --> REDIS
+    CACHE --> MILVUS
+    TTT --> MILVUS
+
+    classDef client fill:#e8f0fe,stroke:#4285f4,color:#174ea6
+    classDef gw fill:#fef7e0,stroke:#f9ab00,color:#7f5c00
+    classDef core fill:#e6f4ea,stroke:#34a853,color:#0d652d
+    classDef a2a fill:#fce8e6,stroke:#ea4335,color:#8b1a12
+    classDef mcp fill:#f3e8fd,stroke:#9334e6,color:#5b1f8a
+    classDef impl fill:#e4f7fb,stroke:#12a4b5,color:#0a5c67
+    classDef data fill:#f1f3f4,stroke:#5f6368,color:#202124
+    class WEB client
+    class GW gw
+    class CS,VC,MEM,CACHE,AUTH,TREG,PR core
+    class AW,AT,AP,AE a2a
+    class MW,MT,MP,ME mcp
+    class TW,TT,TTT,TE impl
+    class MYSQL,REDIS,MILVUS,EXTAPI data

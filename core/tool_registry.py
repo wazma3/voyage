@@ -25,7 +25,9 @@
 from typing import Optional
 from utils import logger
 
-
+# todo 用来注册对应的工具也就是mcp工具，比如说查询火车票，演唱会等等
+#  tool_base.py 中定义了 ToolBase 类，所有工具都继承自 ToolBase
+#   这里面主要有工具的注册，注销，发现，健康检查等功能
 class ToolRegistry:
     """工具注册中心 —— 单例模式
     

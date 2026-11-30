@@ -44,7 +44,7 @@ api_key = os.environ.get("AliApiKey")
 ali_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
 llm = ChatOpenAI(base_url=ali_url,
                  api_key=api_key,
-                 model='qwen3.8-max',
+                 model='qwen3.7-flash',
                  temperature=0.1)
 # todo: 第4步：绑定工具，允许模型自动选择工具
 llm_with_tools = llm.bind_tools(tools, tool_choice="auto")

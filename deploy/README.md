@@ -97,8 +97,9 @@ docker ps --filter "name=mysql8" --filter "name=redis" --filter "name=milvus"
 
 ## 启动本项目
 
-> **重要**：API Key 通过 `export` 临时环境变量传入，**不使用 .env 文件**。
-> docker-compose.yml 中的 `${ALI_API_KEY}` 和 `${QW_API_KEY}` 从当前 shell 的环境变量中读取。
+> **重要**：API Key 放在本机 `deploy/.env` 中，不要提交到 Git。变量名必须与 Compose 文件中的名称完全一致：`AliApiKey`、`QwApiKey`、`VariFlightApiKey`、`BochaApiKey`、`AmapApiKey`。
+>
+> 首次使用时执行 `cp .env.example .env`，然后编辑 `.env` 填入真实 Key。Compose 会把 `${BochaApiKey}` 这类占位符替换成 `.env` 中的值，再注入对应容器。
 
 ```bash
 # 1. SSH 登录虚拟机
@@ -107,22 +108,18 @@ ssh root@192.168.88.101
 # 2. 确认数据组件已启动（MySQL、Redis、Milvus）
 docker ps --filter "name=mysql8" --filter "name=redis" --filter "name=milvus_standalone"
 
-# 3. 设置 API Key 环境变量（临时，当前会话有效）
-export ALI_API_KEY=sk-your-alibaba-dashscope-api-key
-export QW_API_KEY=your-qweather-api-key
-
-# 4. 进入 deploy 目录
+# 3. 进入 deploy 目录
 cd /root/voyage/deploy
 
-# 5. 启动全部 11 个容器
-docker compose up -d --build
+# 4. 首次使用时创建本机密钥文件，并编辑填入真实 Key
+cp .env.example .env
+vi .env
 
-# 6. ⚠️ 重启 nginx 代理 + api-gateway（必须！否则 upstream 缓存旧 IP 导致 502、Agent skills 丢失）
-docker restart deploy-api-proxy-1 deploy-mcp-proxy-1 deploy-a2a-proxy-1
-docker restart deploy-api-gateway-1
+# 5. 启动业务服务；--env-file 明确指定 Compose 变量来源
+docker compose --env-file .env -f docker-compose-dev.yml up -d --build
 
-# 7. 验证容器状态
-docker compose ps
+# 6. 验证容器状态
+docker compose --env-file .env -f docker-compose-dev.yml ps
 ```
 
 ## 重建服务
